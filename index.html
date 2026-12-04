@@ -1,0 +1,3995 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yushuu Pvt.Ltd — Monthly Register</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%237c5be0'/%3E%3Cstop offset='.55' stop-color='%23b8439b'/%3E%3Cstop offset='1' stop-color='%23ee6a50'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23faf5ff'/%3E%3Crect x='5' y='5' width='54' height='54' rx='15' fill='url(%23g)'/%3E%3Cpath d='M18 20L32 36L46 20M32 36V47' stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f4eefc;
+    --panel:#ffffff;
+    --panel-2:#faf6fe;
+    --border:#e3d8f4;
+    --border-soft:#efe7fa;
+    --text:#221536;
+    --muted:#675a83;
+    --faint:#978aaf;
+    --accent:#a03fa5;
+    --accent-ink:#ffffff;
+    --violet:#7a5cff;
+    --amber:#d99a0b;
+    --danger:#e25555;
+    --radius:22px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:
+      radial-gradient(900px 620px at 6% -10%, rgba(255,255,255,.95), transparent 55%),
+      radial-gradient(900px 700px at 100% 0%, #ece2fb, transparent 62%),
+      radial-gradient(820px 700px at 52% 118%, #fbe4f0, transparent 62%),
+      linear-gradient(160deg,#faf6fe 0%,#f2eafb 46%,#f6edf7 100%);
+    background-attachment:fixed;
+    color:var(--text);
+    font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .bg-glow{
+    position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+    background:
+      radial-gradient(560px 560px at 4% 10%, rgba(168,120,240,.16), transparent 62%),
+      radial-gradient(620px 620px at 98% 22%, rgba(216,120,200,.16), transparent 62%),
+      radial-gradient(760px 560px at 50% 112%, rgba(244,113,78,.08), transparent 65%);
+  }
+  .bg-glow::before,
+  .bg-glow::after{
+    content:"";position:absolute;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle at 32% 28%, rgba(255,255,255,.92), rgba(224,206,248,.55) 48%, rgba(203,170,240,.18) 72%, transparent 74%);
+    box-shadow:inset 0 0 60px rgba(255,255,255,.7), 0 30px 80px rgba(120,64,160,.10);
+    opacity:.85;
+  }
+  .bg-glow::before{width:460px;height:460px;left:-190px;top:-190px}
+  .bg-glow::after{width:380px;height:380px;right:-150px;bottom:16%}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+  .hidden{display:none !important}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+  /* Header */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px 0 20px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:14px;min-width:0}
+  .mark{
+    width:46px;height:46px;border-radius:14px;flex:none;
+    display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:.02em;
+    color:#fff;
+    background:linear-gradient(155deg,#8b5cf6,#b8439b 58%,#ef6a4f);
+    box-shadow:0 10px 26px rgba(150,64,180,.30), inset 0 1px 0 rgba(255,255,255,.55);
+    overflow:hidden;
+  }
+  .mark svg{width:100%;height:100%;display:block}
+  .brand h1{font-size:19px;font-weight:700;margin:0;letter-spacing:-.01em}
+  .brand p{margin:2px 0 0;color:var(--muted);font-size:12.5px}
+  .top-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .profile-btn{
+    appearance:none;border:1px solid var(--border);background:rgba(255,255,255,.72);
+    border-radius:999px;padding:2px 10px 2px 2px;height:34px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:8px;font:inherit;color:var(--text);
+    box-shadow:0 6px 16px rgba(120,64,160,.06);transition:background .15s,border-color .15s,box-shadow .15s;
+  }
+  .profile-btn:hover{background:#fff;border-color:#dccdf0;box-shadow:0 10px 22px rgba(120,64,160,.10)}
+  .profile-avatar{
+    width:28px;height:28px;border-radius:50%;overflow:hidden;flex:none;
+    display:grid;place-items:center;font-weight:700;font-size:12px;color:#fff;
+    background:linear-gradient(140deg,#7c5be0,#b8439b 58%,#ee6a50);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.45);
+  }
+  .profile-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  .profile-name{font-size:12.5px;font-weight:600;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .profile-avatar.big{width:64px;height:64px;font-size:22px;box-shadow:0 12px 26px rgba(150,64,180,.24),inset 0 1px 0 rgba(255,255,255,.5)}
+  .profile-top{display:flex;align-items:center;gap:14px;margin:16px 0 6px}
+  .profile-photo-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+  .profile-email{margin:0;width:100%;color:var(--faint);font-size:12px;overflow:hidden;text-overflow:ellipsis}
+  @media (max-width:640px){.profile-name{display:none}.profile-btn{padding-right:3px}}
+
+  /* Tabs */
+  .tabs{
+    display:inline-flex;gap:4px;background:rgba(255,255,255,.72);border:1px solid var(--border);
+    border-radius:16px;padding:5px;margin-bottom:22px;max-width:100%;overflow-x:auto;
+    box-shadow:0 12px 30px rgba(120,64,160,.08), inset 0 1px 0 #fff;
+    backdrop-filter:blur(10px);
+  }
+  .tab{
+    appearance:none;border:none;background:transparent;color:var(--muted);font:inherit;
+    font-weight:600;font-size:13.5px;padding:9px 16px;border-radius:11px;cursor:pointer;
+    white-space:nowrap;transition:background .15s,color .15s,box-shadow .15s;
+  }
+  .tab:hover{color:var(--text);background:rgba(160,63,165,.06)}
+  .tab.active{background:linear-gradient(120deg,#6d4fd8 0%,#b8439b 58%,#ea6a52 100%);color:#fff;box-shadow:0 8px 20px rgba(150,64,180,.28)}
+
+  /* Buttons */
+  .btn{
+    appearance:none;border:1px solid var(--border);background:rgba(255,255,255,.85);color:var(--text);
+    font:inherit;font-weight:600;font-size:13.5px;height:40px;padding:0 16px;border-radius:12px;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;
+    transition:background .15s,border-color .15s,transform .05s,color .15s,box-shadow .15s;
+    white-space:nowrap;
+    box-shadow:0 6px 16px rgba(120,64,160,.06);
+  }
+  .btn:hover{border-color:#dccdf0;background:#fff;box-shadow:0 10px 22px rgba(120,64,160,.10)}
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{
+    background:linear-gradient(140deg,#7c5be0 0%,#b8439b 58%,#ec6950 100%);border-color:transparent;color:#fff;
+    box-shadow:0 12px 26px rgba(150,64,180,.32), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .btn.primary:hover{background:linear-gradient(140deg,#8a68e8 0%,#c44da4 58%,#f2745a 100%);border-color:transparent}
+  .btn.ghost{background:rgba(255,255,255,.55)}
+  .btn.small{height:34px;padding:0 12px;font-size:12.5px;border-radius:10px}
+  .btn.danger{background:transparent;border-color:rgba(226,85,85,.35);color:var(--danger)}
+  .btn.danger:hover{background:rgba(226,85,85,.08);border-color:rgba(226,85,85,.6)}
+  .btn.link{background:transparent;border:none;color:var(--muted);height:auto;padding:4px 6px;font-size:12.5px;box-shadow:none}
+  .btn.link:hover{color:var(--accent);background:transparent;box-shadow:none}
+  .btn svg{width:15px;height:15px;flex:none}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:22px}
+  .stat{
+    background:linear-gradient(180deg,#ffffff,#fbf7fe);
+    border:1px solid var(--border);border-radius:var(--radius);
+    padding:16px 18px;min-width:0;
+    box-shadow:0 16px 40px rgba(120,64,160,.09), inset 0 1px 0 #fff;
+  }
+  .stat.highlight{
+    border-color:rgba(160,63,165,.28);
+    background:
+      radial-gradient(320px 130px at 100% 0%, rgba(160,63,165,.12), transparent 70%),
+      linear-gradient(180deg,#ffffff,#f7eefc);
+  }
+  .stat-label{
+    display:flex;align-items:center;gap:7px;
+    font-size:10.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 7px;
+  }
+  .stat-value{
+    margin:0;font-size:clamp(19px,1.9vw,24px);font-weight:750;letter-spacing:-.02em;
+    font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .stat.highlight .stat-value{font-size:clamp(21px,2.15vw,27px);color:#6c2d86}
+  .stat-sub{margin:4px 0 0;font-size:12px;color:var(--faint)}
+  .dot{width:7px;height:7px;border-radius:50%;flex:none}
+  .dot-emerald{background:#10b981}
+  .dot-violet{background:var(--violet)}
+  .dot-amber{background:#f59e0b}
+  .dot-gray{background:#a79cb8}
+
+  /* Cards */
+  .card{
+    background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(250,252,255,.97));
+    border:1px solid var(--border);border-radius:var(--radius);
+    box-shadow:0 24px 60px rgba(120,64,160,.10), inset 0 1px 0 #fff;
+    overflow:hidden;
+  }
+  .card + .card{margin-top:22px}
+  .card-head{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:18px 22px 0;
+  }
+  .card-head h2{font-size:15px;font-weight:700;margin:0;letter-spacing:-.01em}
+  .muted-note{color:var(--faint);font-weight:600;font-size:11px;letter-spacing:.05em;margin-left:8px;text-transform:uppercase}
+  .count-badge{
+    display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:20px;padding:0 7px;
+    border-radius:999px;background:#f5effc;border:1px solid var(--border);
+    color:var(--muted);font-size:11.5px;font-weight:600;vertical-align:1px;margin-left:6px;
+  }
+
+  /* Entry forms */
+  .form-card{padding-bottom:20px}
+  .entry-form{
+    display:grid;grid-template-columns:minmax(220px,2.1fr) minmax(140px,1fr) minmax(150px,1fr) minmax(150px,1fr) auto;
+    gap:14px;align-items:end;padding:16px 22px 0;
+  }
+  .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .field label{font-size:11.5px;font-weight:600;letter-spacing:.03em;color:var(--muted)}
+  .field input,.field select{
+    appearance:none;width:100%;height:44px;padding:0 13px;
+    background:#fff;border:1px solid var(--border);border-radius:12px;
+    color:var(--text);font:inherit;font-size:14.5px;outline:none;
+    transition:border-color .15s,box-shadow .15s,background .15s;
+  }
+  .field input[type="date"]{color-scheme:light}
+  .field select{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23675a83' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 13px center;padding-right:34px;cursor:pointer;
+  }
+  .field textarea{
+    appearance:none;width:100%;min-height:78px;padding:11px 13px;resize:vertical;
+    background:#fff;border:1px solid var(--border);border-radius:12px;
+    color:var(--text);font:inherit;font-size:14px;line-height:1.5;outline:none;
+    transition:border-color .15s,box-shadow .15s,background .15s;
+  }
+  .field input::placeholder,.field textarea::placeholder{color:#ada3c4}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:rgba(160,63,165,.65);box-shadow:0 0 0 4px rgba(160,63,165,.13);background:#fff}
+  .field input[type="month"]{color-scheme:light;min-width:0}
+  .field .submit-btn{width:auto;white-space:nowrap}
+  @media (max-width:960px){
+    .entry-form{grid-template-columns:1fr 1fr}
+    .field.grow{grid-column:1 / -1}
+    .field .submit-btn{width:100%}
+  }
+  @media (max-width:560px){
+    .entry-form{grid-template-columns:1fr;padding:14px 16px 0}
+    .card-head{padding:16px 16px 0}
+  }
+
+  /* Sales form */
+  .sale-form{
+    display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+    gap:14px;align-items:end;padding:16px 22px 0;
+  }
+  .sale-form .span2{grid-column:span 2}
+  .sale-form .submit-btn{width:100%}
+  @media (max-width:1080px){
+    .sale-form{grid-template-columns:repeat(4,minmax(0,1fr))}
+  }
+  @media (max-width:760px){
+    .sale-form{grid-template-columns:1fr 1fr}
+    .sale-form .span2{grid-column:span 2}
+  }
+  @media (max-width:560px){
+    .sale-form{grid-template-columns:1fr;padding:14px 16px 0}
+    .sale-form .span2{grid-column:span 1}
+  }
+
+  /* Toolbar */
+  .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:16px 22px}
+  .search-wrap{position:relative;flex:1;min-width:210px}
+  .search-wrap svg{
+    position:absolute;left:13px;top:50%;transform:translateY(-50%);
+    width:16px;height:16px;color:var(--faint);pointer-events:none;
+  }
+  .search-wrap input{
+    width:100%;height:40px;padding:0 14px 0 38px;
+    background:#fff;border:1px solid var(--border);border-radius:11px;
+    color:var(--text);font:inherit;font-size:14px;outline:none;transition:border-color .15s,box-shadow .15s;
+  }
+  .search-wrap input::placeholder{color:#ada3c4}
+  .search-wrap input:focus{border-color:rgba(160,63,165,.55);box-shadow:0 0 0 4px rgba(160,63,165,.10)}
+  .toolbar select{
+    appearance:none;height:40px;padding:0 32px 0 12px;
+    background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23675a83' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;
+    border:1px solid var(--border);border-radius:11px;color:var(--text);
+    font:inherit;font-size:13.5px;outline:none;cursor:pointer;transition:border-color .15s;
+  }
+  .toolbar select:focus{border-color:rgba(160,63,165,.55)}
+  @media (max-width:560px){
+    .toolbar{padding:14px 16px}
+    .toolbar .btn.primary{width:100%}
+    .toolbar select{flex:1;min-width:130px}
+  }
+
+  /* Table */
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;min-width:660px}
+  thead th{
+    text-align:left;font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--faint);padding:10px 22px;border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);
+    background:#f7f2fd;white-space:nowrap;
+  }
+  thead th.num{text-align:right}
+  th.sortable{cursor:pointer;user-select:none}
+  th.sortable:hover{color:var(--muted)}
+  th.sorted-asc::after{content:" ▲";color:var(--accent);font-size:9px}
+  th.sorted-desc::after{content:" ▼";color:var(--accent);font-size:9px}
+  tbody td{padding:13px 22px;border-bottom:1px solid var(--border-soft);vertical-align:middle;font-size:14px}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#faf6fe}
+  td.company{font-weight:600;max-width:340px;overflow-wrap:anywhere}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap}
+  td.month-cell{color:var(--muted);white-space:nowrap;font-size:13.5px}
+  .actions-col{width:96px}
+  .row-actions{display:flex;gap:4px;justify-content:flex-end}
+  .icon-btn{
+    width:32px;height:32px;border-radius:8px;border:1px solid transparent;background:transparent;
+    color:var(--muted);display:grid;place-items:center;cursor:pointer;transition:all .15s;
+  }
+  .icon-btn:hover{background:#f5edfc;border-color:var(--border);color:var(--text)}
+  .icon-btn:focus-visible{outline:2px solid rgba(160,63,165,.5);outline-offset:2px}
+  .icon-btn.del:hover{color:var(--danger);border-color:rgba(226,85,85,.35);background:rgba(226,85,85,.08)}
+  .icon-btn svg{width:15px;height:15px}
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;
+    font-size:12px;font-weight:600;border:1px solid transparent;white-space:nowrap;
+  }
+  .owner-emerald{color:#0b7a55;background:rgba(16,185,129,.10);border-color:rgba(16,185,129,.24)}
+  .owner-violet{color:#5b46c9;background:rgba(122,92,255,.09);border-color:rgba(122,92,255,.22)}
+  .owner-amber{color:#9a6a05;background:rgba(245,158,11,.10);border-color:rgba(245,158,11,.24)}
+  .owner-gray{color:#5f5478;background:rgba(34,21,54,.05);border-color:rgba(34,21,54,.10)}
+  .pay-bank{color:#0b7a55;background:rgba(16,185,129,.10);border-color:rgba(16,185,129,.24)}
+  .pay-cash{color:#9a6a05;background:rgba(245,158,11,.10);border-color:rgba(245,158,11,.24)}
+  .pay-cheque{color:#8a2e9c;background:rgba(160,63,165,.09);border-color:rgba(160,63,165,.22)}
+  .pay-khalti{color:#5b46c9;background:rgba(122,92,255,.09);border-color:rgba(122,92,255,.22)}
+  .pay-esewa{color:#0f766e;background:rgba(13,148,136,.10);border-color:rgba(13,148,136,.24)}
+  .pay-other{color:#5f5478;background:rgba(34,21,54,.05);border-color:rgba(34,21,54,.10)}
+  .badge-cancel{
+    display:inline-block;margin-left:6px;padding:2px 7px;border-radius:999px;
+    font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;vertical-align:1px;
+    color:#b23a3a;background:rgba(226,85,85,.09);border:1px solid rgba(226,85,85,.26);
+  }
+  tr.is-cancelled td{opacity:.62}
+  .table-foot{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    padding:13px 22px;border-top:1px solid var(--border-soft);color:var(--faint);font-size:12.5px;
+  }
+  .table-foot strong{color:var(--text);font-variant-numeric:tabular-nums;font-weight:700}
+  .empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:56px 20px;text-align:center}
+  .empty-icon{width:44px;height:44px;border-radius:14px;background:#f5effc;border:1px solid var(--border);display:grid;place-items:center;color:var(--faint)}
+  .empty-icon svg{width:20px;height:20px}
+  .empty h3{margin:4px 0 0;font-size:14.5px}
+  .empty p{margin:0;color:var(--faint);font-size:13px}
+
+  /* Sales-specific */
+  #salesTable{min-width:980px}
+  .s-party{font-weight:600;max-width:300px;overflow-wrap:anywhere}
+  .s-month,.s-invoice,.s-date{white-space:nowrap;color:var(--muted);font-size:13.5px}
+  .s-invoice{color:var(--text);font-variant-numeric:tabular-nums}
+  .s-date{color:var(--muted)}
+  .s-total{font-weight:700}
+  .s-mobile-meta,.s-mobile-amounts{display:none}
+  .summary-table{min-width:640px}
+  .summary-table tbody td{padding:10px 22px;font-size:13.5px}
+  .summary-row{cursor:pointer}
+  .summary-row:focus-visible{outline:2px solid rgba(160,63,165,.5);outline-offset:-2px}
+  .summary-row.is-selected td{background:rgba(160,63,165,.06)}
+  .summary-row.is-selected .sum-month{color:#8a2e9c}
+  .sum-month{font-weight:600;white-space:nowrap}
+  .summary-total td{
+    font-weight:700;color:var(--text);background:#f7f2fd;
+    border-top:1px solid var(--border);border-bottom:none;
+  }
+  .summary-note{margin:0;padding:10px 22px 16px;color:var(--faint);font-size:11.5px}
+  .empty-month{color:var(--faint)}
+
+  @media (max-width:640px){
+    .table-wrap{overflow:visible}
+
+    #recordsTable,#salesTable{min-width:0;display:block}
+    #recordsTable thead,#salesTable thead{display:none}
+    #recordsTable tbody,#salesTable tbody{display:block}
+
+    #recordsTable tr{
+      display:grid;grid-template-columns:minmax(0,1fr) auto;
+      grid-template-areas:"co amt" "meta act";
+      gap:8px 12px;padding:14px 16px;border-bottom:1px solid var(--border-soft);
+    }
+    #recordsTable tr:last-child{border-bottom:none}
+    #recordsTable td{border:none;padding:0}
+    #recordsTable td.company{grid-area:co;font-size:14.5px}
+    #recordsTable td.company::after{
+      content:attr(data-month);display:block;margin-top:4px;
+      color:var(--faint);font-size:11.5px;font-weight:500;
+    }
+    #recordsTable td.num{grid-area:amt;align-self:start;font-size:14.5px;padding-top:1px}
+    #recordsTable td:nth-child(2){grid-area:meta;align-self:center}
+    #recordsTable td.month-cell{display:none}
+    #recordsTable td:last-child{grid-area:act;align-self:center}
+    .row-actions{justify-content:flex-end}
+    .icon-btn{width:30px;height:30px}
+    .table-foot{padding:12px 16px}
+    .empty{padding:40px 16px}
+
+    #salesTable tr{
+      display:grid;grid-template-columns:minmax(0,1fr) auto;
+      grid-template-areas:"party total" "pay actions";
+      gap:8px 12px;padding:14px 16px;border-bottom:1px solid var(--border-soft);
+    }
+    #salesTable tr:last-child{border-bottom:none}
+    #salesTable td{border:none;padding:0}
+    #salesTable .s-month,#salesTable .s-invoice,#salesTable .s-date,#salesTable .s-base,#salesTable .s-vat{display:none}
+    #salesTable .s-party{grid-area:party;max-width:none}
+    #salesTable .s-total{grid-area:total;align-self:start;padding-top:1px}
+    #salesTable .s-pay{grid-area:pay;align-self:center}
+    #salesTable .s-actions{grid-area:actions;align-self:center;justify-self:end}
+    .s-mobile-meta{display:block;margin-top:4px;color:var(--faint);font-size:11.5px;white-space:normal}
+    .s-mobile-amounts{display:block;margin-top:2px;color:var(--muted);font-size:11.5px}
+    .summary-table tbody td{padding:9px 14px}
+    .summary-table thead th{padding:8px 14px}
+    .summary-note{padding:8px 14px 14px}
+  }
+
+  @media (max-width:460px){
+    .stats{grid-template-columns:1fr}
+  }
+
+  .sum-detail{display:none}
+  @media (max-width:560px){
+    .summary-table{min-width:0;display:block}
+    .summary-table thead{display:none}
+    .summary-table tbody{display:block}
+    .summary-row{
+      display:grid;grid-template-columns:minmax(0,1fr) auto;
+      align-items:center;gap:6px 14px;padding:10px 16px;
+      border-bottom:1px solid var(--border-soft);
+    }
+    .summary-row td{padding:0;border:none}
+    .summary-row td:nth-child(2),.summary-row td:nth-child(3),.summary-row td:nth-child(4){display:none}
+    .summary-row td:nth-child(5){grid-column:2;grid-row:1;font-weight:700;color:var(--text);text-align:right}
+    .summary-row .sum-month{grid-column:1;grid-row:1}
+    .sum-detail{display:block;margin-top:2px;font-size:11px;font-weight:500;color:var(--faint);white-space:normal}
+    .summary-total{
+      display:grid;grid-template-columns:minmax(0,1fr) auto;
+      align-items:center;padding:11px 16px;border-top:1px solid var(--border);
+    }
+    .summary-total td{padding:0;border:none;background:transparent}
+    .summary-total td:nth-child(2),.summary-total td:nth-child(3),.summary-total td:nth-child(4){display:none}
+    .summary-total td:nth-child(5){text-align:right}
+  }
+
+  /* Footer */
+  footer{margin-top:26px;border-top:1px solid var(--border-soft);padding:20px 0 38px}
+  .foot-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .foot-note{margin:0;color:var(--faint);font-size:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .lock{display:inline-flex;align-items:center;gap:5px;color:var(--muted)}
+  .foot-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+  /* Toast */
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);
+    display:flex;align-items:center;gap:14px;
+    background:rgba(255,255,255,.94);border:1px solid var(--border);border-radius:14px;
+    padding:11px 16px;box-shadow:0 22px 60px rgba(90,50,120,.22);
+    font-size:13.5px;color:var(--text);z-index:50;
+    backdrop-filter:blur(12px);
+    opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;
+    max-width:calc(100vw - 32px);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  .toast-action{
+    background:transparent;border:none;color:var(--accent);font:inherit;font-weight:700;
+    font-size:13px;cursor:pointer;padding:2px 4px;border-radius:6px;
+  }
+  .toast-action:hover{background:rgba(160,63,165,.10)}
+
+  /* Cloud */
+  .cloud-dot{width:7px;height:7px;border-radius:50%;background:#a79cb8;flex:none;transition:background .2s,box-shadow .2s}
+  .cloud-dot.ok{background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.16)}
+  .cloud-dot.warn{background:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.16)}
+  .cloud-dot.err{background:var(--danger);box-shadow:0 0 0 3px rgba(226,85,85,.15)}
+  dialog.cloud-dialog{
+    width:min(580px,calc(100vw - 28px));max-height:calc(100vh - 36px);
+    padding:0;border:none;background:transparent;color:var(--text);overflow:visible;
+  }
+  dialog.cloud-dialog::backdrop{background:rgba(49,24,72,.32);backdrop-filter:blur(6px)}
+  .cloud-card{
+    background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(247,250,255,.98));
+    border:1px solid var(--border);border-radius:24px;
+    padding:22px;box-shadow:0 34px 90px rgba(70,32,96,.24), inset 0 1px 0 #fff;
+    max-height:calc(100vh - 36px);overflow:auto;
+  }
+  .cloud-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+  .cloud-head h2{margin:0;font-size:17px;letter-spacing:-.01em}
+  .cloud-sub{margin:3px 0 0;color:var(--muted);font-size:12.5px}
+  .cloud-status{
+    margin:16px 0 14px;padding:10px 13px;border-radius:12px;
+    background:#faf5fd;border:1px solid var(--border);
+    color:var(--muted);font-size:12.5px;line-height:1.45;
+  }
+  .cloud-status.ok{color:#0b7a55;background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.24)}
+  .cloud-status.warn{color:#9a6a05;background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.26)}
+  .cloud-status.err{color:#b23a3a;background:rgba(226,85,85,.07);border-color:rgba(226,85,85,.26)}
+  .cloud-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .cloud-grid .span2{grid-column:span 2}
+  .cloud-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .cloud-note{
+    margin:16px 0 0;padding-top:14px;border-top:1px solid var(--border-soft);
+    color:var(--faint);font-size:11.5px;line-height:1.6;
+  }
+  .cloud-note strong{color:var(--muted)}
+  .cloud-note code{background:#f5edfc;border:1px solid var(--border);border-radius:6px;padding:1px 5px;font-size:10.5px;color:#8a2e9c}
+  @media (max-width:560px){
+    .cloud-grid{grid-template-columns:1fr}
+    .cloud-grid .span2{grid-column:span 1}
+    .cloud-card{padding:18px}
+  }
+
+  /* Login */
+  .login-screen{
+    position:fixed;inset:0;z-index:60;display:grid;
+    padding:32px 20px;overflow:auto;
+    background:
+      radial-gradient(680px 520px at 10% -8%, rgba(255,255,255,.95), transparent 58%),
+      radial-gradient(760px 620px at 100% 4%, #ecdffb, transparent 62%),
+      radial-gradient(700px 640px at 50% 116%, #fbe3ef, transparent 62%),
+      linear-gradient(165deg,#fbf7fe 0%,#f3eafc 48%,#f8eef6 100%);
+  }
+  .login-screen[hidden]{display:none}
+  .login-screen::before{
+    content:"";position:fixed;width:min(560px,70vw);height:min(560px,70vw);left:-240px;top:-230px;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle at 38% 34%, rgba(255,255,255,.95), rgba(222,204,248,.55) 46%, rgba(180,120,240,.16) 70%, transparent 72%);
+    box-shadow:inset 0 0 80px rgba(255,255,255,.8), 0 40px 100px rgba(120,64,160,.12);
+  }
+  .login-screen::after{
+    content:"";position:fixed;width:min(440px,60vw);height:min(440px,60vw);right:-170px;bottom:-140px;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle at 36% 32%, rgba(255,255,255,.9), rgba(246,202,226,.5) 48%, rgba(222,140,200,.14) 70%, transparent 72%);
+    box-shadow:inset 0 0 60px rgba(255,255,255,.75);
+  }
+  .login-blob{
+    position:fixed;border-radius:50%;pointer-events:none;z-index:0;
+    background:radial-gradient(circle at 34% 30%, rgba(255,255,255,.95), rgba(224,206,248,.5) 50%, rgba(203,170,240,.14) 72%, transparent 74%);
+    box-shadow:inset 0 0 50px rgba(255,255,255,.7), 0 26px 70px rgba(120,64,160,.10);
+  }
+  .login-blob.b1{width:210px;height:210px;right:6%;top:12%}
+  .login-blob.b2{width:120px;height:120px;left:8%;bottom:14%;opacity:.8}
+  .login-blob.b3{width:74px;height:74px;right:16%;bottom:24%;opacity:.7}
+  .login-inner{
+    position:relative;z-index:1;width:min(356px,100%);margin:auto;
+    display:flex;flex-direction:column;align-items:center;text-align:center;
+  }
+  .login-logo{
+    width:126px;height:126px;border-radius:36px;display:grid;place-items:center;
+    background:linear-gradient(160deg,#ffffff,#faf6fe 70%,#f0e7fa);
+    box-shadow:0 30px 60px rgba(120,64,160,.20), 0 10px 24px rgba(120,64,160,.10),
+      inset 0 2px 0 #fff, inset 0 -10px 22px rgba(224,206,248,.4);
+    margin-bottom:24px;
+  }
+  .login-logo svg{width:86px;height:86px;filter:drop-shadow(0 12px 18px rgba(150,64,180,.34))}
+  .login-title{
+    margin:0;font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.035em;color:#241434;
+  }
+  .login-sub{
+    margin:10px 0 30px;font-size:11px;font-weight:600;letter-spacing:.30em;text-transform:uppercase;color:#8a7ba6;
+  }
+  #loginForm{width:100%;display:flex;flex-direction:column}
+  .login-field{
+    display:flex;align-items:center;gap:11px;height:54px;padding:0 16px;margin-bottom:14px;
+    background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.95);border-radius:16px;
+    box-shadow:0 10px 26px rgba(120,64,160,.08), inset 0 1px 0 #fff;
+    backdrop-filter:blur(10px);
+    transition:border-color .15s,box-shadow .15s,background .15s;
+  }
+  .login-field:focus-within{border-color:rgba(160,63,165,.5);box-shadow:0 0 0 4px rgba(160,63,165,.12), 0 10px 26px rgba(120,64,160,.10);background:#fff}
+  .login-field svg{width:19px;height:19px;flex:none;color:#9c8fbb}
+  .login-field input{
+    flex:1;min-width:0;height:100%;border:none;background:transparent;outline:none;
+    font:inherit;font-size:14.5px;color:var(--text);
+  }
+  .login-field input::placeholder{color:#a99fc2}
+  .pw-toggle{
+    appearance:none;border:none;background:transparent;padding:4px;margin-right:-4px;cursor:pointer;
+    color:#9c8fbb;display:grid;place-items:center;border-radius:8px;
+  }
+  .pw-toggle:hover{color:#5f5178;background:rgba(160,63,165,.07)}
+  .pw-toggle .eye-open{display:none}
+  .pw-toggle.show .eye-open{display:block}
+  .pw-toggle.show .eye-off{display:none}
+  .login-row{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin:2px 6px 20px;font-size:12.5px;
+  }
+  .remember{display:inline-flex;align-items:center;gap:9px;color:#675a83;font-weight:500;cursor:pointer;user-select:none}
+  .remember input{
+    appearance:none;width:16px;height:16px;margin:0;border-radius:5px;cursor:pointer;
+    background:#fff;border:1.5px solid #d6c9ec;display:grid;place-items:center;
+    transition:background .15s,border-color .15s;
+  }
+  .remember input:checked{
+    background:linear-gradient(140deg,#7c5be0,#b8439b 70%,#ec6950);border-color:transparent;
+  }
+  .remember input:checked::after{
+    content:"";width:8px;height:4.5px;border-left:2px solid #fff;border-bottom:2px solid #fff;
+    transform:translateY(-1px) rotate(-45deg);
+  }
+  .forgot{
+    appearance:none;border:none;background:transparent;padding:0;cursor:pointer;
+    font:inherit;font-size:12.5px;font-weight:600;color:#a03fa5;
+  }
+  .forgot:hover{color:#7a2e8e;text-decoration:underline}
+  .login-error{
+    margin:0 0 14px;padding:10px 13px;border-radius:12px;font-size:12.5px;line-height:1.45;text-align:left;
+    color:#b23a3a;background:rgba(255,255,255,.85);border:1px solid rgba(226,85,85,.32);
+  }
+  .login-error.ok{color:#0b7a55;background:rgba(240,253,247,.92);border-color:rgba(16,185,129,.32)}
+  .login-submit{
+    appearance:none;border:none;width:100%;height:56px;border-radius:999px;cursor:pointer;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:0 8px 0 26px;font:inherit;font-size:16px;font-weight:700;letter-spacing:.01em;color:#fff;
+    background:linear-gradient(135deg,#7c5be0 0%,#b8439b 55%,#ee6a50 100%);
+    box-shadow:0 20px 40px rgba(150,64,180,.34), inset 0 1px 0 rgba(255,255,255,.45);
+    transition:transform .06s,box-shadow .15s,filter .15s;
+  }
+  .login-submit:hover{filter:brightness(1.05);box-shadow:0 24px 46px rgba(150,64,180,.4), inset 0 1px 0 rgba(255,255,255,.45)}
+  .login-submit:active{transform:translateY(1px)}
+  .login-submit:disabled{opacity:.7;cursor:default}
+  .login-arrow{
+    width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;
+    background:rgba(255,255,255,.95);color:#a03fa5;
+    box-shadow:0 6px 14px rgba(60,20,64,.18);
+  }
+  .login-arrow svg{width:17px;height:17px}
+  .login-divider{
+    display:flex;align-items:center;gap:14px;width:100%;margin:26px 0 16px;
+    color:#a396ba;font-size:10px;font-weight:600;letter-spacing:.20em;text-transform:uppercase;
+  }
+  .login-divider::before,.login-divider::after{content:"";flex:1;height:1px;background:rgba(160,148,185,.4)}
+  .login-offline{
+    appearance:none;width:100%;height:50px;border-radius:999px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.95);
+    color:#51406b;font:inherit;font-size:13px;font-weight:600;
+    box-shadow:0 12px 28px rgba(120,64,160,.09), inset 0 1px 0 #fff;
+    backdrop-filter:blur(10px);transition:background .15s,box-shadow .15s;
+  }
+  .login-offline:hover{background:#fff;box-shadow:0 16px 32px rgba(120,64,160,.13)}
+  .login-offline svg{width:16px;height:16px;color:#8a7ba6}
+  .login-note{margin:24px 0 0;color:#9486ac;font-size:11px;line-height:1.65;max-width:330px}
+  .login-note strong{color:#675a83}
+  @media (max-height:700px){
+    .login-logo{width:96px;height:96px;border-radius:28px;margin-bottom:18px}
+    .login-logo svg{width:54px;height:54px}
+    .login-title{font-size:26px}
+    .login-sub{margin-bottom:22px}
+    .login-divider{margin:18px 0 12px}
+    .login-note{margin-top:16px}
+  }
+
+  .role-chip{
+    display:inline-flex;align-items:center;height:30px;padding:0 10px;border-radius:999px;
+    font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:capitalize;
+    color:#8a2e9c;background:rgba(160,63,165,.09);border:1px solid rgba(160,63,165,.26);
+  }
+  .role-chip.viewer{color:#5f5478;background:rgba(34,21,54,.05);border-color:rgba(34,21,54,.12)}
+  .role-chip.editor{color:#9a6a05;background:rgba(245,158,11,.10);border-color:rgba(245,158,11,.26)}
+  .role-chip.sales{color:#a03fa5;background:rgba(184,67,155,.12);border-color:rgba(184,67,155,.30)}
+  .role-chip.disabled{color:#b23a3a;background:rgba(226,85,85,.08);border-color:rgba(226,85,85,.28)}
+
+  body.no-add-amounts #panelAmounts .form-card,
+  body.no-add-sales #panelSales .form-card,
+  body.no-edit-amounts #panelAmounts .row-actions,
+  body.no-edit-sales #panelSales .s-actions{display:none !important}
+  body.no-edit-amounts #panelAmounts th.actions-col,
+  body.no-edit-sales #panelSales th.actions-col{display:none !important}
+  body.no-edit-amounts #btnSeed,
+  body.no-edit-amounts #btnClear,
+  body.no-edit-amounts #btnImport{display:none !important}
+  body.no-view-amounts #tabAmounts,body.no-view-amounts #panelAmounts,
+  body.no-view-sales #tabSales,body.no-view-sales #panelSales{display:none !important}
+  .role-chip.member{color:#6b4a9c;background:rgba(124,91,224,.10);border-color:rgba(124,91,224,.26)}
+
+  .team-list{display:flex;flex-direction:column}
+  .team-row{padding:12px 0;border-bottom:1px solid var(--border-soft)}
+  .team-row:last-child{border-bottom:none}
+  .team-main{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .team-email{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+  .team-meta{margin-top:2px;color:var(--faint);font-size:11px}
+  .team-badge{display:inline-block;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .team-badge.active{color:#0b7a55;background:rgba(16,185,129,.10);border:1px solid rgba(16,185,129,.25)}
+  .team-badge.pending{color:#9a6a05;background:rgba(245,158,11,.10);border:1px solid rgba(245,158,11,.28)}
+  .team-badge.disabled{color:#b23a3a;background:rgba(226,85,85,.08);border:1px solid rgba(226,85,85,.26)}
+  .team-perms{display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px;margin-top:8px}
+  .team-perms .perm{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted);cursor:pointer}
+  .team-perms .perm input{accent-color:#a03fa5;margin:0}
+  .team-perms select{
+    height:30px;background:#fff;border:1px solid var(--border);color:var(--text);
+    border-radius:9px;padding:0 8px;font:inherit;font-size:12px;
+  }
+  .team-perms select:focus{outline:none;border-color:rgba(160,63,165,.65);box-shadow:0 0 0 3px rgba(160,63,165,.13)}
+  .team-full{font-size:11.5px;font-weight:600;color:#0b7a55}
+  .team-add{margin-top:16px;padding-top:14px;border-top:1px solid var(--border-soft)}
+  .team-add h3{margin:0;font-size:14px;letter-spacing:-.01em}
+  .team-add p{margin:3px 0 10px;color:var(--faint);font-size:11.5px;line-height:1.5}
+  .team-setup{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+  /* Print */
+  @media print{
+    @page{margin:12mm}
+    .bg-glow,.top-actions,.tabs,.form-card,.toolbar,.row-actions,.actions-col,.count-badge,footer,.toast,.cloud-dialog,.login-screen{display:none !important}
+    tbody tr{break-inside:avoid}
+    tr,td,th{page-break-inside:avoid}
+    body{background:#fff;color:#111}
+    .wrap{max-width:none;padding:0}
+    .topbar{padding:0 0 14px}
+    .brand p{color:#555}
+    .card,.stat{background:#fff;border-color:#d9d9d9;box-shadow:none}
+    .stat.highlight{background:#fff !important;border-color:#d9d9d9 !important}
+    .stats{grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+    .stat-value,.stat.highlight .stat-value{color:#111;font-size:18px}
+    .stat-label,.stat-sub{color:#666}
+    thead th{background:#f2f2f2;color:#444;border-color:#ddd;padding:8px 10px}
+    tbody td{color:#111;border-color:#e4e4e4;padding:8px 10px}
+    tbody tr:hover{background:transparent}
+    .table-foot{color:#444;border-color:#ddd;padding:8px 10px}
+    .table-foot strong{color:#111}
+    .pill{color:#111 !important;background:#f4f4f4 !important;border-color:#ddd !important}
+    .badge-cancel{color:#111 !important;background:#f4f4f4 !important;border-color:#ddd !important}
+    .card + .card{margin-top:14px}
+    #recordsTable,#salesTable{min-width:0 !important;width:100%}
+    #salesTable thead th,#salesTable tbody td{font-size:10px;padding:6px 6px}
+    #salesTable td.s-actions,#recordsTable td:last-child{display:none !important}
+    .card-head .btn{display:none !important}
+    .summary-row.is-selected td,.summary-total td{background:#f2f2f2 !important;color:#111}
+    .summary-table thead th{display:table-cell}
+    .summary-note{color:#555}
+    .s-mobile-meta,.s-mobile-amounts{display:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+
+<div class="login-screen" id="loginScreen" hidden>
+  <span class="login-blob b1" aria-hidden="true"></span>
+  <span class="login-blob b2" aria-hidden="true"></span>
+  <span class="login-blob b3" aria-hidden="true"></span>
+  <div class="login-inner">
+    <div class="login-logo" aria-hidden="true">
+      <svg viewBox="0 0 96 96" fill="none">
+        <defs>
+          <linearGradient id="loginMark" x1="22" y1="12" x2="76" y2="88" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#8b5cf6"/>
+            <stop offset=".45" stop-color="#c4438f"/>
+            <stop offset="1" stop-color="#f4714e"/>
+          </linearGradient>
+          <linearGradient id="loginMarkHi" x1="30" y1="14" x2="40" y2="52" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#ffffff" stop-opacity=".9"/>
+            <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+          </linearGradient>
+          <clipPath id="loginMarkClip">
+            <path d="M23 22.5c0-3.3 2.7-6 6-6h7.3c2.2 0 4.2 1.2 5.3 3.1L48 31.4l6.4-11.8c1.1-1.9 3.1-3.1 5.3-3.1H67c3.3 0 6 2.7 6 6 0 .9-.2 1.8-.6 2.6L57.2 55.6V74c0 3.3-2.7 6-6 6h-6.4c-3.3 0-6-2.7-6-6V55.6L23.6 25.1c-.4-.8-.6-1.7-.6-2.6Z"/>
+          </clipPath>
+        </defs>
+        <path d="M23 22.5c0-3.3 2.7-6 6-6h7.3c2.2 0 4.2 1.2 5.3 3.1L48 31.4l6.4-11.8c1.1-1.9 3.1-3.1 5.3-3.1H67c3.3 0 6 2.7 6 6 0 .9-.2 1.8-.6 2.6L57.2 55.6V74c0 3.3-2.7 6-6 6h-6.4c-3.3 0-6-2.7-6-6V55.6L23.6 25.1c-.4-.8-.6-1.7-.6-2.6Z" fill="url(#loginMark)"/>
+        <g clip-path="url(#loginMarkClip)">
+          <ellipse cx="36" cy="26" rx="26" ry="15" fill="url(#loginMarkHi)" transform="rotate(-20 36 26)"/>
+        </g>
+      </svg>
+    </div>
+    <h1 class="login-title">Welcome Back</h1>
+    <p class="login-sub">Sign in to continue</p>
+    <form id="loginForm" autocomplete="on" novalidate>
+      <div class="login-field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c0-3.9 3.4-6.4 7.5-6.4s7.5 2.5 7.5 6.4"/></svg>
+        <input id="loginEmail" type="email" autocomplete="username" inputmode="email" placeholder="Username or Email" required>
+      </div>
+      <div class="login-field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.4"/></svg>
+        <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password" required>
+        <button class="pw-toggle" id="btnPwToggle" type="button" aria-label="Show password" aria-pressed="false">
+          <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 3.5 17 17"/><path d="M10.6 6.1A10.8 10.8 0 0 1 12 6c6 0 9.5 6 9.5 6a17.6 17.6 0 0 1-2.9 3.6"/><path d="M6.2 6.9A17.3 17.3 0 0 0 2.5 12S6 18 12 18a10 10 0 0 0 4.1-.9"/></svg>
+        </button>
+      </div>
+      <p class="login-error hidden" id="loginError" role="alert"></p>
+      <div class="login-row">
+        <label class="remember"><input type="checkbox" id="loginRemember" checked><span>Remember Me</span></label>
+        <button class="forgot" id="btnForgot" type="button">Forgot Password?</button>
+      </div>
+      <button class="login-submit" id="btnLogin" type="submit">
+        <span id="loginSubmitLabel">Login</span>
+        <span class="login-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+      </button>
+    </form>
+    <div class="login-divider">Or continue with</div>
+    <button class="login-offline" id="btnOffline" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/></svg>
+      Offline mode — local only
+    </button>
+    <p class="login-note">The <strong>admin</strong> manages the team and all records. Teammates can only view and add records; editing and deleting stay with the admin. Access is approved by the admin.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M12 12.5 24 25.5l12-13M24 25.5v11" stroke="#fff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 12.5 24 25.5" stroke="#f2d9ee" stroke-width="1.5" stroke-linecap="round" opacity=".55"/>
+        </svg>
+      </div>
+      <div>
+        <h1>NHRM Amounts</h1>
+        <p>Yushuu Pvt. Ltd · monthly register</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="role-chip hidden" id="roleChip"></span>
+      <button class="btn ghost small hidden" id="btnTeam" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Team
+      </button>
+      <button class="btn ghost small" id="btnCloud" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H7a5 5 0 0 1-.9-9.92A6 6 0 0 1 18 10.5a4.25 4.25 0 0 1-.5 8.5Z"/></svg>
+        <span id="cloudBtnLabel">Cloud</span>
+        <span class="cloud-dot" id="cloudDot" aria-hidden="true"></span>
+      </button>
+      <button class="btn ghost small" id="btnPrint" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+        Print
+      </button>
+      <button class="btn ghost small" id="btnBackup" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+        Backup
+      </button>
+      <button class="profile-btn hidden" id="btnProfile" type="button" aria-label="Open profile">
+        <span class="profile-avatar" id="profileAvatar" aria-hidden="true"></span>
+        <span class="profile-name hidden" id="profileName"></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Registers">
+    <button class="tab active" id="tabAmounts" data-panel="amounts" role="tab" aria-selected="true" type="button">Amounts by owner</button>
+    <button class="tab" id="tabSales" data-panel="sales" role="tab" aria-selected="false" type="button">Sales · 2083/84</button>
+  </nav>
+
+  <main>
+    <section id="panelAmounts" class="panel" role="tabpanel" aria-labelledby="tabAmounts">
+      <section class="stats" id="stats" aria-label="Summary"></section>
+
+      <section class="card form-card" aria-label="Add or edit a record">
+        <div class="card-head">
+          <h2 id="formTitle">Record an amount</h2>
+          <button class="btn link hidden" id="btnCancelEdit" type="button">Cancel edit</button>
+        </div>
+        <form class="entry-form" id="entryForm" autocomplete="off" novalidate>
+          <div class="field grow">
+            <label for="company">Company</label>
+            <input id="company" name="company" type="text" list="companyList" maxlength="120" placeholder="e.g. Himalayan French Cheese" required>
+          </div>
+          <div class="field">
+            <label for="amount">Amount (NPR)</label>
+            <input id="amount" name="amount" type="text" inputmode="decimal" placeholder="0.00" required>
+          </div>
+          <div class="field">
+            <label for="owner">Owner</label>
+            <select id="owner" name="owner"></select>
+            <input id="ownerCustom" class="hidden" type="text" maxlength="60" placeholder="Owner name" aria-label="Custom owner name">
+          </div>
+          <div class="field">
+            <label for="month">Month</label>
+            <input id="month" name="month" type="month" required>
+          </div>
+          <div class="field">
+            <button type="submit" class="btn primary submit-btn" id="btnSave">Add record</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" aria-label="Records">
+        <div class="card-head">
+          <h2>Records <span class="count-badge" id="showing">0</span></h2>
+        </div>
+        <div class="toolbar">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg>
+            <input id="search" type="search" placeholder="Search company or owner…" aria-label="Search records">
+          </div>
+          <select id="filterOwner" aria-label="Filter by owner"></select>
+          <select id="filterMonth" aria-label="Filter by month"></select>
+          <button class="btn primary" id="btnExportCsv" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+            Export CSV
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table id="recordsTable">
+            <thead>
+              <tr>
+                <th class="sortable" data-sort="company" scope="col">Company</th>
+                <th class="sortable" data-sort="owner" scope="col">Owner</th>
+                <th class="sortable num" data-sort="amount" scope="col">Amount (NPR)</th>
+                <th class="sortable" data-sort="month" scope="col">Month</th>
+                <th class="actions-col" scope="col"><span class="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+          <div class="empty hidden" id="emptyState">
+            <div class="empty-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/></svg>
+            </div>
+            <h3>No records match</h3>
+            <p>Try a different search, owner or month — or add a new record above.</p>
+          </div>
+        </div>
+        <div class="table-foot" id="tableFoot"></div>
+      </section>
+    </section>
+
+    <section id="panelSales" class="panel hidden" role="tabpanel" aria-labelledby="tabSales">
+      <section class="stats" id="salesStats" aria-label="Sales summary"></section>
+
+      <section class="card form-card" aria-label="Record a sale">
+        <div class="card-head">
+          <h2 id="saleFormTitle">Record a sale</h2>
+          <button class="btn link hidden" id="btnCancelSale" type="button">Cancel edit</button>
+        </div>
+        <form class="sale-form" id="saleForm" autocomplete="off" novalidate>
+          <div class="field span2">
+            <label for="sParty">Party name</label>
+            <input id="sParty" type="text" list="partyList" maxlength="140" placeholder="e.g. Himalayan French Cheese" required>
+          </div>
+          <div class="field">
+            <label for="sInvoice">Invoice no.</label>
+            <input id="sInvoice" type="text" maxlength="30" placeholder="e.g. 38">
+          </div>
+          <div class="field">
+            <label for="sDate">Date (AD)</label>
+            <input id="sDate" type="date">
+          </div>
+          <div class="field">
+            <label for="sMonth">Nepali month</label>
+            <select id="sMonth"></select>
+          </div>
+          <div class="field">
+            <label for="sPayment">Payment</label>
+            <select id="sPayment"></select>
+          </div>
+          <div class="field">
+            <label for="sStatus">Status</label>
+            <select id="sStatus">
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="field span2">
+            <label for="sVatNo">VAT no.</label>
+            <input id="sVatNo" type="text" inputmode="numeric" maxlength="20" placeholder="Optional">
+          </div>
+          <div class="field">
+            <label for="sBase">Without VAT (NPR)</label>
+            <input id="sBase" type="text" inputmode="decimal" placeholder="0.00">
+          </div>
+          <div class="field">
+            <label for="sVat">VAT (13%)</label>
+            <input id="sVat" type="text" inputmode="decimal" placeholder="0.00">
+          </div>
+          <div class="field">
+            <label for="sTotal">Total (NPR)</label>
+            <input id="sTotal" type="text" inputmode="decimal" placeholder="0.00">
+          </div>
+          <div class="field span2">
+            <label for="btnSaveSale">&nbsp;</label>
+            <button type="submit" class="btn primary submit-btn" id="btnSaveSale">Add sale</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" aria-label="Month-wise summary">
+        <div class="card-head">
+          <h2>Month-wise summary <span class="muted-note">FY 2083/84</span></h2>
+          <button class="btn link" id="btnAllMonths" type="button">Show all</button>
+        </div>
+        <div class="table-wrap">
+          <table class="summary-table" id="monthSummary">
+            <thead>
+              <tr>
+                <th scope="col">Nepali month</th>
+                <th class="num" scope="col">Invoices</th>
+                <th class="num" scope="col">Without VAT</th>
+                <th class="num" scope="col">VAT</th>
+                <th class="num" scope="col">Total</th>
+              </tr>
+            </thead>
+            <tbody id="monthSummaryBody"></tbody>
+          </table>
+        </div>
+        <p class="summary-note" id="monthSummaryNote">Click a month to filter the sales list. Cancelled invoices are excluded from totals.</p>
+      </section>
+
+      <section class="card" aria-label="Sales records">
+        <div class="card-head">
+          <h2>Sales <span class="count-badge" id="salesShowing">0</span></h2>
+        </div>
+        <div class="toolbar">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg>
+            <input id="sSearch" type="search" placeholder="Search party, invoice or VAT no…" aria-label="Search sales">
+          </div>
+          <select id="sFilterMonth" aria-label="Filter by Nepali month"></select>
+          <select id="sFilterPayment" aria-label="Filter by payment"></select>
+          <button class="btn primary" id="btnExportSales" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+            Export CSV
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table id="salesTable">
+            <thead>
+              <tr>
+                <th class="sortable" data-sort="party" scope="col">Party</th>
+                <th class="sortable" data-sort="month" scope="col">Month</th>
+                <th scope="col">Invoice</th>
+                <th class="sortable" data-sort="date" scope="col">Date</th>
+                <th class="sortable num" data-sort="base" scope="col">Without VAT</th>
+                <th class="sortable num" data-sort="vat" scope="col">VAT</th>
+                <th class="sortable num" data-sort="total" scope="col">Total (NPR)</th>
+                <th scope="col">Payment</th>
+                <th class="actions-col" scope="col"><span class="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="salesTbody"></tbody>
+          </table>
+          <div class="empty hidden" id="salesEmpty">
+            <div class="empty-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15v-4"/><path d="M12 15V8"/><path d="M16 15v-6"/></svg>
+            </div>
+            <h3>No sales in this view</h3>
+            <p>Pick another Nepali month, clear the filters, or add a sale above.</p>
+          </div>
+        </div>
+        <div class="table-foot" id="salesFoot"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-inner">
+      <p class="foot-note">
+        <span class="lock">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          Saved in this browser
+        </span>
+        <span>·</span>
+        <span>stays on this device, no server</span>
+      </p>
+      <div class="foot-actions">
+        <button class="btn ghost small" id="btnImport" type="button">Restore backup</button>
+        <button class="btn ghost small" id="btnSeed" type="button">Reset to Excel list</button>
+        <button class="btn danger small" id="btnClear" type="button">Clear all</button>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<datalist id="companyList"></datalist>
+<datalist id="partyList"></datalist>
+
+<dialog class="cloud-dialog" id="cloudDialog" aria-labelledby="cloudTitle">
+  <div class="cloud-card">
+    <div class="cloud-head">
+      <div>
+        <h2 id="cloudTitle">Supabase cloud</h2>
+        <p class="cloud-sub">Sync both registers to your own Supabase project.</p>
+      </div>
+      <button class="icon-btn" id="btnCloudClose" type="button" aria-label="Close cloud settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+
+    <p class="cloud-status" id="cloudStatus">Local only — data stays in this browser.</p>
+
+    <form id="cloudForm" autocomplete="off" novalidate>
+      <div class="cloud-grid">
+        <div class="field span2">
+          <label for="sbUrl">Project URL</label>
+          <input id="sbUrl" type="url" value="https://indwgxcxkjnbinpybfob.supabase.co" placeholder="https://your-project.supabase.co">
+        </div>
+        <div class="field span2">
+          <label for="sbKey">Publishable / anon key</label>
+          <input id="sbKey" type="text" spellcheck="false" value="sb_publishable_LZsZA9sdtGWb-9ma0NUKgw_ff1Hy--O" placeholder="sb_publishable_… or eyJhbGciOiJIUzI1NiIs…">
+        </div>
+        <div class="field">
+          <label for="sbEmail">Email</label>
+          <input id="sbEmail" type="email" autocomplete="username" placeholder="you@example.com" autofocus>
+        </div>
+        <div class="field">
+          <label for="sbPassword">Password</label>
+          <input id="sbPassword" type="password" autocomplete="current-password" placeholder="••••••••">
+        </div>
+      </div>
+      <div class="cloud-actions">
+        <button class="btn primary" id="btnCloudConnect" type="submit">Connect &amp; sign in</button>
+        <button class="btn" id="btnCloudSignOut" type="button" disabled>Sign out</button>
+      </div>
+    </form>
+
+    <div class="cloud-actions">
+      <button class="btn small" id="btnCloudPush" type="button" disabled>Push local → cloud</button>
+      <button class="btn small" id="btnCloudPull" type="button" disabled>Pull cloud → local</button>
+      <button class="btn small ghost" id="btnCloudRefresh" type="button" disabled>Refresh from cloud</button>
+    </div>
+
+    <p class="cloud-note">
+      <strong>First time?</strong> Run <code>supabase/schema.sql</code> in your project's SQL editor, then add users under
+      Authentication → Users (toggle <em>Auto Confirm User</em> if email confirmations are on). The account
+      <code>nepalhrms01@gmail.com</code> becomes superadmin automatically. Row-level
+      security enforces access in the database; the publishable key is safe in this file — never paste the service_role or secret key.
+    </p>
+  </div>
+</dialog>
+
+<dialog class="cloud-dialog" id="teamDialog">
+  <div class="cloud-card">
+    <div class="cloud-head">
+      <div>
+        <h2>Team &amp; access</h2>
+        <p class="cloud-sub">Approve teammates and choose what they can see and add.</p>
+      </div>
+      <button class="icon-btn" id="btnTeamClose" type="button" aria-label="Close team panel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <p class="cloud-status" id="teamStatus">Loading team…</p>
+    <div class="team-list" id="teamList"></div>
+    <div class="team-setup hidden" id="teamSetup">
+      <button class="btn small primary" id="btnCopySql" type="button">Copy setup SQL</button>
+      <button class="btn small ghost" id="btnOpenSql" type="button">Open SQL editor</button>
+    </div>
+
+    <div class="team-add">
+      <h3>Add teammate</h3>
+      <p>They can only view and add records; you pick the modules. They cannot edit or delete. New accounts start as pending.</p>
+      <form id="teamAddForm" autocomplete="off" novalidate>
+        <div class="cloud-grid">
+          <div class="field">
+            <label for="teamEmail">Email</label>
+            <input id="teamEmail" type="email" placeholder="teammate@example.com" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="teamPassword">Temporary password</label>
+            <input id="teamPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password">
+          </div>
+          <div class="field span2">
+            <label>Access</label>
+            <div class="team-perms">
+              <label class="perm"><input type="checkbox" id="teamAmountsView" checked> Amounts · view</label>
+              <label class="perm"><input type="checkbox" id="teamAmountsAdd" checked> Amounts · add</label>
+              <label class="perm"><input type="checkbox" id="teamSalesView" checked> Sales · view</label>
+              <label class="perm"><input type="checkbox" id="teamSalesAdd" checked> Sales · add</label>
+            </div>
+          </div>
+        </div>
+        <div class="cloud-actions">
+          <button class="btn primary" id="btnTeamAdd" type="submit">Add teammate</button>
+        </div>
+        <p class="cloud-status hidden" id="teamAddStatus"></p>
+      </form>
+    </div>
+
+    <p class="cloud-note">
+      Teammates view and add records only — editing and deleting stay with the admin. Approve a pending person by setting
+      their status to <strong>Active</strong> and saving. The app creates the login and sends a confirmation email; if mail
+      is not set up, confirm them in Supabase → Authentication → Users. Access is enforced by database policy.
+    </p>
+  </div>
+</dialog>
+
+<dialog class="cloud-dialog" id="profileDialog" aria-labelledby="profileTitle">
+  <div class="cloud-card">
+    <div class="cloud-head">
+      <div>
+        <h2 id="profileTitle">Your profile</h2>
+        <p class="cloud-sub">Change your name, picture and details.</p>
+      </div>
+      <button class="icon-btn" id="btnProfileClose" type="button" aria-label="Close profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="profile-top">
+      <span class="profile-avatar big" id="profileDialogAvatar" aria-hidden="true"></span>
+      <div class="profile-photo-actions">
+        <button class="btn small" id="btnAvatarPick" type="button">Change photo</button>
+        <button class="btn small ghost" id="btnAvatarRemove" type="button">Remove</button>
+        <p class="profile-email" id="profileEmail"></p>
+      </div>
+      <input type="file" id="avatarInput" accept="image/*" class="hidden">
+    </div>
+
+    <div class="cloud-grid">
+      <div class="field span2">
+        <label for="profileNameInput">Display name</label>
+        <input id="profileNameInput" type="text" maxlength="60" placeholder="Your name" autocomplete="name">
+      </div>
+      <div class="field span2">
+        <label for="profileDetails">Details</label>
+        <textarea id="profileDetails" maxlength="300" rows="3" placeholder="Job title, phone, address or a short note"></textarea>
+      </div>
+    </div>
+
+    <p class="cloud-status hidden" id="profileStatus"></p>
+    <div class="cloud-actions">
+      <button class="btn primary" id="btnProfileSave" type="button">Save changes</button>
+      <button class="btn danger" id="btnProfileLogout" type="button">Log out</button>
+    </div>
+    <p class="cloud-note">Name, details and photo are saved to your Supabase account and appear every time you sign in.</p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="fileInput" accept="application/json,.json" class="hidden">
+
+<noscript>
+  <div style="max-width:640px;margin:40px auto;padding:20px;border:1px solid #e3d8f4;border-radius:16px;color:#221536;background:#fff">
+    This register needs JavaScript enabled to save and show records.
+  </div>
+</noscript>
+
+<script type="text/plain" id="setupSql">
+-- NHRM Amounts — registers with team access control
+-- Run in Supabase Dashboard → SQL Editor → New query → Run.
+-- Safe to re-run: it upgrades the earlier schema and keeps settings you changed.
+--
+-- Access model:
+--   Admin (superadmin/editor) — full access + manage teammates
+--   Member                    — view and add records only; cannot edit or delete
+--   Pending                   — signed up, waiting for an admin to approve
+--   Disabled                  — no access to the registers
+-- Admins choose per person which modules (amounts / sales) they can view and add.
+-- nepalhrms01@gmail.com becomes superadmin; nhrms@account.com becomes member.
+-- Never put the service_role / secret key in the browser.
+
+-- ---------------------------------------------------------------------------
+-- Tables
+-- ---------------------------------------------------------------------------
+
+create table if not exists public.yushuu_amounts (
+  id text primary key,
+  company text not null,
+  amount numeric(14,2) not null check (amount >= 0),
+  owner text not null,
+  month text not null check (month ~ '^[0-9]{4}-[0-9]{2}$'),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.yushuu_sales (
+  id text primary key,
+  month text not null,
+  party text not null,
+  invoice text not null default '',
+  invoice_date date,
+  vat_no text not null default '',
+  base numeric(14,2) not null default 0 check (base >= 0),
+  vat numeric(14,2) not null default 0 check (vat >= 0),
+  total numeric(14,2) not null default 0 check (total >= 0),
+  payment text not null default 'Other',
+  status text not null default 'completed' check (status in ('completed', 'cancelled')),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.yushuu_profiles (
+  user_id uuid primary key references auth.users (id) on delete cascade,
+  email text not null default '',
+  role text not null default 'member',
+  created_at timestamptz not null default now()
+);
+
+-- Permission columns (added in v4).
+alter table public.yushuu_profiles add column if not exists status text;
+alter table public.yushuu_profiles add column if not exists can_view_amounts boolean;
+alter table public.yushuu_profiles add column if not exists can_add_amounts boolean;
+alter table public.yushuu_profiles add column if not exists can_view_sales boolean;
+alter table public.yushuu_profiles add column if not exists can_add_sales boolean;
+
+-- Fill values only where they are still empty, so re-running never resets
+-- permissions that an admin changed in the app.
+update public.yushuu_profiles set
+  status = coalesce(status, case when role = 'disabled' then 'disabled' else 'active' end),
+  can_view_amounts = coalesce(can_view_amounts, true),
+  can_add_amounts = coalesce(can_add_amounts, role in ('superadmin', 'editor', 'member')),
+  can_view_sales = coalesce(can_view_sales, true),
+  can_add_sales = coalesce(can_add_sales, role in ('superadmin', 'editor', 'member', 'sales'));
+
+alter table public.yushuu_profiles alter column status set default 'pending';
+alter table public.yushuu_profiles alter column status set not null;
+alter table public.yushuu_profiles alter column can_view_amounts set default true;
+alter table public.yushuu_profiles alter column can_view_amounts set not null;
+alter table public.yushuu_profiles alter column can_add_amounts set default true;
+alter table public.yushuu_profiles alter column can_add_amounts set not null;
+alter table public.yushuu_profiles alter column can_view_sales set default true;
+alter table public.yushuu_profiles alter column can_view_sales set not null;
+alter table public.yushuu_profiles alter column can_add_sales set default true;
+alter table public.yushuu_profiles alter column can_add_sales set not null;
+
+alter table public.yushuu_profiles drop constraint if exists yushuu_profiles_status_check;
+alter table public.yushuu_profiles add constraint yushuu_profiles_status_check
+  check (status in ('active', 'pending', 'disabled'));
+
+alter table public.yushuu_profiles drop constraint if exists yushuu_profiles_role_check;
+alter table public.yushuu_profiles add constraint yushuu_profiles_role_check
+  check (role in ('superadmin', 'editor', 'member', 'sales', 'viewer', 'disabled'));
+alter table public.yushuu_profiles alter column role set default 'member';
+
+create index if not exists yushuu_amounts_month_idx on public.yushuu_amounts (month);
+create index if not exists yushuu_sales_month_idx on public.yushuu_sales (month);
+
+create or replace function public.yushuu_set_updated_at()
+returns trigger
+language plpgsql
+as $$
+begin
+  new.updated_at = now();
+  return new;
+end;
+$$;
+
+drop trigger if exists yushuu_amounts_updated_at on public.yushuu_amounts;
+create trigger yushuu_amounts_updated_at
+  before update on public.yushuu_amounts
+  for each row execute function public.yushuu_set_updated_at();
+
+drop trigger if exists yushuu_sales_updated_at on public.yushuu_sales;
+create trigger yushuu_sales_updated_at
+  before update on public.yushuu_sales
+  for each row execute function public.yushuu_set_updated_at();
+
+-- ---------------------------------------------------------------------------
+-- Roles and permissions
+-- ---------------------------------------------------------------------------
+
+-- Only these two logins are admins by default; everyone else is a member.
+create or replace function public.yushuu_default_role(user_email text)
+returns text
+language sql
+immutable
+as $$
+  select case lower(coalesce(user_email, ''))
+    when 'nepalhrms01@gmail.com' then 'superadmin'
+    else 'member'
+  end
+$$;
+
+-- Reads the caller's role without triggering profile RLS recursion.
+create or replace function public.yushuu_role()
+returns text
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select role from public.yushuu_profiles where user_id = auth.uid()
+$$;
+
+create or replace function public.yushuu_is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select coalesce((
+    select role in ('superadmin', 'editor') and status = 'active'
+    from public.yushuu_profiles
+    where user_id = auth.uid()
+  ), false)
+$$;
+
+-- module is 'amounts' or 'sales'.
+create or replace function public.yushuu_can_view(module text)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select coalesce((
+    select status = 'active' and (
+      role in ('superadmin', 'editor')
+      or case when module = 'amounts' then (can_view_amounts or can_add_amounts) else (can_view_sales or can_add_sales) end
+    )
+    from public.yushuu_profiles
+    where user_id = auth.uid()
+  ), false)
+$$;
+
+create or replace function public.yushuu_can_add(module text)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select coalesce((
+    select status = 'active' and (
+      role in ('superadmin', 'editor')
+      or case when module = 'amounts' then can_add_amounts else can_add_sales end
+    )
+    from public.yushuu_profiles
+    where user_id = auth.uid()
+  ), false)
+$$;
+
+-- Every new auth user gets a profile row: admins active, everyone else pending.
+create or replace function public.yushuu_handle_new_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_role text := public.yushuu_default_role(new.email);
+begin
+  insert into public.yushuu_profiles (user_id, email, role, status)
+  values (
+    new.id,
+    coalesce(new.email, ''),
+    v_role,
+    case when v_role = 'superadmin' then 'active' else 'pending' end
+  )
+  on conflict (user_id) do nothing;
+  return new;
+end;
+$$;
+
+drop trigger if exists yushuu_on_auth_user_created on auth.users;
+create trigger yushuu_on_auth_user_created
+  after insert on auth.users
+  for each row execute function public.yushuu_handle_new_user();
+
+-- Backfill existing users as active so nobody is locked out by the upgrade.
+insert into public.yushuu_profiles (user_id, email, role, status)
+select
+  u.id,
+  coalesce(u.email, ''),
+  public.yushuu_default_role(u.email),
+  'active'
+from auth.users u
+on conflict (user_id) do nothing;
+
+-- ---------------------------------------------------------------------------
+-- Row level security
+-- ---------------------------------------------------------------------------
+
+alter table public.yushuu_amounts enable row level security;
+alter table public.yushuu_sales enable row level security;
+alter table public.yushuu_profiles enable row level security;
+
+revoke all on public.yushuu_amounts from anon;
+revoke all on public.yushuu_sales from anon;
+revoke all on public.yushuu_profiles from anon;
+
+grant select, insert, update, delete on public.yushuu_amounts to authenticated;
+grant select, insert, update, delete on public.yushuu_sales to authenticated;
+grant select, insert, update on public.yushuu_profiles to authenticated;
+
+-- Amounts: view/add by permission, edit/delete admin only.
+drop policy if exists "yushuu amounts read" on public.yushuu_amounts;
+create policy "yushuu amounts read"
+  on public.yushuu_amounts for select
+  to authenticated
+  using (public.yushuu_can_view('amounts'));
+
+drop policy if exists "yushuu amounts insert" on public.yushuu_amounts;
+create policy "yushuu amounts insert"
+  on public.yushuu_amounts for insert
+  to authenticated
+  with check (public.yushuu_can_add('amounts'));
+
+drop policy if exists "yushuu amounts update" on public.yushuu_amounts;
+create policy "yushuu amounts update"
+  on public.yushuu_amounts for update
+  to authenticated
+  using (public.yushuu_is_admin())
+  with check (public.yushuu_is_admin());
+
+drop policy if exists "yushuu amounts delete" on public.yushuu_amounts;
+create policy "yushuu amounts delete"
+  on public.yushuu_amounts for delete
+  to authenticated
+  using (public.yushuu_is_admin());
+
+-- Sales: view/add by permission, edit/delete admin only.
+drop policy if exists "yushuu sales read" on public.yushuu_sales;
+create policy "yushuu sales read"
+  on public.yushuu_sales for select
+  to authenticated
+  using (public.yushuu_can_view('sales'));
+
+drop policy if exists "yushuu sales insert" on public.yushuu_sales;
+create policy "yushuu sales insert"
+  on public.yushuu_sales for insert
+  to authenticated
+  with check (public.yushuu_can_add('sales'));
+
+drop policy if exists "yushuu sales update" on public.yushuu_sales;
+create policy "yushuu sales update"
+  on public.yushuu_sales for update
+  to authenticated
+  using (public.yushuu_is_admin())
+  with check (public.yushuu_is_admin());
+
+drop policy if exists "yushuu sales delete" on public.yushuu_sales;
+create policy "yushuu sales delete"
+  on public.yushuu_sales for delete
+  to authenticated
+  using (public.yushuu_is_admin());
+
+-- Profiles: read your own row (admins read all); only admins add or change.
+drop policy if exists "yushuu profiles read" on public.yushuu_profiles;
+create policy "yushuu profiles read"
+  on public.yushuu_profiles for select
+  to authenticated
+  using (user_id = auth.uid() or public.yushuu_is_admin());
+
+drop policy if exists "yushuu profiles insert" on public.yushuu_profiles;
+create policy "yushuu profiles insert"
+  on public.yushuu_profiles for insert
+  to authenticated
+  with check (public.yushuu_is_admin());
+
+drop policy if exists "yushuu profiles update" on public.yushuu_profiles;
+create policy "yushuu profiles update"
+  on public.yushuu_profiles for update
+  to authenticated
+  using (public.yushuu_is_admin())
+  with check (public.yushuu_is_admin());
+
+-- ---------------------------------------------------------------------------
+-- Notes
+-- 1. Teammates cannot edit or delete records — only view and add, and only in
+--    the modules an admin allows. Admins keep full access.
+-- 2. New sign-ups start as Pending; an admin approves them in the Team panel.
+-- 3. Supabase → Authentication → Providers → Email: keep "Confirm email" on,
+--    or teammates must click the confirmation link before they can sign in.
+-- 4. In the Team panel, "Add teammate" creates the login; if email delivery is
+--    not set up, confirm the user in Authentication → Users manually.
+-- ---------------------------------------------------------------------------
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  var AMOUNTS_KEY = "nhrms.company-amounts.v1";
+  var SALES_KEY = "nhrms.sales.v1";
+  var CLOUD_CONFIG_KEY = "nhrms.supabase.config";
+  var CLOUD_SESSION_KEY = "nhrms.supabase.session";
+  var REMEMBER_KEY = "nhrms.login.email";
+  var CLOUD_TABLES = { amounts: "yushuu_amounts", sales: "yushuu_sales", profiles: "yushuu_profiles" };
+  var CLOUD_DEFAULT_URL = "https://indwgxcxkjnbinpybfob.supabase.co";
+  var CLOUD_DEFAULT_KEY = "sb_publishable_LZsZA9sdtGWb-9ma0NUKgw_ff1Hy--O";
+  var SUPERADMIN_EMAIL = "nepalhrms01@gmail.com";
+  var SALES_EMAIL = "nhrms@account.com";
+  var BASE_OWNERS = ["Anita DD", "Akriti DD", "Yousuf"];
+  var FY = "2083/84";
+  var NEPALI_MONTHS = ["Shrawan", "Bhadra", "Ashoj", "Kartik", "Mangsir", "Poush", "Magh", "Falgun", "Chaitra", "Baisakh", "Jestha", "Ashadh"];
+  var PAYMENTS = ["Bank", "Cash", "Cheque", "Khalti", "eSewa", "Other"];
+
+  var SEED_AMOUNTS = [
+    ["Dekha Herabls", 5481.63, "Anita DD"],
+    ["Ayurpura Ayurveda", 1678.00, "Yousuf"],
+    ["Architectural Design Experts Pvt.", 111.87, "Akriti DD"],
+    ["SOUVENIR SAVING & CREDIT CO-OPERATIVE LTD", 7726.90, "Akriti DD"],
+    ["Gadhimai Enterprises", 474.00, "Akriti DD"],
+    ["Sara Marketing Pvt. Ltd.", 204.00, "Akriti DD"],
+    ["Samrat Exim Pvt. Ltd.", 475.00, "Akriti DD"],
+    ["Green Road (PNDC)", 25425.00, "Anita DD"],
+    ["Factory - Himalayan French Cheese", 1230.57, "Anita DD"],
+    ["Himalayan French Cheese", 1901.79, "Anita DD"],
+    ["Kama Jewels", 4027.32, "Anita DD"],
+    ["House of NEBA", 10739.52, "Anita DD"],
+    ["Shree Om Jewellers", 18794.16, "Anita DD"],
+    ["Sagarmatha Jalabidhyut Co. Ltd", 27967.50, "Anita DD"],
+    ["true meat", 335.00, "Anita DD"],
+    ["emilios pizza", 1789.92, "Anita DD"],
+    ["kamal rugs", 91285.92, "Akriti DD"],
+    ["pema rugs", 17451.72, "Akriti DD"],
+    ["marico bakes", 9397.08, "Akriti DD"],
+    ["silverconcept jewellers", 8054.64, "Akriti DD"],
+    ["Nepcol industries", 6623.10, "Anita DD"],
+    ["Arrownet", 20000.00, "Yousuf"]
+  ];
+
+  var SEED_SALES = [
+    ["Bhadra", "S.M.T Construction pvt.ltd", "4", "2026-09-09", "", 19800, 2574, 22374, "Bank"],
+    ["Bhadra", "A.O.P Global consultant pvt.ltd", "6", "2026-08-20", "", 14850, 1930.50, 16780.50, "Cheque"],
+    ["Bhadra", "Nepal Adarsha nirman pvt.ltd", "7", "2026-09-02", "", 44247.79, 5752.21, 50000, "Bank"],
+    ["Bhadra", "Naulo Koseli pvt.ltd", "8", "2026-09-02", "", 780, 101.40, 881.40, "Khalti"],
+    ["Bhadra", "AGK Partners PVT LTD", "29", "2026-09-13", "", 58320, 7581.60, 65901.60, "Bank"],
+    ["Bhadra", "Boddha knowledge pvt.ltd", "9", "2026-04-09", "", 17522.12, 2277.88, 19800, "Cheque"],
+    ["Bhadra", "Boddha knowledge pvt.ltd", "16", "2026-09-04", "", 0, 0, 11200, "Cheque"],
+    ["Bhadra", "Himalayan french cheese", "10", "2026-04-09", "", 3662.83, 476.17, 4139, "Khalti"],
+    ["Bhadra", "Jwala shop and services pvt.ltd", "11", "2026-09-13", "", 17820, 2316.60, 20136.60, "Khalti"],
+    ["Bhadra", "Jana upakar cooperatives", "5", "2026-09-17", "", 18810, 2445.30, 21255.30, "Khalti"],
+    ["Bhadra", "B.P.O Global pvt.ltd", "17", "2026-09-01", "", 1188, 154.44, 1342.44, "Khalti"],
+
+    ["Ashoj", "B.P.O Global pvt.ltd", "3", "2026-09-17", "", 1188, 154.44, 1342.44, "Khalti"],
+    ["Ashoj", "Naulo Koseli pvt.ltd", "18", "2026-09-18", "", 236.61, 30.75, 267.36, "Khalti"],
+    ["Ashoj", "Nepal Code Mantra Pvt.Ltd", "14", "2026-09-22", "", 22572, 2934.36, 25506.36, "Bank"],
+    ["Ashoj", "Suka Reform Pv.Ltd", "13", "2026-09-21", "", 14850, 1930.50, 16780, "Cheque"],
+    ["Ashoj", "Naulo Koseli pvt.ltd", "19", "2026-10-01", "", 4752, 617.76, 5369.76, "Bank"],
+    ["Ashoj", "Himalayan french cheese", "15", "2026-09-27", "", 4257, 553.41, 4810.41, "Khalti"],
+    ["Ashoj", "Nepal rural agriculture limited", "", "2026-10-06", "", 24750, 3217.50, 27967.50, "Bank"],
+    ["Ashoj", "PRO CONSULTING SERVICES NEPAL", "21", "2026-10-06", "", 34189.60, 4444.65, 38634.25, "Cheque"],
+    ["Ashoj", "EAST WEST SEEDS COMPANY", "24", "2026-10-12", "", 14850, 1930.50, 16780.50, "Bank"],
+    ["Ashoj", "mandala foods", "26", "2026-10-14", "", 6000, 780, 6780, "Bank"],
+    ["Ashoj", "Shaurya exim pvt.ltd", "25", "2026-10-14", "", 12870, 1673.10, 14543, "Cash"],
+    ["Ashoj", "pizza world pvt.ltd", "32", "", "", 42000, 5460, 47460, "Cheque"],
+    ["Ashoj", "ayurpura ayurveda pvt.ltd", "27", "", "", 495, 64.35, 559.35, "Bank"],
+    ["Ashoj", "Rural oriented youth movement nepal", "28", "2026-10-14", "", 47787.61, 6212.39, 54000, "Bank"],
+
+    ["Kartik", "New vision saving and credit", "34", "2026-10-28", "603162136", 2520, 327.62, 2847.60, "Bank"],
+    ["Kartik", "Emilios pizza", "36", "2026-10-28", "610232835", 1287, 167.31, 1454.31, "Bank"],
+    ["Kartik", "true meat", "37", "2026-10-28", "623461903", 297, 38.61, 335.61, "Bank"],
+    ["Kartik", "Himalayan french cheese", "38", "2026-10-28", "623461903", 4257, 553.41, 4810.41, "Bank"],
+    ["Kartik", "poultry mart pvt.ltd", "39", "2026-10-28", "609528592", 19008, 2471.04, 21479.04, "Bank"],
+    ["Kartik", "writelion tech pvt.ltd", "40", "2026-10-30", "609934148", 19585.48, 2546.11, 22131.59, "Bank"],
+    ["Kartik", "B.P.O Global pvt.ltd", "41", "2026-11-01", "619721770", 15444, 2007.72, 17451.72, "Bank"],
+    ["Kartik", "Mandala Foods pvt.ltd", "42", "2026-11-01", "623533826", 9900, 1287, 11187, "Bank", "cancelled"],
+    ["Kartik", "Team Sandesh", "43", "2026-11-01", "", 59400, 7722, 67122, "Bank"],
+    ["Kartik", "Jimmal group real state pvt.ltd", "44", "2026-11-01", "", 11880, 1544.40, 13424, "Bank"],
+    ["Kartik", "suvedas pvt.ltd", "45", "2026-11-01", "610502105", 10800, 1404, 12204, "Bank"],
+    ["Kartik", "cubix tech pvt.ltd", "46", "2026-11-01", "610219470", 16200, 2106, 18306, "Bank"],
+    ["Kartik", "Silver concept jewerly", "47", "2026-11-02", "138389257", 495, 64.35, 559.35, "Bank"],
+    ["Kartik", "Beyrouth nepal pvt.ltd", "48", "2026-11-02", "623593596", 2673, 347.49, 3020.49, "Bank"],
+    ["Kartik", "samjhauta Multipurpose cooperative limited", "51", "2026-11-03", "", 14256, 1853.28, 16109.28, "Bank"],
+    ["Kartik", "Rapti Impex pvt.ltd", "52", "2026-11-03", "623555532", 4752, 617.76, 5369.76, "Bank"],
+    ["Kartik", "shree Gaur Nitae Cosmetic pasal", "53", "2026-11-02", "603079780", 8316, 1081.08, 9397.08, "Bank"]
+  ];
+
+  var ICON_EDIT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+  var ICON_TRASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>';
+
+  var $ = function(id){ return document.getElementById(id); };
+  var el = {
+    stats: $("stats"),
+    form: $("entryForm"),
+    formTitle: $("formTitle"),
+    company: $("company"),
+    amount: $("amount"),
+    owner: $("owner"),
+    ownerCustom: $("ownerCustom"),
+    month: $("month"),
+    btnSave: $("btnSave"),
+    btnCancelEdit: $("btnCancelEdit"),
+    search: $("search"),
+    filterOwner: $("filterOwner"),
+    filterMonth: $("filterMonth"),
+    showing: $("showing"),
+    tbody: $("tbody"),
+    emptyState: $("emptyState"),
+    tableFoot: $("tableFoot"),
+    toast: $("toast"),
+    fileInput: $("fileInput"),
+    tabs: Array.prototype.slice.call(document.querySelectorAll(".tab")),
+    panelAmounts: $("panelAmounts"),
+    panelSales: $("panelSales"),
+    companyList: $("companyList"),
+    partyList: $("partyList"),
+    salesStats: $("salesStats"),
+    saleForm: $("saleForm"),
+    saleFormTitle: $("saleFormTitle"),
+    btnCancelSale: $("btnCancelSale"),
+    sParty: $("sParty"),
+    sInvoice: $("sInvoice"),
+    sDate: $("sDate"),
+    sMonth: $("sMonth"),
+    sPayment: $("sPayment"),
+    sStatus: $("sStatus"),
+    sVatNo: $("sVatNo"),
+    sBase: $("sBase"),
+    sVat: $("sVat"),
+    sTotal: $("sTotal"),
+    btnSaveSale: $("btnSaveSale"),
+    sSearch: $("sSearch"),
+    sFilterMonth: $("sFilterMonth"),
+    sFilterPayment: $("sFilterPayment"),
+    salesShowing: $("salesShowing"),
+    salesTbody: $("salesTbody"),
+    salesEmpty: $("salesEmpty"),
+    salesFoot: $("salesFoot"),
+    monthSummaryBody: $("monthSummaryBody"),
+    monthSummaryNote: $("monthSummaryNote"),
+    cloudDialog: $("cloudDialog"),
+    cloudBtnLabel: $("cloudBtnLabel"),
+    cloudDot: $("cloudDot"),
+    cloudStatus: $("cloudStatus"),
+    cloudForm: $("cloudForm"),
+    sbUrl: $("sbUrl"),
+    sbKey: $("sbKey"),
+    sbEmail: $("sbEmail"),
+    sbPassword: $("sbPassword"),
+    btnCloudConnect: $("btnCloudConnect"),
+    btnCloudSignOut: $("btnCloudSignOut"),
+    btnCloudPush: $("btnCloudPush"),
+    btnCloudPull: $("btnCloudPull"),
+    btnCloudRefresh: $("btnCloudRefresh"),
+    loginScreen: $("loginScreen"),
+    loginForm: $("loginForm"),
+    loginEmail: $("loginEmail"),
+    loginPassword: $("loginPassword"),
+    loginRemember: $("loginRemember"),
+    loginError: $("loginError"),
+    btnLogin: $("btnLogin"),
+    loginSubmitLabel: $("loginSubmitLabel"),
+    btnPwToggle: $("btnPwToggle"),
+    btnForgot: $("btnForgot"),
+    btnOffline: $("btnOffline"),
+    roleChip: $("roleChip"),
+    btnTeam: $("btnTeam"),
+    teamDialog: $("teamDialog"),
+    teamStatus: $("teamStatus"),
+    teamList: $("teamList"),
+    teamSetup: $("teamSetup"),
+    teamAddForm: $("teamAddForm"),
+    teamEmail: $("teamEmail"),
+    teamPassword: $("teamPassword"),
+    teamAmountsView: $("teamAmountsView"),
+    teamAmountsAdd: $("teamAmountsAdd"),
+    teamSalesView: $("teamSalesView"),
+    teamSalesAdd: $("teamSalesAdd"),
+    teamAddStatus: $("teamAddStatus"),
+    btnTeamAdd: $("btnTeamAdd"),
+    btnProfile: $("btnProfile"),
+    profileAvatar: $("profileAvatar"),
+    profileName: $("profileName"),
+    profileDialog: $("profileDialog"),
+    profileDialogAvatar: $("profileDialogAvatar"),
+    profileEmail: $("profileEmail"),
+    profileNameInput: $("profileNameInput"),
+    profileDetails: $("profileDetails"),
+    profileStatus: $("profileStatus"),
+    btnProfileSave: $("btnProfileSave"),
+    btnProfileLogout: $("btnProfileLogout"),
+    btnAvatarPick: $("btnAvatarPick"),
+    btnAvatarRemove: $("btnAvatarRemove"),
+    avatarInput: $("avatarInput")
+  };
+
+  var numFmt = new Intl.NumberFormat("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var monthFmt = new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric" });
+  var dateFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  var OWNER_CLASS = { "anita dd": "owner-emerald", "akriti dd": "owner-violet", "yousuf": "owner-amber" };
+  var OWNER_DOT = { "anita dd": "dot-emerald", "akriti dd": "dot-violet", "yousuf": "dot-amber" };
+  var PAY_CLASS = { "Bank": "pay-bank", "Cash": "pay-cash", "Cheque": "pay-cheque", "Khalti": "pay-khalti", "eSewa": "pay-esewa", "Other": "pay-other" };
+
+  var activeTab = "amounts";
+  var records = [];
+  var editingId = null;
+  var sortState = { key: null, dir: 1 };
+  var lastOwner = BASE_OWNERS[0];
+  var lastMonth = currentMonth();
+  var sales = [];
+  var saleEditingId = null;
+  var saleSort = { key: null, dir: 1 };
+  var lastSaleMonth = currentNepaliMonth();
+  var lastPayment = "Bank";
+  var toastTimer = null;
+  var cloud = { config: null, session: null, profile: null, connected: false, ready: false, busy: false, offline: false, error: "" };
+
+  function currentMonth(){
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+  }
+  function currentNepaliMonth(){
+    var d = new Date(), m = d.getMonth() + 1, day = d.getDate();
+    if (m === 1) return day >= 16 ? "Magh" : "Poush";
+    if (m === 2) return day >= 14 ? "Falgun" : "Magh";
+    if (m === 3) return day >= 15 ? "Chaitra" : "Falgun";
+    if (m === 4) return day >= 14 ? "Baisakh" : "Chaitra";
+    if (m === 5) return day >= 15 ? "Jestha" : "Baisakh";
+    if (m === 6) return day >= 15 ? "Ashadh" : "Jestha";
+    if (m === 7) return day >= 16 ? "Shrawan" : "Ashadh";
+    if (m === 8) return day >= 17 ? "Bhadra" : "Shrawan";
+    if (m === 9) return day >= 17 ? "Ashoj" : "Bhadra";
+    if (m === 10) return day >= 18 ? "Kartik" : "Ashoj";
+    if (m === 11) return day >= 17 ? "Mangsir" : "Kartik";
+    return day >= 17 ? "Poush" : "Mangsir";
+  }
+  function todayISO(){
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function uid(){
+    if (window.crypto && typeof crypto.randomUUID === "function") return crypto.randomUUID();
+    return "r-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 9);
+  }
+  function money(n){ return "Rs " + numFmt.format(Number(n) || 0); }
+  function esc(value){
+    return String(value).replace(/[&<>"']/g, function(c){
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function monthLabel(ym){
+    var parts = String(ym).split("-");
+    var y = Number(parts[0]), m = Number(parts[1]);
+    if (!y || !m) return ym;
+    return monthFmt.format(new Date(y, m - 1, 1));
+  }
+  function dateLabel(iso){
+    if (!iso) return "—";
+    var p = String(iso).split("-");
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    return isNaN(d.getTime()) ? iso : dateFmt.format(d);
+  }
+  function ownerClass(name){ return OWNER_CLASS[String(name).trim().toLowerCase()] || "owner-gray"; }
+  function ownerDot(name){ return OWNER_DOT[String(name).trim().toLowerCase()] || "dot-gray"; }
+  function payClass(name){ return PAY_CLASS[name] || "pay-other"; }
+  function round2(n){ return Math.round((Number(n) + Number.EPSILON) * 100) / 100; }
+  function isCompleted(r){ return r.status !== "cancelled"; }
+  function isCancelled(r){ return r.status === "cancelled"; }
+
+  function parseAmount(raw){
+    var cleaned = String(raw).replace(/[^0-9.\-]/g, "");
+    if (!cleaned || cleaned === "." || cleaned === "-") return NaN;
+    var n = Number(cleaned);
+    return Number.isFinite(n) ? n : NaN;
+  }
+  function toNumber(value, fallback){
+    if (typeof value === "number" && Number.isFinite(value)) return value;
+    if (value === null || value === undefined || value === "") return fallback;
+    var n = parseAmount(value);
+    return Number.isFinite(n) ? n : fallback;
+  }
+  function sumField(list, key){
+    return list.reduce(function(s, r){ return s + (Number(r[key]) || 0); }, 0);
+  }
+
+  /* ---------- Shared UI helpers ---------- */
+
+  function toast(message, options){
+    options = options || {};
+    el.toast.textContent = "";
+    var span = document.createElement("span");
+    span.textContent = message;
+    el.toast.appendChild(span);
+
+    if (options.actionLabel && typeof options.onAction === "function") {
+      var action = document.createElement("button");
+      action.type = "button";
+      action.className = "toast-action";
+      action.textContent = options.actionLabel;
+      action.addEventListener("click", function(){
+        hideToast();
+        options.onAction();
+      });
+      el.toast.appendChild(action);
+    }
+
+    clearTimeout(toastTimer);
+    el.toast.classList.add("show");
+    toastTimer = setTimeout(hideToast, 7000);
+  }
+  function hideToast(){
+    el.toast.classList.remove("show");
+    clearTimeout(toastTimer);
+  }
+  function download(filename, content, mime){
+    var blob = new Blob([content], { type: mime || "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+  }
+  function csvCell(value){
+    var s = String(value);
+    if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  /* ---------- Amounts register ---------- */
+
+  function buildSeed(){
+    var ym = currentMonth();
+    var now = Date.now();
+    return SEED_AMOUNTS.map(function(row, i){
+      return {
+        id: uid(),
+        company: row[0],
+        amount: row[1],
+        owner: row[2],
+        month: ym,
+        createdAt: new Date(now + i).toISOString()
+      };
+    });
+  }
+
+  function normalizeRecord(r){
+    if (!r || typeof r !== "object") return null;
+    var company = String(r.company == null ? "" : r.company).trim();
+    var owner = String(r.owner == null ? "" : r.owner).trim();
+    var amount = typeof r.amount === "number" ? r.amount : parseAmount(r.amount);
+    var month = String(r.month == null ? "" : r.month);
+    if (!company || !owner || !Number.isFinite(amount) || !/^\d{4}-\d{2}$/.test(month)) return null;
+    return {
+      id: typeof r.id === "string" && r.id ? r.id : uid(),
+      company: company,
+      owner: owner,
+      amount: round2(amount),
+      month: month,
+      createdAt: typeof r.createdAt === "string" && r.createdAt ? r.createdAt : new Date().toISOString()
+    };
+  }
+
+  function loadRecords(){
+    var raw;
+    try { raw = localStorage.getItem(AMOUNTS_KEY); } catch (e) { return buildSeed(); }
+    if (raw === null) return buildSeed();
+    try {
+      var parsed = JSON.parse(raw);
+      var list = Array.isArray(parsed) ? parsed : (parsed && parsed.records);
+      if (!Array.isArray(list)) return [];
+      return list.map(normalizeRecord).filter(Boolean);
+    } catch (e) { return []; }
+  }
+
+  function saveRecords(){
+    try {
+      localStorage.setItem(AMOUNTS_KEY, JSON.stringify({ app: "company-amounts", version: 1, records: records }));
+    } catch (e) {
+      toast("Could not save — browser storage is full or blocked.");
+    }
+  }
+
+  function ownerSet(){
+    var map = {};
+    BASE_OWNERS.forEach(function(o){ map[o] = true; });
+    records.forEach(function(r){ map[r.owner] = true; });
+    return Object.keys(map).sort(function(a, b){
+      var ia = BASE_OWNERS.indexOf(a), ib = BASE_OWNERS.indexOf(b);
+      if (ia !== -1 || ib !== -1) return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+      return a.localeCompare(b);
+    });
+  }
+
+  function getFilters(){
+    return {
+      q: el.search.value.trim().toLowerCase(),
+      owner: el.filterOwner.value,
+      month: el.filterMonth.value
+    };
+  }
+  function getFiltered(){
+    var f = getFilters();
+    return records.filter(function(r){
+      if (f.q && r.company.toLowerCase().indexOf(f.q) === -1 && r.owner.toLowerCase().indexOf(f.q) === -1) return false;
+      if (f.owner && r.owner !== f.owner) return false;
+      if (f.month && r.month !== f.month) return false;
+      return true;
+    });
+  }
+  function sortList(list){
+    var copy = list.slice();
+    if (!sortState.key) return copy;
+    copy.sort(function(a, b){
+      var av = a[sortState.key], bv = b[sortState.key];
+      var cmp;
+      if (sortState.key === "amount") cmp = av - bv;
+      else cmp = String(av).localeCompare(String(bv), undefined, { sensitivity: "base" });
+      if (cmp === 0) cmp = a.createdAt.localeCompare(b.createdAt);
+      return cmp * sortState.dir;
+    });
+    return copy;
+  }
+
+  function toggleCustomOwner(){
+    var isCustom = el.owner.value === "__custom";
+    el.ownerCustom.classList.toggle("hidden", !isCustom);
+    if (isCustom) el.ownerCustom.focus();
+  }
+  function renderFormOwners(preferred){
+    var owners = ownerSet();
+    var current = preferred || (el.owner.value === "__custom" ? "" : el.owner.value);
+    var html = owners.map(function(o){
+      return '<option value="' + esc(o) + '">' + esc(o) + "</option>";
+    }).join("");
+    html += '<option value="__custom">Other…</option>';
+    el.owner.innerHTML = html;
+    if (current && owners.indexOf(current) !== -1) el.owner.value = current;
+    else if (owners.indexOf(el.owner.value) === -1) el.owner.value = owners[0] || "__custom";
+    toggleCustomOwner();
+  }
+  function renderFilterOptions(){
+    var owners = ownerSet();
+    var currentOwner = el.filterOwner.value;
+    el.filterOwner.innerHTML = '<option value="">All owners</option>' + owners.map(function(o){
+      return '<option value="' + esc(o) + '">' + esc(o) + "</option>";
+    }).join("");
+    if (owners.indexOf(currentOwner) !== -1) el.filterOwner.value = currentOwner;
+    else el.filterOwner.value = "";
+
+    var months = {};
+    records.forEach(function(r){ months[r.month] = true; });
+    var monthList = Object.keys(months).sort().reverse();
+    var currentMonthFilter = el.filterMonth.value;
+    el.filterMonth.innerHTML = '<option value="">All months</option>' + monthList.map(function(m){
+      return '<option value="' + esc(m) + '">' + esc(monthLabel(m)) + "</option>";
+    }).join("");
+    if (monthList.indexOf(currentMonthFilter) !== -1) el.filterMonth.value = currentMonthFilter;
+    else el.filterMonth.value = "";
+  }
+
+  function renderStats(){
+    var list = getFiltered();
+    var total = list.reduce(function(sum, r){ return sum + r.amount; }, 0);
+    var owners = ownerSet();
+    var html = "";
+
+    html += '<article class="stat highlight">' +
+      '<p class="stat-label"><span class="dot dot-emerald"></span>Grand total</p>' +
+      '<p class="stat-value" title="' + esc(money(total)) + '">' + esc(money(total)) + "</p>" +
+      '<p class="stat-sub">' + list.length + (list.length === 1 ? " record" : " records") + " in current view</p>" +
+      "</article>";
+
+    html += '<article class="stat">' +
+      '<p class="stat-label"><span class="dot dot-gray"></span>Records</p>' +
+      '<p class="stat-value">' + list.length + "</p>" +
+      '<p class="stat-sub">of ' + records.length + " saved</p>" +
+      "</article>";
+
+    owners.forEach(function(owner){
+      var rows = list.filter(function(r){ return r.owner === owner; });
+      var sum = rows.reduce(function(s, r){ return s + r.amount; }, 0);
+      html += '<article class="stat">' +
+        '<p class="stat-label"><span class="dot ' + ownerDot(owner) + '"></span>' + esc(owner) + "</p>" +
+        '<p class="stat-value" title="' + esc(money(sum)) + '">' + esc(money(sum)) + "</p>" +
+        '<p class="stat-sub">' + rows.length + (rows.length === 1 ? " record" : " records") + "</p>" +
+        "</article>";
+    });
+
+    el.stats.innerHTML = html;
+  }
+
+  function actionButtons(name, id){
+    return '<div class="row-actions">' +
+      '<button class="icon-btn" type="button" data-act="edit" title="Edit" aria-label="Edit ' + esc(name) + '">' + ICON_EDIT + "</button>" +
+      '<button class="icon-btn del" type="button" data-act="delete" title="Delete" aria-label="Delete ' + esc(name) + '">' + ICON_TRASH + "</button>" +
+      "</div>";
+  }
+
+  function renderTable(){
+    var list = sortList(getFiltered());
+    var total = list.reduce(function(s, r){ return s + r.amount; }, 0);
+
+    el.showing.textContent = String(list.length);
+
+    el.tbody.innerHTML = list.map(function(r){
+      return "<tr data-id=\"" + esc(r.id) + "\">" +
+        '<td class="company" data-month="' + esc(monthLabel(r.month)) + '">' + esc(r.company) + "</td>" +
+        '<td><span class="pill ' + ownerClass(r.owner) + '">' + esc(r.owner) + "</span></td>" +
+        '<td class="num">' + numFmt.format(r.amount) + "</td>" +
+        '<td class="month-cell">' + esc(monthLabel(r.month)) + "</td>" +
+        "<td>" + actionButtons(r.company, r.id) + "</td>" +
+      "</tr>";
+    }).join("");
+
+    el.emptyState.classList.toggle("hidden", list.length !== 0);
+
+    el.tableFoot.innerHTML = "<span>" + list.length + " of " + records.length + " records</span>" +
+      '<span>Total <strong>' + esc(money(total)) + "</strong></span>";
+
+    Array.prototype.forEach.call(document.querySelectorAll("#recordsTable th.sortable"), function(th){
+      th.classList.remove("sorted-asc", "sorted-desc");
+      if (th.getAttribute("data-sort") === sortState.key) {
+        th.classList.add(sortState.dir === 1 ? "sorted-asc" : "sorted-desc");
+      }
+    });
+  }
+
+  function renderAll(){
+    renderFilterOptions();
+    renderStats();
+    renderTable();
+  }
+
+  function resetForm(preferredOwner, preferredMonth){
+    editingId = null;
+    el.form.reset();
+    el.ownerCustom.classList.add("hidden");
+    renderFormOwners(preferredOwner || lastOwner);
+    el.month.value = preferredMonth || lastMonth;
+    el.btnSave.textContent = "Add record";
+    el.formTitle.textContent = "Record an amount";
+    el.btnCancelEdit.classList.add("hidden");
+  }
+
+  function startEdit(id){
+    if (!canEditAmounts()) { toast("You can add records, but editing is admin-only."); return; }
+    var rec = records.filter(function(r){ return r.id === id; })[0];
+    if (!rec) return;
+    editingId = id;
+    el.company.value = rec.company;
+    el.amount.value = numFmt.format(rec.amount);
+    renderFormOwners(rec.owner);
+    el.owner.value = rec.owner;
+    toggleCustomOwner();
+    el.month.value = rec.month;
+    el.btnSave.textContent = "Update record";
+    el.formTitle.textContent = "Editing record";
+    el.btnCancelEdit.classList.remove("hidden");
+    el.form.scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(function(){ el.company.focus(); }, 250);
+  }
+
+  function handleSubmit(event){
+    event.preventDefault();
+    if (editingId ? !canEditAmounts() : !canAddAmounts()) {
+      toast("You don't have permission to change amounts.");
+      return;
+    }
+
+    var company = el.company.value.trim();
+    var amount = parseAmount(el.amount.value);
+    var owner = el.owner.value === "__custom" ? el.ownerCustom.value.trim() : el.owner.value;
+    var month = el.month.value;
+
+    if (!company) { toast("Enter the company name."); el.company.focus(); return; }
+    if (!Number.isFinite(amount) || amount <= 0) { toast("Enter a valid amount greater than zero."); el.amount.focus(); return; }
+    if (!owner || owner === "__custom") { toast("Choose or type an owner."); el.ownerCustom.focus(); return; }
+    if (!/^\d{4}-\d{2}$/.test(month)) { toast("Choose a month."); el.month.focus(); return; }
+
+    amount = round2(amount);
+    lastOwner = owner;
+    lastMonth = month;
+
+    if (editingId) {
+      var rec = records.filter(function(r){ return r.id === editingId; })[0];
+      if (rec) {
+        rec.company = company;
+        rec.amount = amount;
+        rec.owner = owner;
+        rec.month = month;
+        cloudUpsert(CLOUD_TABLES.amounts, rec, recordToDb);
+      }
+      saveRecords();
+      resetForm(owner, month);
+      renderAll();
+      toast('Updated "' + company + '".');
+      return;
+    }
+
+    var duplicate = records.filter(function(r){
+      return r.month === month && r.owner.toLowerCase() === owner.toLowerCase() && r.company.toLowerCase() === company.toLowerCase();
+    })[0];
+    if (duplicate) {
+      var proceed = window.confirm('"' + company + '" is already recorded for ' + monthLabel(month) + " under " + owner + " (" + money(duplicate.amount) + ").\n\nAdd another entry anyway?");
+      if (!proceed) { el.amount.focus(); return; }
+    }
+
+    var newRec = {
+      id: uid(),
+      company: company,
+      amount: amount,
+      owner: owner,
+      month: month,
+      createdAt: new Date().toISOString()
+    };
+    records.unshift(newRec);
+    saveRecords();
+    cloudInsert(CLOUD_TABLES.amounts, newRec, recordToDb);
+    resetForm(owner, month);
+    renderAll();
+    renderDatalists();
+    toast('Added "' + company + '" — ' + money(amount) + ".");
+  }
+
+  function deleteRecord(id){
+    if (!canEditAmounts()) { toast("Only an admin can delete records."); return; }
+    var idx = records.findIndex(function(r){ return r.id === id; });
+    if (idx === -1) return;
+    var rec = records[idx];
+    if (!window.confirm('Delete "' + rec.company + '" (' + money(rec.amount) + ", " + rec.owner + ")?")) return;
+
+    records.splice(idx, 1);
+    if (editingId === id) resetForm();
+    saveRecords();
+    cloudRemove(CLOUD_TABLES.amounts, id);
+    renderAll();
+    toast('Deleted "' + rec.company + '".', {
+      actionLabel: "Undo",
+      onAction: function(){
+        records.splice(Math.min(idx, records.length), 0, rec);
+        saveRecords();
+        cloudUpsert(CLOUD_TABLES.amounts, rec, recordToDb);
+        renderAll();
+        toast("Record restored.");
+      }
+    });
+  }
+
+  function exportAmountsCsv(){
+    var list = sortList(getFiltered());
+    if (!list.length) { toast("Nothing to export in the current view."); return; }
+    var lines = [["Company", "Owner", "Amount (NPR)", "Month"].map(csvCell).join(",")];
+    list.forEach(function(r){
+      lines.push([r.company, r.owner, r.amount.toFixed(2), r.month].map(csvCell).join(","));
+    });
+    download("company-amounts-" + todayISO() + ".csv", "\uFEFF" + lines.join("\r\n"), "text/csv;charset=utf-8");
+    toast("Exported " + list.length + " records to CSV.");
+  }
+
+  /* ---------- Sales register ---------- */
+
+  function buildSalesSeed(){
+    var now = Date.now();
+    return SEED_SALES.map(function(row, i){
+      return {
+        id: uid(),
+        month: row[0],
+        party: row[1],
+        invoice: row[2],
+        date: row[3],
+        vatNo: row[4],
+        base: row[5],
+        vat: row[6],
+        total: row[7],
+        payment: row[8],
+        status: row[9] || "completed",
+        createdAt: new Date(now + i).toISOString()
+      };
+    });
+  }
+
+  function normalizeSale(r){
+    if (!r || typeof r !== "object") return null;
+    var party = String(r.party == null ? "" : r.party).trim();
+    var month = String(r.month == null ? "" : r.month);
+    var base = toNumber(r.base, NaN);
+    var vat = toNumber(r.vat, NaN);
+    var total = toNumber(r.total, NaN);
+    if (!party || NEPALI_MONTHS.indexOf(month) === -1) return null;
+    if (!Number.isFinite(base) || !Number.isFinite(vat) || !Number.isFinite(total)) return null;
+    var payment = PAYMENTS.indexOf(r.payment) !== -1 ? r.payment : "Other";
+    var date = String(r.date == null ? "" : r.date);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) date = "";
+    return {
+      id: typeof r.id === "string" && r.id ? r.id : uid(),
+      month: month,
+      party: party,
+      invoice: String(r.invoice == null ? "" : r.invoice).trim(),
+      date: date,
+      vatNo: String(r.vatNo == null ? "" : r.vatNo).trim(),
+      base: round2(base),
+      vat: round2(vat),
+      total: round2(total),
+      payment: payment,
+      status: r.status === "cancelled" ? "cancelled" : "completed",
+      createdAt: typeof r.createdAt === "string" && r.createdAt ? r.createdAt : new Date().toISOString()
+    };
+  }
+
+  function loadSales(){
+    var raw;
+    try { raw = localStorage.getItem(SALES_KEY); } catch (e) { return buildSalesSeed(); }
+    if (raw === null) return buildSalesSeed();
+    try {
+      var parsed = JSON.parse(raw);
+      var list = Array.isArray(parsed) ? parsed : (parsed && parsed.records);
+      if (!Array.isArray(list)) return [];
+      return list.map(normalizeSale).filter(Boolean);
+    } catch (e) { return []; }
+  }
+
+  function saveSales(){
+    try {
+      localStorage.setItem(SALES_KEY, JSON.stringify({ app: "yushuu-sales", fy: FY, version: 1, records: sales }));
+    } catch (e) {
+      toast("Could not save — browser storage is full or blocked.");
+    }
+  }
+
+  function saleFilters(){
+    return {
+      q: el.sSearch.value.trim().toLowerCase(),
+      month: el.sFilterMonth.value,
+      payment: el.sFilterPayment.value
+    };
+  }
+  function getSalesFiltered(){
+    var f = saleFilters();
+    return sales.filter(function(r){
+      if (f.q &&
+          r.party.toLowerCase().indexOf(f.q) === -1 &&
+          r.invoice.toLowerCase().indexOf(f.q) === -1 &&
+          r.vatNo.toLowerCase().indexOf(f.q) === -1) return false;
+      if (f.month && r.month !== f.month) return false;
+      if (f.payment && r.payment !== f.payment) return false;
+      return true;
+    });
+  }
+  function saleSortList(list){
+    var copy = list.slice();
+    if (!saleSort.key) return copy;
+    copy.sort(function(a, b){
+      var av = a[saleSort.key], bv = b[saleSort.key], cmp;
+      if (saleSort.key === "total" || saleSort.key === "base" || saleSort.key === "vat") cmp = (Number(av) || 0) - (Number(bv) || 0);
+      else if (saleSort.key === "month") cmp = NEPALI_MONTHS.indexOf(av) - NEPALI_MONTHS.indexOf(bv);
+      else cmp = String(av || "").localeCompare(String(bv || ""), undefined, { sensitivity: "base" });
+      if (cmp === 0) cmp = a.createdAt.localeCompare(b.createdAt);
+      return cmp * saleSort.dir;
+    });
+    return copy;
+  }
+
+  function renderSaleStats(){
+    var list = getSalesFiltered();
+    var done = list.filter(isCompleted);
+    var cancelled = list.length - done.length;
+    var total = sumField(done, "total");
+    var base = sumField(done, "base");
+    var vat = sumField(done, "vat");
+    var scope = el.sFilterMonth.value || "all months";
+
+    var html = "";
+    html += '<article class="stat highlight">' +
+      '<p class="stat-label"><span class="dot dot-emerald"></span>Total sales</p>' +
+      '<p class="stat-value" title="' + esc(money(total)) + '">' + esc(money(total)) + "</p>" +
+      '<p class="stat-sub">' + done.length + (done.length === 1 ? " completed sale" : " completed sales") + " · " + esc(scope) + "</p>" +
+      "</article>";
+    html += '<article class="stat">' +
+      '<p class="stat-label"><span class="dot dot-violet"></span>Without VAT</p>' +
+      '<p class="stat-value" title="' + esc(money(base)) + '">' + esc(money(base)) + "</p>" +
+      '<p class="stat-sub">Taxable income</p>' +
+      "</article>";
+    html += '<article class="stat">' +
+      '<p class="stat-label"><span class="dot dot-amber"></span>VAT collected</p>' +
+      '<p class="stat-value" title="' + esc(money(vat)) + '">' + esc(money(vat)) + "</p>" +
+      '<p class="stat-sub">13% on taxable</p>' +
+      "</article>";
+    html += '<article class="stat">' +
+      '<p class="stat-label"><span class="dot dot-gray"></span>Invoices</p>' +
+      '<p class="stat-value">' + done.length + "</p>" +
+      '<p class="stat-sub">' + (cancelled ? cancelled + " cancelled excluded" : "in current view") + "</p>" +
+      "</article>";
+
+    el.salesStats.innerHTML = html;
+  }
+
+  function renderMonthSummary(){
+    var html = NEPALI_MONTHS.map(function(m){
+      var all = sales.filter(function(r){ return r.month === m; });
+      var done = all.filter(isCompleted);
+      var cancelled = all.length - done.length;
+      var base = sumField(done, "base");
+      var vat = sumField(done, "vat");
+      var total = sumField(done, "total");
+      var selected = el.sFilterMonth.value === m;
+      var empty = done.length === 0;
+      var cls = "summary-row" + (selected ? " is-selected" : "") + (empty ? " empty-month" : "");
+      var detail = empty ? "" : '<span class="sum-detail">' + done.length + " invoices · No VAT " + numFmt.format(base) + " · VAT " + numFmt.format(vat) + "</span>";
+      return '<tr class="' + cls + '" data-month="' + esc(m) + '" tabindex="0" role="button" aria-label="Show ' + esc(m) + ' sales">' +
+        '<td class="sum-month">' + esc(m) + (cancelled ? ' <span class="badge-cancel">' + cancelled + ' cancelled</span>' : "") + detail + "</td>" +
+        '<td class="num">' + done.length + "</td>" +
+        '<td class="num">' + (empty ? "—" : numFmt.format(base)) + "</td>" +
+        '<td class="num">' + (empty ? "—" : numFmt.format(vat)) + "</td>" +
+        '<td class="num">' + (empty ? "—" : numFmt.format(total)) + "</td>" +
+      "</tr>";
+    }).join("");
+
+    var allDone = sales.filter(isCompleted);
+    html += '<tr class="summary-total">' +
+      "<td>FY " + FY + '<span class="sum-detail">' + allDone.length + " invoices · No VAT " + numFmt.format(sumField(allDone, "base")) + " · VAT " + numFmt.format(sumField(allDone, "vat")) + "</span></td>" +
+      '<td class="num">' + allDone.length + "</td>" +
+      '<td class="num">' + numFmt.format(sumField(allDone, "base")) + "</td>" +
+      '<td class="num">' + numFmt.format(sumField(allDone, "vat")) + "</td>" +
+      '<td class="num">' + numFmt.format(sumField(allDone, "total")) + "</td>" +
+    "</tr>";
+
+    el.monthSummaryBody.innerHTML = html;
+
+    var cancelledTotal = sales.filter(isCancelled).length;
+    el.monthSummaryNote.textContent = "Click a month to filter the sales list. Cancelled invoices are excluded from totals." +
+      (cancelledTotal ? " (" + cancelledTotal + " cancelled in FY " + FY + ")" : "");
+  }
+
+  function renderSalesTable(){
+    var list = saleSortList(getSalesFiltered());
+    var done = list.filter(isCompleted);
+    var cancelled = list.length - done.length;
+    var total = sumField(done, "total");
+
+    el.salesShowing.textContent = String(list.length);
+
+    el.salesTbody.innerHTML = list.map(function(r){
+      var cancelled = isCancelled(r);
+      return '<tr data-id="' + esc(r.id) + '" class="' + (cancelled ? "is-cancelled" : "") + '">' +
+        '<td class="s-party">' +
+          '<div class="s-party-name">' + esc(r.party) + (cancelled ? ' <span class="badge-cancel">Cancelled</span>' : "") + "</div>" +
+          '<div class="s-mobile-meta">' + esc(r.month) +
+            (r.invoice ? " · Inv #" + esc(r.invoice) : "") +
+            (r.date ? " · " + esc(dateLabel(r.date)) : "") + "</div>" +
+          '<div class="s-mobile-amounts">No VAT ' + numFmt.format(r.base) + " · VAT " + numFmt.format(r.vat) + "</div>" +
+        "</td>" +
+        '<td class="s-month">' + esc(r.month) + "</td>" +
+        '<td class="s-invoice">' + (r.invoice ? "#" + esc(r.invoice) : "—") + "</td>" +
+        '<td class="s-date">' + esc(dateLabel(r.date)) + "</td>" +
+        '<td class="num s-base">' + numFmt.format(r.base) + "</td>" +
+        '<td class="num s-vat">' + numFmt.format(r.vat) + "</td>" +
+        '<td class="num s-total">' + numFmt.format(r.total) + "</td>" +
+        '<td class="s-pay"><span class="pill ' + payClass(r.payment) + '">' + esc(r.payment) + "</span></td>" +
+        '<td class="s-actions">' + actionButtons(r.party, r.id) + "</td>" +
+      "</tr>";
+    }).join("");
+
+    el.salesEmpty.classList.toggle("hidden", list.length !== 0);
+
+    el.salesFoot.innerHTML = "<span>" + list.length + " of " + sales.length + " sales" +
+      (cancelled ? " · " + cancelled + " cancelled" : "") + "</span>" +
+      '<span>Completed total <strong>' + esc(money(total)) + "</strong></span>";
+
+    Array.prototype.forEach.call(document.querySelectorAll("#salesTable th.sortable"), function(th){
+      th.classList.remove("sorted-asc", "sorted-desc");
+      if (th.getAttribute("data-sort") === saleSort.key) {
+        th.classList.add(saleSort.dir === 1 ? "sorted-asc" : "sorted-desc");
+      }
+    });
+  }
+
+  function renderSalesAll(){
+    renderSaleStats();
+    renderMonthSummary();
+    renderSalesTable();
+  }
+
+  function fillSalesSelections(){
+    var monthOpts = NEPALI_MONTHS.map(function(m){
+      return '<option value="' + esc(m) + '">' + esc(m) + "</option>";
+    }).join("");
+    el.sMonth.innerHTML = monthOpts;
+    el.sFilterMonth.innerHTML = '<option value="">All months</option>' + monthOpts;
+    var payOpts = PAYMENTS.map(function(p){
+      return '<option value="' + esc(p) + '">' + esc(p) + "</option>";
+    }).join("");
+    el.sPayment.innerHTML = payOpts;
+    el.sFilterPayment.innerHTML = '<option value="">All payments</option>' + payOpts;
+  }
+
+  function resetSaleForm(preferredMonth, preferredPayment){
+    saleEditingId = null;
+    el.saleForm.reset();
+    el.sMonth.value = preferredMonth || lastSaleMonth;
+    el.sPayment.value = preferredPayment || lastPayment;
+    el.sStatus.value = "completed";
+    el.btnSaveSale.textContent = "Add sale";
+    el.saleFormTitle.textContent = "Record a sale";
+    el.btnCancelSale.classList.add("hidden");
+  }
+
+  function startSaleEdit(id){
+    if (!canEditSales()) { toast("You can add sales, but editing is admin-only."); return; }
+    var rec = sales.filter(function(r){ return r.id === id; })[0];
+    if (!rec) return;
+    saleEditingId = id;
+    el.sParty.value = rec.party;
+    el.sInvoice.value = rec.invoice;
+    el.sDate.value = rec.date;
+    el.sMonth.value = rec.month;
+    el.sPayment.value = rec.payment;
+    el.sStatus.value = rec.status;
+    el.sVatNo.value = rec.vatNo;
+    el.sBase.value = numFmt.format(rec.base);
+    el.sVat.value = numFmt.format(rec.vat);
+    el.sTotal.value = numFmt.format(rec.total);
+    el.btnSaveSale.textContent = "Update sale";
+    el.saleFormTitle.textContent = "Editing sale";
+    el.btnCancelSale.classList.remove("hidden");
+    el.saleForm.scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(function(){ el.sParty.focus(); }, 250);
+  }
+
+  function handleSaleSubmit(event){
+    event.preventDefault();
+    if (saleEditingId ? !canEditSales() : !canAddSales()) {
+      toast("You don't have permission to change sales.");
+      return;
+    }
+
+    var party = el.sParty.value.trim();
+    var month = el.sMonth.value;
+    var invoice = el.sInvoice.value.trim();
+    var date = el.sDate.value;
+    var vatNo = el.sVatNo.value.trim();
+    var payment = el.sPayment.value;
+    var status = el.sStatus.value;
+
+    if (!party) { toast("Enter the party name."); el.sParty.focus(); return; }
+    if (NEPALI_MONTHS.indexOf(month) === -1) { toast("Choose a Nepali month."); el.sMonth.focus(); return; }
+
+    var base = parseAmount(el.sBase.value);
+    var vat = parseAmount(el.sVat.value);
+    var total = parseAmount(el.sTotal.value);
+    base = Number.isFinite(base) ? round2(base) : null;
+    vat = Number.isFinite(vat) ? round2(vat) : null;
+    total = Number.isFinite(total) ? round2(total) : null;
+
+    if (total === null) {
+      if (base === null && vat === null) { toast("Enter the amount."); el.sBase.focus(); return; }
+      base = base === null ? 0 : base;
+      vat = vat === null ? round2(base * 0.13) : vat;
+      total = round2(base + vat);
+    } else if (base === null) {
+      base = round2(total / 1.13);
+      vat = round2(total - base);
+    } else if (vat === null) {
+      vat = round2(total - base);
+    }
+
+    base = round2(base);
+    vat = round2(vat);
+    total = round2(total);
+
+    if (!(total > 0) && !(base > 0)) { toast("Total must be greater than zero."); el.sTotal.focus(); return; }
+    if (base < 0 || vat < 0 || total < 0) { toast("Amounts cannot be negative."); return; }
+    if (PAYMENTS.indexOf(payment) === -1) payment = "Other";
+
+    lastSaleMonth = month;
+    lastPayment = payment;
+
+    if (saleEditingId) {
+      var rec = sales.filter(function(r){ return r.id === saleEditingId; })[0];
+      if (rec) {
+        rec.party = party;
+        rec.month = month;
+        rec.invoice = invoice;
+        rec.date = date;
+        rec.vatNo = vatNo;
+        rec.base = base;
+        rec.vat = vat;
+        rec.total = total;
+        rec.payment = payment;
+        rec.status = status;
+        cloudUpsert(CLOUD_TABLES.sales, rec, saleToDb);
+      }
+      saveSales();
+      el.sFilterMonth.value = month;
+      resetSaleForm(month, payment);
+      renderSalesAll();
+      renderDatalists();
+      toast('Updated sale for "' + party + '".');
+      return;
+    }
+
+    if (invoice) {
+      var duplicate = sales.filter(function(r){
+        return r.month === month && r.invoice && r.invoice.toLowerCase() === invoice.toLowerCase();
+      })[0];
+      if (duplicate) {
+        var proceed = window.confirm('Invoice #' + invoice + " is already recorded for " + month + " (" + duplicate.party + ").\n\nAdd another sale anyway?");
+        if (!proceed) { el.sInvoice.focus(); return; }
+      }
+    }
+
+    var newSale = {
+      id: uid(),
+      month: month,
+      party: party,
+      invoice: invoice,
+      date: date,
+      vatNo: vatNo,
+      base: base,
+      vat: vat,
+      total: total,
+      payment: payment,
+      status: status,
+      createdAt: new Date().toISOString()
+    };
+    sales.unshift(newSale);
+    saveSales();
+    cloudInsert(CLOUD_TABLES.sales, newSale, saleToDb);
+    el.sFilterMonth.value = month;
+    el.sFilterPayment.value = "";
+    resetSaleForm(month, payment);
+    renderSalesAll();
+    renderDatalists();
+    toast('Added sale for "' + party + '" — ' + money(total) + ".");
+  }
+
+  function deleteSale(id){
+    if (!canEditSales()) { toast("Only an admin can delete sales."); return; }
+    var idx = sales.findIndex(function(r){ return r.id === id; });
+    if (idx === -1) return;
+    var rec = sales[idx];
+    if (!window.confirm('Delete the sale for "' + rec.party + '" (' + money(rec.total) + ", " + rec.month + ")?")) return;
+
+    sales.splice(idx, 1);
+    if (saleEditingId === id) resetSaleForm();
+    saveSales();
+    cloudRemove(CLOUD_TABLES.sales, id);
+    renderSalesAll();
+    toast('Deleted sale for "' + rec.party + '".', {
+      actionLabel: "Undo",
+      onAction: function(){
+        sales.splice(Math.min(idx, sales.length), 0, rec);
+        saveSales();
+        cloudUpsert(CLOUD_TABLES.sales, rec, saleToDb);
+        renderSalesAll();
+        toast("Sale restored.");
+      }
+    });
+  }
+
+  function exportSalesCsv(){
+    var list = saleSortList(getSalesFiltered());
+    if (!list.length) { toast("Nothing to export in the current view."); return; }
+    var lines = [["Month", "Party", "Invoice No", "Date", "VAT No", "Without VAT", "VAT", "Total", "Payment", "Status"].map(csvCell).join(",")];
+    list.forEach(function(r){
+      lines.push([r.month, r.party, r.invoice, r.date, r.vatNo, r.base.toFixed(2), r.vat.toFixed(2), r.total.toFixed(2), r.payment, r.status].map(csvCell).join(","));
+    });
+    var suffix = el.sFilterMonth.value ? el.sFilterMonth.value.toLowerCase() : "all-months";
+    download("yushuu-sales-" + suffix + "-" + todayISO() + ".csv", "\uFEFF" + lines.join("\r\n"), "text/csv;charset=utf-8");
+    toast("Exported " + list.length + " sales to CSV.");
+  }
+
+  /* ---------- Shared persistence ---------- */
+
+  function renderDatalists(){
+    var names = {};
+    records.forEach(function(r){ names[r.company] = true; });
+    sales.forEach(function(s){ names[s.party] = true; });
+    var html = Object.keys(names).sort(function(a, b){ return a.localeCompare(b, undefined, { sensitivity: "base" }); })
+      .map(function(n){ return '<option value="' + esc(n) + '"></option>'; }).join("");
+    el.companyList.innerHTML = html;
+    el.partyList.innerHTML = html;
+  }
+
+  function exportBackup(){
+    var payload = {
+      app: "yushuu-register",
+      version: 2,
+      exportedAt: new Date().toISOString(),
+      amounts: records,
+      sales: sales
+    };
+    download("yushuu-register-backup-" + todayISO() + ".json", JSON.stringify(payload, null, 2), "application/json");
+    toast("Backup file downloaded.");
+  }
+
+  function importBackup(file){
+    if (!canEdit()) { toast("Your role is read-only."); return; }
+    var reader = new FileReader();
+    reader.onload = function(){
+      try {
+        var data = JSON.parse(String(reader.result));
+        var amountsList = Array.isArray(data) ? data : (Array.isArray(data.amounts) ? data.amounts : (Array.isArray(data.records) ? data.records : null));
+        var salesList = Array.isArray(data.sales) ? data.sales : null;
+        if (!amountsList && !salesList) throw new Error("No register data found in this file.");
+
+        var normalizedAmounts = amountsList ? amountsList.map(normalizeRecord).filter(Boolean) : null;
+        var normalizedSales = salesList ? salesList.map(normalizeSale).filter(Boolean) : null;
+        if (amountsList && (!normalizedAmounts || !normalizedAmounts.length)) throw new Error("No valid amount records found in this file.");
+        if (salesList && (!normalizedSales || !normalizedSales.length)) throw new Error("No valid sales found in this file.");
+
+        var parts = [];
+        if (normalizedAmounts) parts.push(normalizedAmounts.length + " amount records");
+        if (normalizedSales) parts.push(normalizedSales.length + " sales");
+        var ok = window.confirm("Restore " + parts.join(" and ") + " from this backup?\n\nThis replaces the current data in those registers.");
+        if (!ok) return;
+
+        if (normalizedAmounts) records = normalizedAmounts;
+        if (normalizedSales) sales = normalizedSales;
+        resetForm();
+        resetSaleForm();
+        saveRecords();
+        saveSales();
+        if (cloudLive()) cloudPushAll(true).catch(cloudSyncError);
+        renderAll();
+        renderSalesAll();
+        renderDatalists();
+        toast("Restored " + parts.join(" and ") + ".");
+      } catch (err) {
+        window.alert("Could not read that backup file.\n\n" + err.message);
+      }
+    };
+    reader.onerror = function(){ window.alert("Could not open that file."); };
+    reader.readAsText(file);
+  }
+
+  function resetToSeed(){
+    if (!canEdit()) { toast("Your role is read-only."); return; }
+    if (activeTab === "sales") {
+      if (!window.confirm("Replace all " + sales.length + " sales with the " + SEED_SALES.length + " sales from the workbook?")) return;
+      sales = buildSalesSeed();
+      el.sFilterMonth.value = "";
+      el.sFilterPayment.value = "";
+      resetSaleForm(currentNepaliMonth(), lastPayment);
+      saveSales();
+      cloudPushSalesQuiet();
+      renderSalesAll();
+      renderDatalists();
+      toast("Restored " + SEED_SALES.length + " sales from the workbook.");
+      return;
+    }
+    if (!window.confirm("Replace all " + records.length + " records with the 22 companies from the Excel sheet?")) return;
+    records = buildSeed();
+    resetForm(BASE_OWNERS[0], currentMonth());
+    saveRecords();
+    cloudPushAmountsQuiet();
+    renderAll();
+    renderDatalists();
+    toast("Restored the 22 companies from the Excel list.");
+  }
+
+  function clearAll(){
+    if (!canEdit()) { toast("Your role is read-only."); return; }
+    if (activeTab === "sales") {
+      if (!sales.length) { toast("There are no sales to clear."); return; }
+      if (!window.confirm("Delete all " + sales.length + " sales? This cannot be undone.")) return;
+      sales = [];
+      resetSaleForm();
+      saveSales();
+      cloudPushSalesQuiet();
+      renderSalesAll();
+      renderDatalists();
+      toast("All sales cleared.");
+      return;
+    }
+    if (!records.length) { toast("There are no records to clear."); return; }
+    if (!window.confirm("Delete all " + records.length + " records? This cannot be undone.")) return;
+    records = [];
+    resetForm();
+    saveRecords();
+    cloudPushAmountsQuiet();
+    renderAll();
+    renderDatalists();
+    toast("All records cleared.");
+  }
+
+  /* ---------- Supabase cloud ---------- */
+
+  function loadCloudPrefs(){
+    try { cloud.config = JSON.parse(localStorage.getItem(CLOUD_CONFIG_KEY) || "null"); } catch (e) { cloud.config = null; }
+    try { cloud.session = JSON.parse(localStorage.getItem(CLOUD_SESSION_KEY) || "null"); } catch (e) { cloud.session = null; }
+    if (!cloud.config || typeof cloud.config.url !== "string" || typeof cloud.config.key !== "string") cloud.config = null;
+    if (!cloud.session || typeof cloud.session.access_token !== "string") cloud.session = null;
+    if (cloud.config && cloud.config.url.toLowerCase().indexOf("indwgxcxkjnpybfob") !== -1) {
+      cloud.config.url = CLOUD_DEFAULT_URL;
+      try { localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify(cloud.config)); } catch (e) { /* ignore */ }
+    }
+  }
+  function saveCloudSession(){
+    try {
+      if (cloud.session) localStorage.setItem(CLOUD_SESSION_KEY, JSON.stringify(cloud.session));
+      else localStorage.removeItem(CLOUD_SESSION_KEY);
+    } catch (e) { /* storage blocked */ }
+  }
+  function cloudLive(){ return cloud.connected && cloud.ready; }
+
+  function currentRole(){
+    if (cloud.offline) return "offline";
+    return (cloud.profile && cloud.profile.role) || "";
+  }
+  function profileStatus(){
+    if (cloud.offline) return "active";
+    return (cloud.profile && cloud.profile.status) || "active";
+  }
+  function isAdminLike(){
+    var role = currentRole();
+    return role === "superadmin" || role === "editor";
+  }
+  function hasPerm(name){
+    return !!(cloud.profile && typeof cloud.profile[name] === "boolean");
+  }
+  function canViewAmounts(){
+    if (cloud.offline) return true;
+    if (profileStatus() !== "active") return false;
+    if (isAdminLike()) return true;
+    if (hasPerm("can_add_amounts") && cloud.profile.can_add_amounts) return true;
+    if (hasPerm("can_view_amounts")) return !!cloud.profile.can_view_amounts;
+    var role = currentRole();
+    return role === "member" || role === "sales" || role === "viewer";
+  }
+  function canAddAmounts(){
+    if (cloud.offline) return true;
+    if (profileStatus() !== "active") return false;
+    if (isAdminLike()) return true;
+    if (hasPerm("can_add_amounts")) return !!cloud.profile.can_add_amounts;
+    return currentRole() === "member";
+  }
+  function canViewSales(){
+    if (cloud.offline) return true;
+    if (profileStatus() !== "active") return false;
+    if (isAdminLike()) return true;
+    if (hasPerm("can_add_sales") && cloud.profile.can_add_sales) return true;
+    if (hasPerm("can_view_sales")) return !!cloud.profile.can_view_sales;
+    var role = currentRole();
+    return role === "member" || role === "sales" || role === "viewer";
+  }
+  function canAddSales(){
+    if (cloud.offline) return true;
+    if (profileStatus() !== "active") return false;
+    if (isAdminLike()) return true;
+    if (hasPerm("can_add_sales")) return !!cloud.profile.can_add_sales;
+    var role = currentRole();
+    return role === "member" || role === "sales";
+  }
+  function canEditAmounts(){ return cloud.offline || isAdminLike(); }
+  function canEditSales(){ return cloud.offline || isAdminLike(); }
+  function canEdit(){ return cloud.offline || isAdminLike(); }
+  function isSuperadmin(){ return currentRole() === "superadmin"; }
+  function isReadOnlyRole(){ return !canAddAmounts() && !canAddSales(); }
+
+  function applyRoleUI(){
+    var role = currentRole();
+    var viewAmounts = canViewAmounts();
+    var viewSales = canViewSales();
+    document.body.classList.toggle("no-edit-amounts", !canEditAmounts());
+    document.body.classList.toggle("no-edit-sales", !canEditSales());
+    document.body.classList.toggle("no-add-amounts", !canAddAmounts());
+    document.body.classList.toggle("no-add-sales", !canAddSales());
+    document.body.classList.toggle("no-view-amounts", !viewAmounts);
+    document.body.classList.toggle("no-view-sales", !viewSales);
+    var showChip = role && role !== "offline";
+    el.roleChip.className = "role-chip" + (role === "superadmin" ? "" : " " + role);
+    el.roleChip.textContent = showChip ? role : "";
+    el.roleChip.classList.toggle("hidden", !showChip);
+    el.btnTeam.classList.toggle("hidden", !isSuperadmin());
+    if (activeTab === "amounts" && !viewAmounts && viewSales) setTab("sales");
+    else if (activeTab === "sales" && !viewSales && viewAmounts) setTab("amounts");
+    renderProfile();
+    updateCloudUI();
+  }
+
+  /* ---------- Profile ---------- */
+  var profileDraft = { avatar: "" };
+
+  function profileMeta(){
+    return (cloud.session && cloud.session.meta) || {};
+  }
+  function profileLabel(meta, email){
+    var name = (meta && meta.display_name ? String(meta.display_name) : "").trim();
+    if (name) return name;
+    var local = String(email || "").split("@")[0] || "";
+    return local ? local.replace(/[._-]+/g, " ").replace(/\b\w/g, function(c){ return c.toUpperCase(); }) : "Profile";
+  }
+  function paintAvatar(node, meta, email){
+    if (!node) return;
+    var avatar = meta && typeof meta.avatar_url === "string" ? meta.avatar_url : "";
+    node.textContent = "";
+    if (/^data:image\/(png|jpe?g|webp|gif);base64,/i.test(avatar)) {
+      var img = document.createElement("img");
+      img.src = avatar;
+      img.alt = "";
+      node.appendChild(img);
+    } else {
+      node.textContent = (profileLabel(meta, email).charAt(0) || "?").toUpperCase();
+    }
+  }
+  function renderProfile(){
+    var on = cloud.connected && !cloud.offline && !!cloud.session;
+    el.btnProfile.classList.toggle("hidden", !on);
+    var meta = profileMeta();
+    var email = (cloud.session && cloud.session.email) || "";
+    var name = String(meta.display_name || "").trim();
+    el.profileName.textContent = name;
+    el.profileName.classList.toggle("hidden", !name);
+    paintAvatar(el.profileAvatar, meta, email);
+    el.btnProfile.setAttribute("aria-label", name ? "Profile — " + name : "Open profile");
+  }
+  function setProfileStatus(message, kind){
+    el.profileStatus.className = "cloud-status" + (kind ? " " + kind : "") + (message ? "" : " hidden");
+    el.profileStatus.textContent = message || "";
+  }
+  function fillProfileDialog(){
+    var meta = profileMeta();
+    var email = (cloud.session && cloud.session.email) || "";
+    profileDraft.avatar = typeof meta.avatar_url === "string" ? meta.avatar_url : "";
+    el.profileNameInput.value = meta.display_name || "";
+    el.profileDetails.value = meta.details || "";
+    el.profileEmail.textContent = email;
+    paintAvatar(el.profileDialogAvatar, { avatar_url: profileDraft.avatar }, email);
+    setProfileStatus("");
+  }
+  function openProfile(){
+    if (!cloud.connected || !cloud.session) { toast("Sign in first to manage your profile."); return; }
+    fillProfileDialog();
+    if (typeof el.profileDialog.showModal === "function") el.profileDialog.showModal();
+    else el.profileDialog.setAttribute("open", "");
+    setTimeout(function(){ el.profileNameInput.focus(); }, 50);
+  }
+  async function saveProfile(){
+    var name = el.profileNameInput.value.trim().replace(/\s+/g, " ");
+    var details = el.profileDetails.value.trim();
+    if (!name) { setProfileStatus("Enter your display name.", "err"); el.profileNameInput.focus(); return; }
+    el.btnProfileSave.disabled = true;
+    setProfileStatus("Saving…");
+    try {
+      var next = Object.assign({}, profileMeta(), {
+        display_name: name,
+        details: details,
+        avatar_url: profileDraft.avatar || ""
+      });
+      var user = await cloudRequest("/auth/v1/user", { method: "PUT", body: JSON.stringify({ data: next }) });
+      cloud.session.meta = (user && user.user_metadata) || next;
+      saveCloudSession();
+      renderProfile();
+      setProfileStatus("Saved.", "ok");
+      toast("Profile updated.");
+      setTimeout(function(){ if (el.profileDialog.open) el.profileDialog.close(); }, 700);
+    } catch (err) {
+      setProfileStatus("Could not save: " + (err.message || err), "err");
+    } finally {
+      el.btnProfileSave.disabled = false;
+    }
+  }
+  function readAvatarFile(file){
+    if (!file) return;
+    if (!/^image\//.test(file.type)) { setProfileStatus("Choose an image file.", "err"); return; }
+    if (file.size > 8 * 1024 * 1024) { setProfileStatus("That image is too large — use one under 8 MB.", "err"); return; }
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function(){
+      var size = 144;
+      var canvas = document.createElement("canvas");
+      canvas.width = size; canvas.height = size;
+      var ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, size, size);
+      var side = Math.min(img.width, img.height);
+      ctx.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, size, size);
+      URL.revokeObjectURL(url);
+      profileDraft.avatar = canvas.toDataURL("image/jpeg", 0.82);
+      paintAvatar(el.profileDialogAvatar, { avatar_url: profileDraft.avatar }, el.profileEmail.textContent);
+      setProfileStatus("Photo ready — press Save changes.");
+    };
+    img.onerror = function(){
+      URL.revokeObjectURL(url);
+      setProfileStatus("Could not read that image.", "err");
+    };
+    img.src = url;
+  }
+
+  function setLoginError(message){
+    el.loginError.classList.remove("ok");
+    if (message) {
+      el.loginError.textContent = message;
+      el.loginError.classList.remove("hidden");
+    } else {
+      el.loginError.textContent = "";
+      el.loginError.classList.add("hidden");
+    }
+  }
+  function setLoginNotice(message){
+    el.loginError.textContent = message;
+    el.loginError.classList.add("ok");
+    el.loginError.classList.remove("hidden");
+  }
+  function rememberedEmail(){
+    try { return localStorage.getItem(REMEMBER_KEY) || ""; } catch (e) { return ""; }
+  }
+  function syncRememberedEmail(email){
+    try {
+      if (el.loginRemember.checked) localStorage.setItem(REMEMBER_KEY, email);
+      else localStorage.removeItem(REMEMBER_KEY);
+    } catch (e) { /* ignore */ }
+  }
+  function maskPassword(){
+    el.loginPassword.type = "password";
+    el.btnPwToggle.classList.remove("show");
+    el.btnPwToggle.setAttribute("aria-pressed", "false");
+    el.btnPwToggle.setAttribute("aria-label", "Show password");
+  }
+  function showLogin(message){
+    setLoginError(message || "");
+    if (!el.loginEmail.value) el.loginEmail.value = (cloud.session && cloud.session.email) || rememberedEmail();
+    el.loginScreen.hidden = false;
+    setTimeout(function(){ if (!el.loginEmail.value) el.loginEmail.focus(); else el.loginPassword.focus(); }, 60);
+  }
+  function hideLogin(){
+    el.loginScreen.hidden = true;
+    setLoginError("");
+  }
+
+  async function cloudFetchProfile(){
+    var uid = cloud.session && cloud.session.user_id;
+    var email = (cloud.session && cloud.session.email) || "";
+    if (uid) {
+      try {
+        var rows = await cloudRequest("/rest/v1/" + CLOUD_TABLES.profiles +
+          "?user_id=eq." + encodeURIComponent(uid) + "&select=*");
+        if (rows && rows[0]) return rows[0];
+      } catch (e) { /* profiles table may not be installed yet */ }
+    }
+    return {
+      user_id: uid || "",
+      email: email,
+      role: email.toLowerCase() === SUPERADMIN_EMAIL.toLowerCase()
+        ? "superadmin"
+        : (email.toLowerCase() === SALES_EMAIL ? "sales" : "member")
+    };
+  }
+
+  function clearCloudSession(){
+    cloud.session = null;
+    cloud.profile = null;
+    cloud.connected = false;
+    cloud.ready = false;
+    cloud.error = "";
+    saveCloudSession();
+  }
+
+  function cloudSignOutLocal(){
+    clearCloudSession();
+    applyRoleUI();
+    showLogin();
+  }
+
+  function recordToDb(r){
+    return { id: r.id, company: r.company, amount: r.amount, owner: r.owner, month: r.month, created_at: r.createdAt };
+  }
+  function dbToRecord(r){
+    return normalizeRecord({
+      id: r.id, company: r.company, amount: r.amount, owner: r.owner, month: r.month, createdAt: r.created_at
+    });
+  }
+  function saleToDb(r){
+    return {
+      id: r.id, month: r.month, party: r.party, invoice: r.invoice,
+      invoice_date: r.date || null, vat_no: r.vatNo, base: r.base, vat: r.vat,
+      total: r.total, payment: r.payment, status: r.status, created_at: r.createdAt
+    };
+  }
+  function dbToSale(r){
+    return normalizeSale({
+      id: r.id, month: r.month, party: r.party, invoice: r.invoice, date: r.invoice_date || "",
+      vatNo: r.vat_no, base: r.base, vat: r.vat, total: r.total,
+      payment: r.payment, status: r.status, createdAt: r.created_at
+    });
+  }
+
+  function cloudNetworkError(err){
+    if (err && (err.name === "TypeError" || /failed to fetch|networkerror|load failed/i.test(err.message || ""))) {
+      var host = (cloud.config && cloud.config.url ? cloud.config.url : CLOUD_DEFAULT_URL).replace(/^https?:\/\//, "").replace(/\/+$/, "");
+      return new Error("Can't reach Supabase at " + host + " — check the Project URL in Cloud settings and your internet connection.");
+    }
+    return err;
+  }
+
+  async function cloudRequest(path, options, retry){
+    if (!cloud.config) throw new Error("Add your Supabase project URL and anon key first.");
+    options = options || {};
+    var headers = { apikey: cloud.config.key };
+    var token = cloud.session && cloud.session.access_token ? cloud.session.access_token : cloud.config.key;
+    headers.Authorization = "Bearer " + token;
+    if (options.body) headers["Content-Type"] = "application/json";
+    if (options.headers) Object.keys(options.headers).forEach(function(k){ headers[k] = options.headers[k]; });
+
+    var res;
+    try {
+      res = await fetch(cloud.config.url + path, { method: options.method || "GET", headers: headers, body: options.body });
+    } catch (err) {
+      throw cloudNetworkError(err);
+    }
+
+    if (res.status === 401 && retry !== false && cloud.session && cloud.session.refresh_token) {
+      try { await cloudRefreshToken(); } catch (e) { /* fall through to error */ }
+      if (cloud.session) return cloudRequest(path, options, false);
+    }
+    if (!res.ok) {
+      var message = res.status + " " + res.statusText;
+      try {
+        var data = await res.json();
+        message = data.message || data.error_description || data.error || data.hint || message;
+        if (data.code === "PGRST205") message = "Database tables are missing — run supabase/schema.sql in the Supabase SQL editor.";
+      } catch (e) { /* no JSON body */ }
+      throw new Error(message);
+    }
+    if (res.status === 204) return null;
+    var text = await res.text();
+    if (!text) return null;
+    try { return JSON.parse(text); } catch (e) { return null; }
+  }
+
+  async function cloudAuthRequest(grantType, payload){
+    if (!cloud.config) throw new Error("Supabase is not configured.");
+    var res;
+    try {
+      res = await fetch(cloud.config.url + "/auth/v1/token?grant_type=" + grantType, {
+        method: "POST",
+        headers: { apikey: cloud.config.key, "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+    } catch (err) {
+      throw cloudNetworkError(err);
+    }
+    var data = null;
+    try { data = await res.json(); } catch (e) { /* ignore */ }
+    if (!res.ok) {
+      throw new Error((data && (data.error_description || data.msg || data.error)) || (res.status + " " + res.statusText));
+    }
+    if (!data || !data.access_token) throw new Error("Supabase did not return a session.");
+    return data;
+  }
+
+  function setCloudSession(data, email){
+    var prev = cloud.session;
+    var user = data.user || {};
+    var sameUser = !!(prev && user.id && prev.user_id === user.id);
+    var meta = Object.assign({}, sameUser ? (prev.meta || {}) : {}, user.user_metadata || {});
+    cloud.session = {
+      access_token: data.access_token,
+      refresh_token: data.refresh_token || (prev && prev.refresh_token) || "",
+      expires_at: Date.now() + (Number(data.expires_in) || 3600) * 1000,
+      email: user.email || email || (prev && prev.email) || "",
+      user_id: user.id || (prev && prev.user_id) || "",
+      meta: meta
+    };
+    saveCloudSession();
+  }
+
+  async function cloudSignIn(email, password){
+    var data = await cloudAuthRequest("password", { email: email, password: password });
+    setCloudSession(data, email);
+  }
+  async function cloudRefreshToken(){
+    if (!cloud.session || !cloud.session.refresh_token) throw new Error("Session expired — sign in again.");
+    var data = await cloudAuthRequest("refresh_token", { refresh_token: cloud.session.refresh_token });
+    setCloudSession(data, cloud.session.email);
+  }
+  async function cloudCounts(){
+    var showA = canViewAmounts();
+    var showS = canViewSales();
+    var lists = await Promise.all([
+      showA ? cloudRequest("/rest/v1/" + CLOUD_TABLES.amounts + "?select=id") : Promise.resolve([]),
+      showS ? cloudRequest("/rest/v1/" + CLOUD_TABLES.sales + "?select=id") : Promise.resolve([])
+    ]);
+    return { amounts: (lists[0] || []).length, sales: (lists[1] || []).length };
+  }
+
+  async function cloudPull(silent){
+    var showA = canViewAmounts();
+    var showS = canViewSales();
+    var lists = await Promise.all([
+      showA ? cloudRequest("/rest/v1/" + CLOUD_TABLES.amounts + "?select=*&order=created_at.asc") : Promise.resolve(null),
+      showS ? cloudRequest("/rest/v1/" + CLOUD_TABLES.sales + "?select=*&order=created_at.asc") : Promise.resolve(null)
+    ]);
+    if (showA) records = (lists[0] || []).map(dbToRecord).filter(Boolean);
+    if (showS) sales = (lists[1] || []).map(dbToSale).filter(Boolean);
+    resetForm();
+    resetSaleForm();
+    if (showA) saveRecords();
+    if (showS) saveSales();
+    renderAll();
+    renderSalesAll();
+    renderDatalists();
+    cloud.ready = true;
+    cloud.error = "";
+    updateCloudUI();
+    if (!silent) {
+      var parts = [];
+      if (showA) parts.push(records.length + " amounts");
+      if (showS) parts.push(sales.length + " sales");
+      toast("Loaded " + parts.join(" and ") + " from Supabase.");
+    }
+  }
+
+  async function cloudPushRegister(table, rows, mapper){
+    if (rows.length) {
+      await cloudRequest("/rest/v1/" + table, {
+        method: "POST",
+        headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify(rows.map(mapper))
+      });
+    }
+    var remote = (await cloudRequest("/rest/v1/" + table + "?select=id")) || [];
+    var keep = {};
+    rows.forEach(function(r){ keep[r.id] = true; });
+    for (var i = 0; i < remote.length; i++) {
+      if (!keep[remote[i].id]) {
+        await cloudRequest("/rest/v1/" + table + "?id=eq." + encodeURIComponent(remote[i].id), {
+          method: "DELETE",
+          headers: { Prefer: "return=minimal" }
+        });
+      }
+    }
+  }
+
+  async function cloudPushAll(silent){
+    await cloudPushRegister(CLOUD_TABLES.amounts, records, recordToDb);
+    await cloudPushRegister(CLOUD_TABLES.sales, sales, saleToDb);
+    cloud.ready = true;
+    cloud.error = "";
+    updateCloudUI();
+    if (!silent) toast("Pushed " + records.length + " amounts and " + sales.length + " sales to Supabase.");
+  }
+
+  function cloudSyncError(err){
+    cloud.error = err.message || String(err);
+    updateCloudUI();
+    toast("Cloud sync failed — changes saved locally. " + cloud.error);
+  }
+
+  function cloudUpsert(table, row, mapper){
+    if (!cloudLive()) return;
+    cloudRequest("/rest/v1/" + table, {
+      method: "POST",
+      headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+      body: JSON.stringify([mapper(row)])
+    }).then(function(){
+      cloud.error = "";
+      updateCloudUI();
+    }).catch(cloudSyncError);
+  }
+  function cloudInsert(table, row, mapper){
+    if (!cloudLive()) return;
+    cloudRequest("/rest/v1/" + table, {
+      method: "POST",
+      headers: { Prefer: "return=minimal" },
+      body: JSON.stringify([mapper(row)])
+    }).then(function(){
+      cloud.error = "";
+      updateCloudUI();
+    }).catch(cloudSyncError);
+  }
+  function cloudRemove(table, id){
+    if (!cloudLive()) return;
+    cloudRequest("/rest/v1/" + table + "?id=eq." + encodeURIComponent(id), {
+      method: "DELETE",
+      headers: { Prefer: "return=minimal" }
+    }).then(function(){
+      cloud.error = "";
+      updateCloudUI();
+    }).catch(cloudSyncError);
+  }
+  function cloudPushAmountsQuiet(){
+    if (!cloudLive()) return;
+    cloudPushRegister(CLOUD_TABLES.amounts, records, recordToDb).then(function(){
+      cloud.error = ""; updateCloudUI();
+    }).catch(cloudSyncError);
+  }
+  function cloudPushSalesQuiet(){
+    if (!cloudLive()) return;
+    cloudPushRegister(CLOUD_TABLES.sales, sales, saleToDb).then(function(){
+      cloud.error = ""; updateCloudUI();
+    }).catch(cloudSyncError);
+  }
+
+  function updateCloudUI(message){
+    var dotState = cloud.connected ? (cloud.error ? " err" : " ok") : (cloud.error ? " warn" : "");
+    el.cloudDot.className = "cloud-dot" + dotState;
+    el.cloudBtnLabel.textContent = cloud.connected ? (cloud.error ? "Cloud issue" : "Cloud on") : "Cloud";
+
+    var text = message;
+    if (!text) {
+      if (cloud.busy) {
+        text = "Working…";
+      } else if (cloud.connected) {
+        var role = currentRole();
+        text = "Connected as " + ((cloud.session && cloud.session.email) || "signed-in user") +
+          (role ? " · " + role : "") +
+          " · " + records.length + " amounts, " + sales.length + " sales";
+        if (!cloud.ready) text += isReadOnlyRole() ? " · read-only role" : " · local data is not on the cloud yet";
+        if (cloud.error) text += " · last sync failed: " + cloud.error;
+      } else if (cloud.offline) {
+        text = "Offline mode — data is saved in this browser only.";
+      } else if (cloud.error) {
+        text = "Connection error: " + cloud.error;
+      } else if (cloud.config) {
+        text = "Supabase configured but not signed in — local data is active.";
+      } else {
+        text = "Local only — data stays in this browser.";
+      }
+    }
+    el.cloudStatus.textContent = text;
+    el.cloudStatus.className = "cloud-status" + (cloud.connected && !cloud.error ? " ok" : (cloud.error ? " err" : ""));
+
+    el.btnCloudConnect.textContent = cloud.connected ? "Reconnect" : "Connect & sign in";
+    el.btnCloudConnect.disabled = cloud.busy;
+    el.btnCloudSignOut.disabled = !cloud.session || cloud.busy;
+    el.btnCloudPush.disabled = !cloud.connected || cloud.busy || !canEdit();
+    el.btnCloudPull.disabled = !cloud.connected || cloud.busy;
+    el.btnCloudRefresh.disabled = !cloud.connected || cloud.busy;
+
+    if (cloud.config) {
+      if (!el.sbUrl.value) el.sbUrl.value = cloud.config.url;
+      if (!el.sbKey.value) el.sbKey.value = cloud.config.key;
+    }
+    if (!el.sbEmail.value && cloud.session && cloud.session.email) el.sbEmail.value = cloud.session.email;
+  }
+
+  function openCloudDialog(){
+    if (cloud.config) {
+      el.sbUrl.value = cloud.config.url;
+      el.sbKey.value = cloud.config.key;
+    }
+    if (!el.sbEmail.value) {
+      el.sbEmail.value = (cloud.session && cloud.session.email) || el.loginEmail.value || "";
+    }
+    updateCloudUI();
+    if (typeof el.cloudDialog.showModal === "function") el.cloudDialog.showModal();
+    else el.cloudDialog.setAttribute("open", "");
+  }
+
+  async function cloudAfterSignIn(){
+    var counts = await cloudCounts();
+    if (counts.amounts === 0 && counts.sales === 0) {
+      if ((records.length || sales.length) && canEdit()) {
+        var upload = window.confirm("Your Supabase project is empty. Upload this browser's old data — " +
+          records.length + " amounts and " + sales.length + " sales?");
+        if (upload) {
+          await cloudPushAll(true);
+          toast("Uploaded local data to Supabase.");
+        } else {
+          toast("Kept data local. Use Push local → cloud when ready.");
+        }
+      } else {
+        cloud.ready = true;
+        toast("Connected to Supabase — registers are empty.");
+      }
+    } else {
+      var load = window.confirm("Supabase already has " + counts.amounts + " amount records and " +
+        counts.sales + " sales.\n\nLoad the cloud copy into this browser?");
+      if (load) {
+        await cloudPull(true);
+        toast("Loaded the cloud copy.");
+      } else {
+        cloud.ready = false;
+        toast(isReadOnlyRole()
+          ? "Kept local data (read-only role — the cloud copy was not loaded)."
+          : "Kept local data. Use Push local → cloud to overwrite the cloud copy.");
+      }
+    }
+    updateCloudUI();
+  }
+
+  async function startCloudSession(email, password){
+    await cloudSignIn(email, password);
+    cloud.offline = false;
+    cloud.connected = true;
+    cloud.ready = false;
+    cloud.error = "";
+    cloud.profile = await cloudFetchProfile();
+    var prof = cloud.profile || {};
+    if (prof.role === "disabled" || prof.status === "disabled") {
+      clearCloudSession();
+      applyRoleUI();
+      throw new Error("This account is disabled — ask an admin to re-enable it.");
+    }
+    if (prof.status === "pending") {
+      clearCloudSession();
+      applyRoleUI();
+      throw new Error("Your access is pending — ask an admin to approve your account.");
+    }
+    if (!canViewAmounts() && !canViewSales()) {
+      clearCloudSession();
+      applyRoleUI();
+      throw new Error("No modules are assigned to this account yet — ask an admin for access.");
+    }
+    hideLogin();
+    el.sbEmail.value = email;
+    applyRoleUI();
+    await cloudAfterSignIn();
+  }
+
+  async function handleLogin(event){
+    event.preventDefault();
+    var email = el.loginEmail.value.trim();
+    var password = el.loginPassword.value;
+    if (!email) { setLoginError("Enter your email."); el.loginEmail.focus(); return; }
+    if (!password) { setLoginError("Enter your password."); el.loginPassword.focus(); return; }
+
+    if (!cloud.config) {
+      cloud.config = { url: CLOUD_DEFAULT_URL, key: CLOUD_DEFAULT_KEY };
+      try { localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify(cloud.config)); } catch (e) { /* ignore */ }
+    }
+
+    cloud.busy = true;
+    cloud.error = "";
+    el.btnLogin.disabled = true;
+    el.loginSubmitLabel.textContent = "Signing in…";
+    setLoginError("");
+    updateCloudUI("Signing in to Supabase…");
+    try {
+      await startCloudSession(email, password);
+      el.loginPassword.value = "";
+      maskPassword();
+      syncRememberedEmail(email);
+    } catch (err) {
+      cloud.busy = false;
+      cloud.connected = false;
+      showLogin(err.message || String(err));
+    } finally {
+      cloud.busy = false;
+      el.btnLogin.disabled = false;
+      el.loginSubmitLabel.textContent = "Login";
+      updateCloudUI();
+    }
+  }
+
+  async function handleForgot(){
+    var email = el.loginEmail.value.trim();
+    if (!email) { setLoginError("Enter your email above, then tap Forgot Password."); el.loginEmail.focus(); return; }
+    if (!cloud.config) cloud.config = { url: CLOUD_DEFAULT_URL, key: CLOUD_DEFAULT_KEY };
+    el.btnForgot.disabled = true;
+    try {
+      var res;
+      try {
+        res = await fetch(cloud.config.url.replace(/\/+$/, "") + "/auth/v1/recover", {
+          method: "POST",
+          headers: { apikey: cloud.config.key, "Content-Type": "application/json" },
+          body: JSON.stringify({ email: email })
+        });
+      } catch (err) {
+        throw cloudNetworkError(err);
+      }
+      if (!res.ok) {
+        var data = null;
+        try { data = await res.json(); } catch (e) { /* ignore */ }
+        throw new Error((data && (data.msg || data.error_description || data.error)) || (res.status + " " + res.statusText));
+      }
+      setLoginNotice("Reset link sent to " + email + " — check the inbox and spam folder.");
+    } catch (err) {
+      setLoginError("Could not send the reset email. " + (err.message || err));
+    } finally {
+      el.btnForgot.disabled = false;
+    }
+  }
+
+  async function handleCloudConnect(event){
+    event.preventDefault();
+    var url = el.sbUrl.value.trim().replace(/\/+$/, "");
+    var key = el.sbKey.value.trim();
+    var email = el.sbEmail.value.trim();
+    var password = el.sbPassword.value;
+
+    if (!/^https?:\/\//i.test(url)) { toast("Project URL must start with https://"); el.sbUrl.focus(); return; }
+    if (!key) { toast("Paste the anon public key."); el.sbKey.focus(); return; }
+    if (!email) { toast("Enter the Supabase user email."); el.sbEmail.focus(); return; }
+    if (!password) { toast("Enter the Supabase user password."); el.sbPassword.focus(); return; }
+
+    cloud.config = { url: url, key: key };
+    try { localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify(cloud.config)); } catch (e) { /* storage blocked */ }
+
+    cloud.busy = true;
+    cloud.error = "";
+    updateCloudUI("Signing in to Supabase…");
+    try {
+      el.sbPassword.value = "";
+      await startCloudSession(email, password);
+      updateCloudUI("Signed in. Checking the cloud copy…");
+    } catch (err) {
+      cloud.connected = false;
+      cloud.error = err.message || String(err);
+      updateCloudUI();
+      toast("Supabase: " + cloud.error);
+    } finally {
+      cloud.busy = false;
+      updateCloudUI();
+    }
+  }
+
+  async function cloudSignOut(){
+    cloud.busy = true;
+    updateCloudUI("Signing out…");
+    var lastEmail = (cloud.session && cloud.session.email) || "";
+    try {
+      if (cloud.session) {
+        await cloudRequest("/auth/v1/logout", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" }, false);
+      }
+    } catch (e) { /* logout is best-effort */ }
+    cloud.busy = false;
+    clearCloudSession();
+    if (lastEmail) el.loginEmail.value = lastEmail;
+    applyRoleUI();
+    showLogin();
+    toast("Signed out — data is local again.");
+  }
+
+  async function handleCloudPush(){
+    if (!cloud.connected) return;
+    if (!canEdit()) { toast("Your role is read-only."); return; }
+    if (!window.confirm("Overwrite the cloud copy with this browser's " + records.length + " amounts and " + sales.length + " sales?")) return;
+    cloud.busy = true;
+    updateCloudUI("Uploading to Supabase…");
+    try {
+      await cloudPushAll(true);
+      toast("Pushed local data to Supabase.");
+    } catch (err) {
+      cloud.error = err.message || String(err);
+      toast("Push failed: " + cloud.error);
+    } finally {
+      cloud.busy = false;
+      updateCloudUI();
+    }
+  }
+
+  async function handleCloudPull(){
+    if (!cloud.connected) return;
+    cloud.busy = true;
+    updateCloudUI("Checking the cloud copy…");
+    var counts;
+    try {
+      counts = await cloudCounts();
+    } catch (err) {
+      cloud.busy = false;
+      cloud.error = err.message || String(err);
+      updateCloudUI();
+      toast("Pull failed: " + cloud.error);
+      return;
+    }
+    cloud.busy = false;
+    var message = "Replace this browser's data with the cloud copy?";
+    if (!counts.amounts && !counts.sales && (records.length || sales.length)) {
+      message = "The cloud copy is empty.\n\nPulling would delete all " + records.length + " amounts and " +
+        sales.length + " sales from this browser. To add the old data to Supabase, use Push local → cloud instead.\n\nContinue anyway?";
+    }
+    if (!window.confirm(message)) { updateCloudUI(); return; }
+    cloud.busy = true;
+    updateCloudUI("Downloading from Supabase…");
+    try {
+      await cloudPull(false);
+      toast("Cloud copy loaded.");
+    } catch (err) {
+      cloud.error = err.message || String(err);
+      toast("Pull failed: " + cloud.error);
+    } finally {
+      cloud.busy = false;
+      updateCloudUI();
+    }
+  }
+
+  function bootAuth(){
+    clearCloudSession();
+    showLogin();
+  }
+
+  /* ---------- Team (superadmin) ---------- */
+
+  function teamFlag(row, key, fallback){
+    return typeof row[key] === "boolean" ? row[key] : fallback;
+  }
+  function permBox(key, label, checked){
+    return '<label class="perm"><input type="checkbox" data-perm="' + key + '"' +
+      (checked ? " checked" : "") + "> " + label + "</label>";
+  }
+  function renderTeam(rows){
+    var me = cloud.session && cloud.session.user_id;
+    if (!rows.length) {
+      el.teamList.innerHTML = '<p class="team-meta" style="padding:6px 0">No teammates yet.</p>';
+    } else {
+      el.teamList.innerHTML = rows.map(function(row){
+        var self = row.user_id === me;
+        var role = row.role || "member";
+        var admin = role === "superadmin" || role === "editor";
+        var status = row.status || (role === "disabled" ? "disabled" : "active");
+        var joined = row.created_at ? dateLabel(String(row.created_at).slice(0, 10)) : "—";
+        var controls;
+        if (admin) {
+          controls = '<div class="team-perms"><span class="team-full">Full access' + (self ? " (you)" : "") + "</span></div>";
+        } else {
+          controls = '<div class="team-perms">' +
+            permBox("can_view_amounts", "Amounts · view", teamFlag(row, "can_view_amounts", true)) +
+            permBox("can_add_amounts", "Amounts · add", teamFlag(row, "can_add_amounts", role === "member" || role === "sales")) +
+            permBox("can_view_sales", "Sales · view", teamFlag(row, "can_view_sales", true)) +
+            permBox("can_add_sales", "Sales · add", teamFlag(row, "can_add_sales", role === "member" || role === "sales")) +
+            '<select data-status aria-label="Status for ' + esc(row.email || "user") + '">' +
+              ["active", "pending", "disabled"].map(function(s){
+                return '<option value="' + s + '"' + (status === s ? " selected" : "") + ">" +
+                  s.charAt(0).toUpperCase() + s.slice(1) + "</option>";
+              }).join("") +
+            "</select>" +
+            '<button class="btn small" data-save type="button">Save</button>' +
+          "</div>";
+        }
+        return '<div class="team-row" data-user="' + esc(row.user_id) + '">' +
+          '<div class="team-main"><div>' +
+            '<div class="team-email">' + esc(row.email || "—") + (self ? ' <span class="team-meta">(you)</span>' : "") + "</div>" +
+            '<div class="team-meta">Joined ' + esc(joined) + ' · <span class="team-badge ' + esc(status) + '">' + esc(status) + "</span></div>" +
+          "</div></div>" + controls + "</div>";
+      }).join("");
+    }
+    el.teamStatus.className = "cloud-status ok";
+    el.teamStatus.textContent = rows.length + (rows.length === 1 ? " person" : " people") + " in this project.";
+  }
+
+  async function loadTeam(){
+    el.teamStatus.className = "cloud-status";
+    el.teamStatus.textContent = "Loading team…";
+    el.teamList.innerHTML = "";
+    el.teamSetup.classList.add("hidden");
+    try {
+      var rows = await cloudRequest("/rest/v1/" + CLOUD_TABLES.profiles +
+        "?select=*&order=created_at.asc");
+      renderTeam(rows || []);
+    } catch (err) {
+      var missing = err.message === "Database tables are missing — run supabase/schema.sql in the Supabase SQL editor.";
+      el.teamStatus.className = "cloud-status" + (missing ? " warn" : " err");
+      el.teamStatus.textContent = missing
+        ? "Team access needs a one-time setup. Use Copy setup SQL, paste it into the Supabase SQL editor, and run it once."
+        : "Could not load the team: " + (err.message || err);
+      el.teamSetup.classList.toggle("hidden", !missing);
+    }
+  }
+
+  function openTeam(){
+    if (!isSuperadmin()) { toast("Only a superadmin can manage the team."); return; }
+    if (typeof el.teamDialog.showModal === "function") el.teamDialog.showModal();
+    else el.teamDialog.setAttribute("open", "");
+    loadTeam();
+  }
+
+  el.teamList.addEventListener("click", async function(event){
+    var btn = event.target.closest("button[data-save]");
+    if (!btn) return;
+    if (!isSuperadmin()) { toast("Only a superadmin can change access."); return; }
+    var row = btn.closest("[data-user]");
+    if (!row) return;
+    var userId = row.getAttribute("data-user");
+    var sel = row.querySelector("select[data-status]");
+    function box(key){
+      var input = row.querySelector('input[data-perm="' + key + '"]');
+      return !!(input && input.checked);
+    }
+    var payload = {
+      status: sel ? sel.value : "active",
+      can_view_amounts: box("can_view_amounts"),
+      can_add_amounts: box("can_add_amounts"),
+      can_view_sales: box("can_view_sales"),
+      can_add_sales: box("can_add_sales")
+    };
+    btn.disabled = true;
+    try {
+      await cloudRequest("/rest/v1/" + CLOUD_TABLES.profiles + "?user_id=eq." + encodeURIComponent(userId), {
+        method: "PATCH",
+        headers: { Prefer: "return=minimal" },
+        body: JSON.stringify(payload)
+      });
+      toast("Access updated.");
+      loadTeam();
+    } catch (err) {
+      btn.disabled = false;
+      toast("Could not update access: " + (err.message || err));
+    }
+  });
+
+  function linkPermAddToView(addBox, viewBox){
+    if (!addBox || !viewBox) return;
+    addBox.addEventListener("change", function(){
+      if (addBox.checked) viewBox.checked = true;
+    });
+  }
+  linkPermAddToView(el.teamAmountsAdd, el.teamAmountsView);
+  linkPermAddToView(el.teamSalesAdd, el.teamSalesView);
+
+  el.teamList.addEventListener("change", function(event){
+    var input = event.target;
+    if (!input || input.type !== "checkbox") return;
+    var key = input.getAttribute("data-perm");
+    if (!input.checked || (key !== "can_add_amounts" && key !== "can_add_sales")) return;
+    var viewKey = key === "can_add_amounts" ? "can_view_amounts" : "can_view_sales";
+    var group = input.closest(".team-perms");
+    if (!group) return;
+    var viewInput = group.querySelector('input[data-perm="' + viewKey + '"]');
+    if (viewInput) viewInput.checked = true;
+  });
+
+  function setTeamAddStatus(message, kind){
+    el.teamAddStatus.className = "cloud-status" + (kind ? " " + kind : "") + (message ? "" : " hidden");
+    el.teamAddStatus.textContent = message || "";
+  }
+
+  async function addTeammate(event){
+    event.preventDefault();
+    if (!isSuperadmin()) { toast("Only a superadmin can add teammates."); return; }
+    var email = el.teamEmail.value.trim();
+    var password = el.teamPassword.value;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setTeamAddStatus("Enter a valid email address.", "err"); el.teamEmail.focus(); return; }
+    if (password.length < 8) { setTeamAddStatus("Use a temporary password of at least 8 characters.", "err"); el.teamPassword.focus(); return; }
+
+    el.btnTeamAdd.disabled = true;
+    setTeamAddStatus("Creating the login…");
+    try {
+      var res;
+      try {
+        res = await fetch(cloud.config.url + "/auth/v1/signup", {
+          method: "POST",
+          headers: { apikey: cloud.config.key, "Content-Type": "application/json" },
+          body: JSON.stringify({ email: email, password: password })
+        });
+      } catch (err) {
+        throw cloudNetworkError(err);
+      }
+      var data = null;
+      try { data = await res.json(); } catch (e) { /* no JSON */ }
+      if (!res.ok) {
+        var msg = (data && (data.msg || data.error_description || data.error)) || (res.status + " " + res.statusText);
+        if (/already.*regist|already exists/i.test(msg)) {
+          var found = await cloudRequest("/rest/v1/" + CLOUD_TABLES.profiles +
+            "?email=eq." + encodeURIComponent(email) + "&select=user_id");
+          setTeamAddStatus(found && found[0]
+            ? "That email already has an account — set their status to Active in the list above."
+            : "That email already has a login but no profile row. Run the setup SQL once, then try again.", "err");
+          loadTeam();
+          return;
+        }
+        throw new Error(msg);
+      }
+      var uid = data && data.user && data.user.id;
+      if (!uid) throw new Error("Supabase created the login but returned no user id. Check Authentication → Users.");
+      var updated = await cloudRequest("/rest/v1/" + CLOUD_TABLES.profiles +
+        "?user_id=eq." + encodeURIComponent(uid), {
+        method: "PATCH",
+        headers: { Prefer: "return=representation" },
+        body: JSON.stringify({
+          role: "member",
+          status: "pending",
+          can_view_amounts: el.teamAmountsView.checked,
+          can_add_amounts: el.teamAmountsAdd.checked,
+          can_view_sales: el.teamSalesView.checked,
+          can_add_sales: el.teamSalesAdd.checked
+        })
+      });
+      if (!updated || !updated.length) {
+        throw new Error("The profile row was not created. Run the setup SQL once, then try again.");
+      }
+      setTeamAddStatus(data.session
+        ? "Teammate added. Set their status to Active above to approve them."
+        : "Teammate added. They must click the confirmation email, then set them Active above.", "ok");
+      el.teamEmail.value = "";
+      el.teamPassword.value = "";
+      loadTeam();
+    } catch (err) {
+      setTeamAddStatus("Could not add teammate: " + (err.message || err), "err");
+    } finally {
+      el.btnTeamAdd.disabled = false;
+    }
+  }
+
+  async function copySetupSql(){
+    var node = document.getElementById("setupSql");
+    var text = node ? node.textContent : "";
+    if (!text) { toast("Open supabase/schema.sql and copy it from there."); return; }
+    try {
+      await navigator.clipboard.writeText(text);
+      toast("Setup SQL copied — paste it into the Supabase SQL editor and run it.");
+    } catch (e) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); toast("Setup SQL copied."); }
+      catch (e2) { toast("Could not copy — open supabase/schema.sql instead."); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  /* ---------- Tabs ---------- */
+
+  function setTab(tab){
+    activeTab = tab;
+    el.tabs.forEach(function(btn){
+      var on = btn.getAttribute("data-panel") === tab;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    el.panelAmounts.classList.toggle("hidden", tab !== "amounts");
+    el.panelSales.classList.toggle("hidden", tab !== "sales");
+    if (tab === "sales") renderSalesAll();
+    else renderAll();
+  }
+
+  function init(){
+    loadCloudPrefs();
+    fillSalesSelections();
+    el.month.value = lastMonth;
+    el.sMonth.value = lastSaleMonth;
+    el.sPayment.value = lastPayment;
+
+    records = loadRecords().map(normalizeRecord).filter(Boolean);
+    sales = loadSales().map(normalizeSale).filter(Boolean);
+
+    try {
+      if (localStorage.getItem(AMOUNTS_KEY) === null) saveRecords();
+      if (localStorage.getItem(SALES_KEY) === null) saveSales();
+    } catch (e) { /* storage blocked; keep in-memory */ }
+
+    renderFormOwners(BASE_OWNERS[0]);
+    renderFilterOptions();
+    renderStats();
+    renderTable();
+    renderDatalists();
+    renderSalesAll();
+
+    el.form.addEventListener("submit", handleSubmit);
+    el.owner.addEventListener("change", toggleCustomOwner);
+    el.btnCancelEdit.addEventListener("click", function(){ resetForm(); });
+
+    el.amount.addEventListener("blur", function(){
+      var n = parseAmount(el.amount.value);
+      if (Number.isFinite(n)) el.amount.value = numFmt.format(round2(n));
+    });
+
+    el.tbody.addEventListener("click", function(event){
+      var btn = event.target.closest("button[data-act]");
+      if (!btn) return;
+      var tr = btn.closest("tr");
+      if (!tr) return;
+      var id = tr.getAttribute("data-id");
+      if (btn.getAttribute("data-act") === "edit") startEdit(id);
+      else if (btn.getAttribute("data-act") === "delete") deleteRecord(id);
+    });
+
+    el.search.addEventListener("input", function(){ renderStats(); renderTable(); });
+    el.filterOwner.addEventListener("change", function(){ renderStats(); renderTable(); });
+    el.filterMonth.addEventListener("change", function(){ renderStats(); renderTable(); });
+
+    Array.prototype.forEach.call(document.querySelectorAll("#recordsTable th.sortable"), function(th){
+      th.addEventListener("click", function(){
+        var key = th.getAttribute("data-sort");
+        if (sortState.key === key) sortState.dir = -sortState.dir;
+        else { sortState.key = key; sortState.dir = 1; }
+        renderTable();
+      });
+    });
+
+    el.saleForm.addEventListener("submit", handleSaleSubmit);
+    el.btnCancelSale.addEventListener("click", function(){ resetSaleForm(); });
+
+    el.sBase.addEventListener("input", function(){
+      var base = parseAmount(el.sBase.value);
+      if (!Number.isFinite(base)) return;
+      var vat = round2(base * 0.13);
+      el.sVat.value = String(vat);
+      el.sTotal.value = String(round2(base + vat));
+    });
+    el.sVat.addEventListener("input", function(){
+      var base = parseAmount(el.sBase.value);
+      var vat = parseAmount(el.sVat.value);
+      if (!Number.isFinite(base) || !Number.isFinite(vat)) return;
+      el.sTotal.value = String(round2(base + vat));
+    });
+    el.sTotal.addEventListener("input", function(){
+      var total = parseAmount(el.sTotal.value);
+      if (!Number.isFinite(total) || total <= 0) return;
+      var base = round2(total / 1.13);
+      el.sBase.value = String(base);
+      el.sVat.value = String(round2(total - base));
+    });
+    [el.sBase, el.sVat, el.sTotal].forEach(function(input){
+      input.addEventListener("blur", function(){
+        var n = parseAmount(input.value);
+        if (Number.isFinite(n)) input.value = numFmt.format(round2(n));
+      });
+    });
+
+    el.salesTbody.addEventListener("click", function(event){
+      var btn = event.target.closest("button[data-act]");
+      if (!btn) return;
+      var tr = btn.closest("tr");
+      if (!tr) return;
+      var id = tr.getAttribute("data-id");
+      if (btn.getAttribute("data-act") === "edit") startSaleEdit(id);
+      else if (btn.getAttribute("data-act") === "delete") deleteSale(id);
+    });
+
+    function onSalesFilterChange(){
+      renderSaleStats();
+      renderSalesTable();
+      renderMonthSummary();
+      if (el.sFilterMonth.value) {
+        el.sMonth.value = el.sFilterMonth.value;
+        lastSaleMonth = el.sFilterMonth.value;
+      }
+    }
+    el.sSearch.addEventListener("input", function(){ renderSaleStats(); renderSalesTable(); });
+    el.sFilterMonth.addEventListener("change", onSalesFilterChange);
+    el.sFilterPayment.addEventListener("change", function(){ renderSaleStats(); renderSalesTable(); });
+    $("btnAllMonths").addEventListener("click", function(){
+      el.sFilterMonth.value = "";
+      renderSaleStats();
+      renderSalesTable();
+      renderMonthSummary();
+    });
+
+    el.monthSummaryBody.addEventListener("click", function(event){
+      var row = event.target.closest("tr[data-month]");
+      if (!row) return;
+      el.sFilterMonth.value = row.getAttribute("data-month");
+      onSalesFilterChange();
+    });
+    el.monthSummaryBody.addEventListener("keydown", function(event){
+      if (event.key !== "Enter" && event.key !== " ") return;
+      var row = event.target.closest("tr[data-month]");
+      if (!row) return;
+      event.preventDefault();
+      el.sFilterMonth.value = row.getAttribute("data-month");
+      onSalesFilterChange();
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll("#salesTable th.sortable"), function(th){
+      th.addEventListener("click", function(){
+        var key = th.getAttribute("data-sort");
+        if (saleSort.key === key) saleSort.dir = -saleSort.dir;
+        else { saleSort.key = key; saleSort.dir = 1; }
+        renderSalesTable();
+      });
+    });
+
+    el.tabs.forEach(function(btn){
+      btn.addEventListener("click", function(){ setTab(btn.getAttribute("data-panel")); });
+    });
+
+    $("btnExportCsv").addEventListener("click", exportAmountsCsv);
+    $("btnExportSales").addEventListener("click", exportSalesCsv);
+    $("btnBackup").addEventListener("click", exportBackup);
+
+    el.cloudForm.addEventListener("submit", handleCloudConnect);
+    $("btnCloud").addEventListener("click", openCloudDialog);
+    $("btnCloudClose").addEventListener("click", function(){ el.cloudDialog.close(); });
+    el.btnCloudSignOut.addEventListener("click", cloudSignOut);
+    el.btnCloudPush.addEventListener("click", handleCloudPush);
+    el.btnCloudPull.addEventListener("click", handleCloudPull);
+    el.btnCloudRefresh.addEventListener("click", handleCloudPull);
+    el.cloudDialog.addEventListener("click", function(event){
+      if (event.target === el.cloudDialog) el.cloudDialog.close();
+    });
+
+    var savedLoginEmail = rememberedEmail();
+    if (savedLoginEmail) {
+      el.loginEmail.value = savedLoginEmail;
+      el.loginRemember.checked = true;
+    }
+    el.btnPwToggle.addEventListener("click", function(){
+      var show = el.loginPassword.type === "password";
+      el.loginPassword.type = show ? "text" : "password";
+      el.btnPwToggle.classList.toggle("show", show);
+      el.btnPwToggle.setAttribute("aria-pressed", show ? "true" : "false");
+      el.btnPwToggle.setAttribute("aria-label", show ? "Hide password" : "Show password");
+      el.loginPassword.focus();
+    });
+    el.btnForgot.addEventListener("click", handleForgot);
+
+    el.loginForm.addEventListener("submit", handleLogin);
+    el.btnOffline.addEventListener("click", function(){
+      cloud.offline = true;
+      applyRoleUI();
+      hideLogin();
+      toast("Offline mode — data is saved in this browser only.");
+    });
+    $("btnTeam").addEventListener("click", openTeam);
+    $("btnTeamClose").addEventListener("click", function(){ el.teamDialog.close(); });
+    el.teamDialog.addEventListener("click", function(event){
+      if (event.target === el.teamDialog) el.teamDialog.close();
+    });
+    el.teamAddForm.addEventListener("submit", addTeammate);
+    $("btnCopySql").addEventListener("click", copySetupSql);
+    $("btnOpenSql").addEventListener("click", function(){
+      window.open("https://supabase.com/dashboard/project/indwgxcxkjnbinpybfob/sql/new", "_blank", "noopener");
+    });
+
+    el.btnProfile.addEventListener("click", openProfile);
+    $("btnProfileClose").addEventListener("click", function(){ el.profileDialog.close(); });
+    el.profileDialog.addEventListener("click", function(event){
+      if (event.target === el.profileDialog) el.profileDialog.close();
+    });
+    el.btnProfileSave.addEventListener("click", saveProfile);
+    el.btnProfileLogout.addEventListener("click", async function(){
+      if (!window.confirm("Log out of this account?")) return;
+      el.profileDialog.close();
+      await cloudSignOut();
+    });
+    el.btnAvatarPick.addEventListener("click", function(){ el.avatarInput.click(); });
+    el.btnAvatarRemove.addEventListener("click", function(){
+      profileDraft.avatar = "";
+      paintAvatar(el.profileDialogAvatar, { avatar_url: "" }, el.profileEmail.textContent);
+      setProfileStatus("Photo removed — press Save changes.");
+    });
+    el.avatarInput.addEventListener("change", function(){
+      var file = el.avatarInput.files && el.avatarInput.files[0];
+      el.avatarInput.value = "";
+      readAvatarFile(file);
+    });
+    $("btnPrint").addEventListener("click", function(){ window.print(); });
+    $("btnSeed").addEventListener("click", resetToSeed);
+    $("btnClear").addEventListener("click", clearAll);
+    $("btnImport").addEventListener("click", function(){ el.fileInput.click(); });
+    el.fileInput.addEventListener("change", function(){
+      var file = el.fileInput.files && el.fileInput.files[0];
+      if (file) importBackup(file);
+      el.fileInput.value = "";
+    });
+
+    document.addEventListener("keydown", function(e){
+      if (e.key !== "Escape") return;
+      if (activeTab === "sales" && saleEditingId) resetSaleForm();
+      else if (activeTab === "amounts" && editingId) resetForm();
+    });
+  }
+
+  init();
+  if (location.hash === "#sales") setTab("sales");
+  updateCloudUI();
+  bootAuth();
+})();
+</script>
+</body>
+</html>
