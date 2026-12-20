@@ -84,6 +84,17 @@ alter table public.yushuu_profiles add constraint yushuu_profiles_role_check
   check (role in ('superadmin', 'editor', 'member', 'sales', 'viewer', 'disabled'));
 alter table public.yushuu_profiles alter column role set default 'member';
 
+-- v5: amounts keep invoice/VAT details; each amount is mirrored into sales (same id).
+alter table public.yushuu_amounts add column if not exists invoice text not null default '';
+alter table public.yushuu_amounts add column if not exists invoice_date date;
+alter table public.yushuu_amounts add column if not exists nepali_month text not null default '';
+alter table public.yushuu_amounts add column if not exists vat_no text not null default '';
+alter table public.yushuu_amounts add column if not exists base numeric(14,2) not null default 0;
+alter table public.yushuu_amounts add column if not exists vat numeric(14,2) not null default 0;
+alter table public.yushuu_amounts add column if not exists payment text not null default 'Other';
+alter table public.yushuu_amounts add column if not exists status text not null default 'completed';
+alter table public.yushuu_sales add column if not exists owner text not null default '';
+
 create index if not exists yushuu_amounts_month_idx on public.yushuu_amounts (month);
 create index if not exists yushuu_sales_month_idx on public.yushuu_sales (month);
 
