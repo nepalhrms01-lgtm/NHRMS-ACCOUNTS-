@@ -832,14 +832,22 @@
           <h2 id="formTitle">Record an amount</h2>
           <button class="btn link hidden" id="btnCancelEdit" type="button">Cancel edit</button>
         </div>
-        <form class="entry-form" id="entryForm" autocomplete="off" novalidate>
-          <div class="field grow">
-            <label for="company">Company</label>
-            <input id="company" name="company" type="text" list="companyList" maxlength="120" placeholder="e.g. Himalayan French Cheese" required>
+        <form class="sale-form" id="entryForm" autocomplete="off" novalidate>
+          <div class="field span2">
+            <label for="company">Party name</label>
+            <input id="company" name="company" type="text" list="companyList" maxlength="140" placeholder="e.g. Himalayan French Cheese" required>
           </div>
           <div class="field">
-            <label for="amount">Amount (NPR)</label>
-            <input id="amount" name="amount" type="text" inputmode="decimal" placeholder="0.00" required>
+            <label for="aInvoice">Invoice no.</label>
+            <input id="aInvoice" type="text" maxlength="30" placeholder="e.g. 38">
+          </div>
+          <div class="field">
+            <label for="month">Date (AD)</label>
+            <input id="month" name="month" type="date">
+          </div>
+          <div class="field">
+            <label for="aNepaliMonth">Nepali month</label>
+            <select id="aNepaliMonth"></select>
           </div>
           <div class="field">
             <label for="owner">Owner</label>
@@ -847,10 +855,34 @@
             <input id="ownerCustom" class="hidden" type="text" maxlength="60" placeholder="Owner name" aria-label="Custom owner name">
           </div>
           <div class="field">
-            <label for="month">Month</label>
-            <input id="month" name="month" type="month" required>
+            <label for="aPayment">Payment</label>
+            <select id="aPayment"></select>
           </div>
           <div class="field">
+            <label for="aStatus">Status</label>
+            <select id="aStatus">
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="field span2">
+            <label for="aVatNo">VAT no.</label>
+            <input id="aVatNo" type="text" inputmode="numeric" maxlength="20" placeholder="Optional">
+          </div>
+          <div class="field">
+            <label for="aBase">Without VAT (NPR)</label>
+            <input id="aBase" type="text" inputmode="decimal" placeholder="0.00">
+          </div>
+          <div class="field">
+            <label for="aVat">VAT (13%)</label>
+            <input id="aVat" type="text" inputmode="decimal" placeholder="0.00">
+          </div>
+          <div class="field">
+            <label for="amount">Total (NPR)</label>
+            <input id="amount" name="amount" type="text" inputmode="decimal" placeholder="0.00">
+          </div>
+          <div class="field span2">
+            <label for="btnSave">&nbsp;</label>
             <button type="submit" class="btn primary submit-btn" id="btnSave">Add record</button>
           </div>
         </form>
@@ -932,6 +964,10 @@
               <option value="completed">Completed</option>
               <option value="cancelled">Cancelled</option>
             </select>
+          </div>
+          <div class="field">
+            <label for="sOwner">Owner</label>
+            <select id="sOwner"></select>
           </div>
           <div class="field span2">
             <label for="sVatNo">VAT no.</label>
@@ -1294,6 +1330,17 @@ alter table public.yushuu_profiles add constraint yushuu_profiles_role_check
   check (role in ('superadmin', 'editor', 'member', 'sales', 'viewer', 'disabled'));
 alter table public.yushuu_profiles alter column role set default 'member';
 
+-- v5: amounts keep invoice/VAT details; each amount is mirrored into sales (same id).
+alter table public.yushuu_amounts add column if not exists invoice text not null default '';
+alter table public.yushuu_amounts add column if not exists invoice_date date;
+alter table public.yushuu_amounts add column if not exists nepali_month text not null default '';
+alter table public.yushuu_amounts add column if not exists vat_no text not null default '';
+alter table public.yushuu_amounts add column if not exists base numeric(14,2) not null default 0;
+alter table public.yushuu_amounts add column if not exists vat numeric(14,2) not null default 0;
+alter table public.yushuu_amounts add column if not exists payment text not null default 'Other';
+alter table public.yushuu_amounts add column if not exists status text not null default 'completed';
+alter table public.yushuu_sales add column if not exists owner text not null default '';
+
 create index if not exists yushuu_amounts_month_idx on public.yushuu_amounts (month);
 create index if not exists yushuu_sales_month_idx on public.yushuu_sales (month);
 
@@ -1634,6 +1681,14 @@ create policy "yushuu profiles update"
     owner: $("owner"),
     ownerCustom: $("ownerCustom"),
     month: $("month"),
+    aInvoice: $("aInvoice"),
+    aNepaliMonth: $("aNepaliMonth"),
+    aPayment: $("aPayment"),
+    aStatus: $("aStatus"),
+    aVatNo: $("aVatNo"),
+    aBase: $("aBase"),
+    aVat: $("aVat"),
+    sOwner: $("sOwner"),
     btnSave: $("btnSave"),
     btnCancelEdit: $("btnCancelEdit"),
     search: $("search"),
@@ -1889,13 +1944,25 @@ create policy "yushuu profiles update"
     var amount = typeof r.amount === "number" ? r.amount : parseAmount(r.amount);
     var month = String(r.month == null ? "" : r.month);
     if (!company || !owner || !Number.isFinite(amount) || !/^\d{4}-\d{2}$/.test(month)) return null;
+    var date = String(r.date == null ? "" : r.date);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) date = "";
+    var nepali = String(r.nepaliMonth == null ? "" : r.nepaliMonth);
+    if (NEPALI_MONTHS.indexOf(nepali) === -1) nepali = "";
     return {
       id: typeof r.id === "string" && r.id ? r.id : uid(),
       company: company,
       owner: owner,
       amount: round2(amount),
       month: month,
-      createdAt: typeof r.createdAt === "string" && r.createdAt ? r.createdAt : new Date().toISOString()
+      createdAt: typeof r.createdAt === "string" && r.createdAt ? r.createdAt : new Date().toISOString(),
+      invoice: String(r.invoice == null ? "" : r.invoice).trim(),
+      date: date,
+      nepaliMonth: nepali,
+      vatNo: String(r.vatNo == null ? "" : r.vatNo).trim(),
+      base: round2(toNumber(r.base, 0)),
+      vat: round2(toNumber(r.vat, 0)),
+      payment: PAYMENTS.indexOf(r.payment) !== -1 ? r.payment : "Other",
+      status: r.status === "cancelled" ? "cancelled" : "completed"
     };
   }
 
@@ -2070,12 +2137,107 @@ create policy "yushuu profiles update"
     renderTable();
   }
 
-  function resetForm(preferredOwner, preferredMonth){
+  function amountTodayISO(){
+    var d = new Date();
+    var m = ("0" + (d.getMonth() + 1)).slice(-2);
+    var day = ("0" + d.getDate()).slice(-2);
+    return d.getFullYear() + "-" + m + "-" + day;
+  }
+
+  function renderSaleOwners(preferred){
+    var owners = ownerSet();
+    var current = preferred || el.sOwner.value;
+    el.sOwner.innerHTML = owners.map(function(o){
+      return '<option value="' + esc(o) + '">' + esc(o) + "</option>";
+    }).join("");
+    if (current && owners.indexOf(current) !== -1) el.sOwner.value = current;
+    else if (owners.length) el.sOwner.value = owners[0];
+  }
+
+  function readAmountForm(){
+    var company = el.company.value.trim();
+    var invoice = el.aInvoice.value.trim();
+    var date = el.month.value;
+    var nepali = el.aNepaliMonth.value;
+    var owner = el.owner.value === "__custom" ? el.ownerCustom.value.trim() : el.owner.value;
+    var payment = PAYMENTS.indexOf(el.aPayment.value) !== -1 ? el.aPayment.value : "Other";
+    var status = el.aStatus.value === "cancelled" ? "cancelled" : "completed";
+    var vatNo = el.aVatNo.value.trim();
+    var base = parseAmount(el.aBase.value);
+    var vat = parseAmount(el.aVat.value);
+    var total = parseAmount(el.amount.value);
+
+    if (!company) { toast("Enter the party name."); el.company.focus(); return null; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { toast("Choose the date."); el.month.focus(); return null; }
+    if (NEPALI_MONTHS.indexOf(nepali) === -1) { toast("Choose a Nepali month."); el.aNepaliMonth.focus(); return null; }
+    if (!owner || owner === "__custom") { toast("Choose or type an owner."); el.ownerCustom.focus(); return null; }
+
+    base = Number.isFinite(base) ? round2(base) : null;
+    vat = Number.isFinite(vat) ? round2(vat) : null;
+    total = Number.isFinite(total) ? round2(total) : null;
+
+    if (total === null) {
+      if (base === null && vat === null) { toast("Enter the amount."); el.aBase.focus(); return null; }
+      base = base === null ? 0 : base;
+      vat = vat === null ? round2(base * 0.13) : vat;
+      total = round2(base + vat);
+    } else if (base === null) {
+      base = vat !== null ? round2(total - vat) : round2(total / 1.13);
+      vat = round2(total - base);
+    } else if (vat === null) {
+      vat = round2(total - base);
+    }
+
+    if (!(total > 0)) { toast("Total must be greater than zero."); el.amount.focus(); return null; }
+    if (base < 0 || vat < 0) { toast("Amounts cannot be negative."); return null; }
+
+    return {
+      company: company, invoice: invoice, date: date, nepaliMonth: nepali, owner: owner,
+      payment: payment, status: status, vatNo: vatNo,
+      base: round2(base), vat: round2(vat), total: round2(total)
+    };
+  }
+
+  function applyFormToRecord(rec, f){
+    rec.company = f.company;
+    rec.owner = f.owner;
+    rec.amount = f.total;
+    rec.month = f.date.slice(0, 7);
+    rec.invoice = f.invoice;
+    rec.date = f.date;
+    rec.nepaliMonth = f.nepaliMonth;
+    rec.vatNo = f.vatNo;
+    rec.base = f.base;
+    rec.vat = f.vat;
+    rec.payment = f.payment;
+    rec.status = f.status;
+  }
+
+  function saleFromAmount(rec){
+    return normalizeSale({
+      id: rec.id, month: rec.nepaliMonth, party: rec.company, invoice: rec.invoice, date: rec.date,
+      vatNo: rec.vatNo, base: rec.base, vat: rec.vat, total: rec.amount, payment: rec.payment,
+      status: rec.status, owner: rec.owner, createdAt: rec.createdAt
+    });
+  }
+
+  function upsertSaleFromAmount(rec){
+    var mirror = saleFromAmount(rec);
+    if (!mirror) return null;
+    var idx = sales.findIndex(function(s){ return s.id === rec.id; });
+    if (idx === -1) sales.unshift(mirror); else sales[idx] = mirror;
+    return mirror;
+  }
+
+  function resetForm(preferredOwner, preferredNepali){
     editingId = null;
     el.form.reset();
     el.ownerCustom.classList.add("hidden");
     renderFormOwners(preferredOwner || lastOwner);
-    el.month.value = preferredMonth || lastMonth;
+    el.month.value = amountTodayISO();
+    el.aNepaliMonth.value = preferredNepali || lastSaleMonth;
+    el.aPayment.value = lastPayment;
+    el.aStatus.value = "completed";
     el.btnSave.textContent = "Add record";
     el.formTitle.textContent = "Record an amount";
     el.btnCancelEdit.classList.add("hidden");
@@ -2087,11 +2249,18 @@ create policy "yushuu profiles update"
     if (!rec) return;
     editingId = id;
     el.company.value = rec.company;
-    el.amount.value = numFmt.format(rec.amount);
+    el.aInvoice.value = rec.invoice || "";
+    el.month.value = rec.date || (rec.month + "-01");
+    el.aNepaliMonth.value = rec.nepaliMonth || lastSaleMonth;
     renderFormOwners(rec.owner);
     el.owner.value = rec.owner;
     toggleCustomOwner();
-    el.month.value = rec.month;
+    el.aPayment.value = rec.payment || "Other";
+    el.aStatus.value = rec.status || "completed";
+    el.aVatNo.value = rec.vatNo || "";
+    el.aBase.value = numFmt.format(rec.base || 0);
+    el.aVat.value = numFmt.format(rec.vat || 0);
+    el.amount.value = numFmt.format(rec.amount);
     el.btnSave.textContent = "Update record";
     el.formTitle.textContent = "Editing record";
     el.btnCancelEdit.classList.remove("hidden");
@@ -2105,60 +2274,52 @@ create policy "yushuu profiles update"
       toast("You don't have permission to change amounts.");
       return;
     }
-
-    var company = el.company.value.trim();
-    var amount = parseAmount(el.amount.value);
-    var owner = el.owner.value === "__custom" ? el.ownerCustom.value.trim() : el.owner.value;
-    var month = el.month.value;
-
-    if (!company) { toast("Enter the company name."); el.company.focus(); return; }
-    if (!Number.isFinite(amount) || amount <= 0) { toast("Enter a valid amount greater than zero."); el.amount.focus(); return; }
-    if (!owner || owner === "__custom") { toast("Choose or type an owner."); el.ownerCustom.focus(); return; }
-    if (!/^\d{4}-\d{2}$/.test(month)) { toast("Choose a month."); el.month.focus(); return; }
-
-    amount = round2(amount);
-    lastOwner = owner;
-    lastMonth = month;
+    var f = readAmountForm();
+    if (!f) return;
+    lastOwner = f.owner;
+    lastSaleMonth = f.nepaliMonth;
+    lastPayment = f.payment;
 
     if (editingId) {
       var rec = records.filter(function(r){ return r.id === editingId; })[0];
       if (rec) {
-        rec.company = company;
-        rec.amount = amount;
-        rec.owner = owner;
-        rec.month = month;
+        applyFormToRecord(rec, f);
+        var mirror = upsertSaleFromAmount(rec);
+        saveRecords();
+        saveSales();
         cloudUpsert(CLOUD_TABLES.amounts, rec, recordToDb);
+        if (mirror) cloudUpsert(CLOUD_TABLES.sales, mirror, saleToDb);
       }
-      saveRecords();
-      resetForm(owner, month);
+      resetForm(f.owner, f.nepaliMonth);
       renderAll();
-      toast('Updated "' + company + '".');
+      renderSalesAll();
+      renderDatalists();
+      toast('Updated "' + f.company + '".');
       return;
     }
 
+    var month = f.date.slice(0, 7);
     var duplicate = records.filter(function(r){
-      return r.month === month && r.owner.toLowerCase() === owner.toLowerCase() && r.company.toLowerCase() === company.toLowerCase();
+      return r.month === month && r.owner.toLowerCase() === f.owner.toLowerCase() && r.company.toLowerCase() === f.company.toLowerCase();
     })[0];
     if (duplicate) {
-      var proceed = window.confirm('"' + company + '" is already recorded for ' + monthLabel(month) + " under " + owner + " (" + money(duplicate.amount) + ").\n\nAdd another entry anyway?");
-      if (!proceed) { el.amount.focus(); return; }
+      var proceed = window.confirm('"' + f.company + '" is already recorded for ' + monthLabel(month) + " under " + f.owner + " (" + money(duplicate.amount) + ").\n\nAdd another entry anyway?");
+      if (!proceed) { el.company.focus(); return; }
     }
 
-    var newRec = {
-      id: uid(),
-      company: company,
-      amount: amount,
-      owner: owner,
-      month: month,
-      createdAt: new Date().toISOString()
-    };
+    var newRec = { id: uid(), createdAt: new Date().toISOString() };
+    applyFormToRecord(newRec, f);
     records.unshift(newRec);
+    var newMirror = upsertSaleFromAmount(newRec);
     saveRecords();
+    saveSales();
     cloudInsert(CLOUD_TABLES.amounts, newRec, recordToDb);
-    resetForm(owner, month);
+    if (newMirror) cloudInsert(CLOUD_TABLES.sales, newMirror, saleToDb);
+    resetForm(f.owner, f.nepaliMonth);
     renderAll();
+    renderSalesAll();
     renderDatalists();
-    toast('Added "' + company + '" — ' + money(amount) + ".");
+    toast('Added "' + f.company + '" — ' + money(f.total) + (newMirror ? " · also saved to Sales." : "."));
   }
 
   function deleteRecord(id){
@@ -2166,20 +2327,30 @@ create policy "yushuu profiles update"
     var idx = records.findIndex(function(r){ return r.id === id; });
     if (idx === -1) return;
     var rec = records[idx];
-    if (!window.confirm('Delete "' + rec.company + '" (' + money(rec.amount) + ", " + rec.owner + ")?")) return;
+    if (!window.confirm('Delete "' + rec.company + '" (' + money(rec.amount) + ", " + rec.owner + ")? Its Sales entry is removed too.")) return;
 
+    var saleIdx = sales.findIndex(function(s){ return s.id === id; });
+    var sale = saleIdx === -1 ? null : sales[saleIdx];
     records.splice(idx, 1);
+    if (saleIdx !== -1) sales.splice(saleIdx, 1);
     if (editingId === id) resetForm();
     saveRecords();
+    saveSales();
     cloudRemove(CLOUD_TABLES.amounts, id);
+    if (sale) cloudRemove(CLOUD_TABLES.sales, id);
     renderAll();
+    renderSalesAll();
     toast('Deleted "' + rec.company + '".', {
       actionLabel: "Undo",
       onAction: function(){
         records.splice(Math.min(idx, records.length), 0, rec);
+        if (sale) sales.splice(Math.min(saleIdx, sales.length), 0, sale);
         saveRecords();
+        saveSales();
         cloudUpsert(CLOUD_TABLES.amounts, rec, recordToDb);
+        if (sale) cloudUpsert(CLOUD_TABLES.sales, sale, saleToDb);
         renderAll();
+        renderSalesAll();
         toast("Record restored.");
       }
     });
@@ -2234,6 +2405,7 @@ create policy "yushuu profiles update"
       id: typeof r.id === "string" && r.id ? r.id : uid(),
       month: month,
       party: party,
+      owner: String(r.owner == null ? "" : r.owner).trim(),
       invoice: String(r.invoice == null ? "" : r.invoice).trim(),
       date: date,
       vatNo: String(r.vatNo == null ? "" : r.vatNo).trim(),
@@ -2429,6 +2601,8 @@ create policy "yushuu profiles update"
       return '<option value="' + esc(p) + '">' + esc(p) + "</option>";
     }).join("");
     el.sPayment.innerHTML = payOpts;
+    el.aPayment.innerHTML = payOpts;
+    el.aNepaliMonth.innerHTML = monthOpts;
     el.sFilterPayment.innerHTML = '<option value="">All payments</option>' + payOpts;
   }
 
@@ -2438,6 +2612,7 @@ create policy "yushuu profiles update"
     el.sMonth.value = preferredMonth || lastSaleMonth;
     el.sPayment.value = preferredPayment || lastPayment;
     el.sStatus.value = "completed";
+    renderSaleOwners(lastOwner);
     el.btnSaveSale.textContent = "Add sale";
     el.saleFormTitle.textContent = "Record a sale";
     el.btnCancelSale.classList.add("hidden");
@@ -2454,6 +2629,7 @@ create policy "yushuu profiles update"
     el.sMonth.value = rec.month;
     el.sPayment.value = rec.payment;
     el.sStatus.value = rec.status;
+    renderSaleOwners(rec.owner);
     el.sVatNo.value = rec.vatNo;
     el.sBase.value = numFmt.format(rec.base);
     el.sVat.value = numFmt.format(rec.vat);
@@ -2479,6 +2655,7 @@ create policy "yushuu profiles update"
     var vatNo = el.sVatNo.value.trim();
     var payment = el.sPayment.value;
     var status = el.sStatus.value;
+    var owner = el.sOwner.value;
 
     if (!party) { toast("Enter the party name."); el.sParty.focus(); return; }
     if (NEPALI_MONTHS.indexOf(month) === -1) { toast("Choose a Nepali month."); el.sMonth.focus(); return; }
@@ -2526,6 +2703,7 @@ create policy "yushuu profiles update"
         rec.total = total;
         rec.payment = payment;
         rec.status = status;
+        rec.owner = owner;
         cloudUpsert(CLOUD_TABLES.sales, rec, saleToDb);
       }
       saveSales();
@@ -2549,6 +2727,7 @@ create policy "yushuu profiles update"
 
     var newSale = {
       id: uid(),
+      owner: owner,
       month: month,
       party: party,
       invoice: invoice,
@@ -3002,25 +3181,32 @@ create policy "yushuu profiles update"
   }
 
   function recordToDb(r){
-    return { id: r.id, company: r.company, amount: r.amount, owner: r.owner, month: r.month, created_at: r.createdAt };
+    return {
+      id: r.id, company: r.company, amount: r.amount, owner: r.owner, month: r.month, created_at: r.createdAt,
+      invoice: r.invoice || "", invoice_date: r.date || null, nepali_month: r.nepaliMonth || "",
+      vat_no: r.vatNo || "", base: r.base || 0, vat: r.vat || 0,
+      payment: r.payment || "Other", status: r.status || "completed"
+    };
   }
   function dbToRecord(r){
     return normalizeRecord({
-      id: r.id, company: r.company, amount: r.amount, owner: r.owner, month: r.month, createdAt: r.created_at
+      id: r.id, company: r.company, amount: r.amount, owner: r.owner, month: r.month, createdAt: r.created_at,
+      invoice: r.invoice, date: r.invoice_date || "", nepaliMonth: r.nepali_month, vatNo: r.vat_no,
+      base: r.base, vat: r.vat, payment: r.payment, status: r.status
     });
   }
   function saleToDb(r){
     return {
       id: r.id, month: r.month, party: r.party, invoice: r.invoice,
       invoice_date: r.date || null, vat_no: r.vatNo, base: r.base, vat: r.vat,
-      total: r.total, payment: r.payment, status: r.status, created_at: r.createdAt
+      total: r.total, payment: r.payment, status: r.status, owner: r.owner || "", created_at: r.createdAt
     };
   }
   function dbToSale(r){
     return normalizeSale({
       id: r.id, month: r.month, party: r.party, invoice: r.invoice, date: r.invoice_date || "",
       vatNo: r.vat_no, base: r.base, vat: r.vat, total: r.total,
-      payment: r.payment, status: r.status, createdAt: r.created_at
+      payment: r.payment, status: r.status, owner: r.owner, createdAt: r.created_at
     });
   }
 
@@ -3760,12 +3946,13 @@ create policy "yushuu profiles update"
   function init(){
     loadCloudPrefs();
     fillSalesSelections();
-    el.month.value = lastMonth;
     el.sMonth.value = lastSaleMonth;
     el.sPayment.value = lastPayment;
 
     records = loadRecords().map(normalizeRecord).filter(Boolean);
     sales = loadSales().map(normalizeSale).filter(Boolean);
+    renderSaleOwners(lastOwner);
+    resetForm();
 
     try {
       if (localStorage.getItem(AMOUNTS_KEY) === null) saveRecords();
