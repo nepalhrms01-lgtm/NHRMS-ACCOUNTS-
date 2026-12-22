@@ -95,6 +95,17 @@ alter table public.yushuu_amounts add column if not exists payment text not null
 alter table public.yushuu_amounts add column if not exists status text not null default 'completed';
 alter table public.yushuu_sales add column if not exists owner text not null default '';
 
+-- v6: leads pipeline permissions
+alter table public.yushuu_profiles add column if not exists can_view_leads boolean;
+alter table public.yushuu_profiles add column if not exists can_add_leads boolean;
+update public.yushuu_profiles set
+  can_view_leads = coalesce(can_view_leads, true),
+  can_add_leads = coalesce(can_add_leads, role in ('superadmin', 'editor', 'member', 'sales'));
+alter table public.yushuu_profiles alter column can_view_leads set default true;
+alter table public.yushuu_profiles alter column can_view_leads set not null;
+alter table public.yushuu_profiles alter column can_add_leads set default true;
+alter table public.yushuu_profiles alter column can_add_leads set not null;
+
 create index if not exists yushuu_amounts_month_idx on public.yushuu_amounts (month);
 create index if not exists yushuu_sales_month_idx on public.yushuu_sales (month);
 
@@ -170,7 +181,7 @@ as $$
   select coalesce((
     select status = 'active' and (
       role in ('superadmin', 'editor')
-      or case when module = 'amounts' then (can_view_amounts or can_add_amounts) else (can_view_sales or can_add_sales) end
+      or case when module = 'amounts' then (can_view_amounts or can_add_amounts) when module = 'sales' then (can_view_sales or can_add_sales) else (can_view_leads or can_add_leads) end
     )
     from public.yushuu_profiles
     where user_id = auth.uid()
@@ -187,7 +198,7 @@ as $$
   select coalesce((
     select status = 'active' and (
       role in ('superadmin', 'editor')
-      or case when module = 'amounts' then can_add_amounts else can_add_sales end
+      or case when module = 'amounts' then can_add_amounts when module = 'sales' then can_add_sales else can_add_leads end
     )
     from public.yushuu_profiles
     where user_id = auth.uid()
@@ -320,6 +331,54 @@ create policy "yushuu profiles update"
   with check (public.yushuu_is_admin());
 
 -- ---------------------------------------------------------------------------
+-- ---------------------------------------------------------------------------
+-- v6: Leads pipeline (inbound client inquiries and who owns each one)
+-- ---------------------------------------------------------------------------
+create table if not exists public.yushuu_leads (
+  id text primary key,
+  client_name text not null,
+  company text not null default '',
+  employee_size text not null default '',
+  first_call_remarks text not null default '',
+  remarks text not null default '',
+  owner text not null default '',
+  status text not null default 'new' check (status in ('new', 'calling', 'won', 'lost')),
+  lead_date date,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+drop trigger if exists yushuu_leads_updated_at on public.yushuu_leads;
+create trigger yushuu_leads_updated_at
+  before update on public.yushuu_leads
+  for each row execute function public.yushuu_set_updated_at();
+
+alter table public.yushuu_leads enable row level security;
+revoke all on public.yushuu_leads from anon;
+grant select, insert, update, delete on public.yushuu_leads to authenticated;
+
+drop policy if exists "yushuu leads read" on public.yushuu_leads;
+create policy "yushuu leads read"
+  on public.yushuu_leads for select to authenticated
+  using (public.yushuu_can_view('leads'));
+
+drop policy if exists "yushuu leads insert" on public.yushuu_leads;
+create policy "yushuu leads insert"
+  on public.yushuu_leads for insert to authenticated
+  with check (public.yushuu_can_add('leads'));
+
+-- Anyone who can add leads can take over or change a lead (owner/status).
+drop policy if exists "yushuu leads update" on public.yushuu_leads;
+create policy "yushuu leads update"
+  on public.yushuu_leads for update to authenticated
+  using (public.yushuu_can_add('leads'))
+  with check (public.yushuu_can_add('leads'));
+
+drop policy if exists "yushuu leads delete" on public.yushuu_leads;
+create policy "yushuu leads delete"
+  on public.yushuu_leads for delete to authenticated
+  using (public.yushuu_is_admin());
+
 -- Notes
 -- 1. Teammates cannot edit or delete records — only view and add, and only in
 --    the modules an admin allows. Admins keep full access.
