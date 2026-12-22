@@ -712,6 +712,186 @@
     .summary-note{color:#555}
     .s-mobile-meta,.s-mobile-amounts{display:none !important}
   }
+  /* ===== Dark theme (ChatGPT-style) ===== */
+  :root{
+    --bg:#0b0a16;
+    --panel:#15132a;
+    --panel-2:#1b1938;
+    --border:rgba(255,255,255,.09);
+    --border-soft:rgba(255,255,255,.06);
+    --text:#ececf7;
+    --muted:#a7a2c6;
+    --faint:#7d78a0;
+    --accent:#a78bfa;
+    --accent-ink:#ffffff;
+    --violet:#8b5cf6;
+    --amber:#f5b041;
+    --danger:#f87171;
+    color-scheme:dark;
+  }
+  html,body{background:#0b0a16}
+  body{
+    background:
+      radial-gradient(900px 620px at 8% -12%, rgba(139,92,246,.22), transparent 60%),
+      radial-gradient(900px 700px at 100% 0%, rgba(236,72,153,.13), transparent 62%),
+      radial-gradient(820px 620px at 50% 120%, rgba(249,115,22,.08), transparent 65%),
+      #0b0a16 !important;
+    background-attachment:fixed;
+    color:var(--text);
+  }
+  .bg-glow{opacity:.5}
+
+  /* Login */
+  .login-screen{background:#0b0a16 !important}
+  .login-blob{opacity:.35}
+  .login-title{color:var(--text) !important}
+  .login-sub,.login-note,.login-divider{color:var(--muted) !important}
+  .login-note strong{color:var(--text)}
+  .login-field,.login-offline{
+    background:#1b1938 !important;
+    border:1px solid rgba(255,255,255,.1) !important;
+    color:var(--text) !important;
+    box-shadow:none !important;
+  }
+  .login-field:focus-within{
+    background:#221f42 !important;
+    border-color:rgba(167,139,250,.6) !important;
+    box-shadow:0 0 0 4px rgba(139,92,246,.18) !important;
+  }
+  .login-field input{color:var(--text) !important;background:transparent !important}
+  .login-field input::placeholder{color:#6f6a90 !important}
+  .login-field svg{color:#8e88b3 !important}
+  .login-offline:hover{background:#242046 !important}
+  .login-error{background:rgba(248,113,113,.10) !important;color:#fca5a5 !important;border-color:rgba(248,113,113,.3) !important}
+
+  /* Top bar, tabs */
+  .topbar{color:var(--text)}
+  .tabs{background:rgba(255,255,255,.04) !important;border-color:var(--border) !important}
+  .tab{color:var(--muted) !important}
+  .tab[aria-selected="true"],.tab.active{
+    background:rgba(139,92,246,.22) !important;color:#fff !important
+  }
+
+  /* Cards and panels */
+  .card,.form-card,.summary-card,.count-badge{
+    background:linear-gradient(180deg,rgba(27,25,56,.92),rgba(18,16,38,.92)) !important;
+    border:1px solid var(--border) !important;
+    box-shadow:0 18px 50px rgba(0,0,0,.35) !important;
+    color:var(--text);
+  }
+  .card-head h2,.card-head h3,.card-head strong{color:var(--text) !important}
+  .count-badge{background:rgba(139,92,246,.2) !important;color:#d9ccff !important}
+
+  /* Inputs */
+  .field input,.field select,.search-wrap input,.search-wrap select,
+  .toolbar select,.toolbar input,select,input[type="text"],input[type="date"],
+  input[type="month"],input[type="number"],input[type="search"],input[type="password"],
+  input[type="email"],textarea{
+    background:#1b1938 !important;
+    color:var(--text) !important;
+    border:1px solid rgba(255,255,255,.1) !important;
+    color-scheme:dark;
+  }
+  option{background:#1b1938;color:var(--text)}
+  input::placeholder,textarea::placeholder{color:#6f6a90 !important}
+  .field input:focus,.field select:focus,.search-wrap input:focus,
+  select:focus,input:focus{
+    outline:none;
+    border-color:rgba(167,139,250,.6) !important;
+    box-shadow:0 0 0 4px rgba(139,92,246,.18) !important;
+  }
+
+  /* Buttons */
+  .btn{
+    background:#1f1c40 !important;
+    color:var(--text) !important;
+    border:1px solid rgba(255,255,255,.1) !important;
+  }
+  .btn:hover{background:#27244e !important}
+  .btn.primary{
+    background:linear-gradient(140deg,#8b5cf6 0%,#d946a8 58%,#f97316 100%) !important;
+    color:#fff !important;border-color:transparent !important;
+    box-shadow:0 10px 30px rgba(217,70,168,.25) !important;
+  }
+  .btn.primary:hover{background:linear-gradient(140deg,#9d74fb 0%,#e35bb6 58%,#fb8440 100%) !important}
+  .login-submit{
+    background:linear-gradient(140deg,#8b5cf6 0%,#d946a8 58%,#f97316 100%) !important;
+    color:#fff !important;
+  }
+
+  /* Tables */
+  table{color:var(--text)}
+  thead th{color:var(--muted) !important;border-color:var(--border-soft) !important;background:rgba(255,255,255,.02) !important}
+  tbody tr,tr{border-color:var(--border-soft) !important}
+  tbody tr:hover{background:rgba(255,255,255,.035) !important}
+  .summary-row.is-selected{background:rgba(139,92,246,.14) !important}
+  .sum-month{color:#d9ccff !important}
+  .pill{background:rgba(139,92,246,.18) !important;color:#e4dbff !important;border-color:rgba(167,139,250,.3) !important}
+  .pill.pill-muted,.pill[data-tone="muted"]{background:rgba(255,255,255,.06) !important;color:var(--muted) !important}
+
+  /* Toast and dialogs */
+  .toast,.cloud-dialog,.dialog,.modal{
+    background:#1b1938 !important;color:var(--text) !important;
+    border:1px solid var(--border) !important;box-shadow:0 20px 50px rgba(0,0,0,.5) !important;
+  }
+
+  /* Scrollbars */
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:10px}
+  ::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.2)}
+  /* Leads */
+  body.no-view-leads #tabLeads,body.no-view-leads #panelLeads{display:none !important}
+  body.no-add-leads #panelLeads .form-card{display:none !important}
+  .lead-summary{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+  .lead-inline{padding:6px 10px;border-radius:10px;font-size:13px;max-width:190px}
+  #leadsTable td{vertical-align:middle}
+  /* Logo opens the profile */
+  .brand-clickable{cursor:pointer;border-radius:16px;transition:opacity .15s}
+  .brand-clickable:hover{opacity:.85}
+  .brand-clickable:focus-visible{outline:2px solid rgba(167,139,250,.6);outline-offset:6px}
+  .app-title{cursor:pointer}
+  .app-title:focus-visible{outline:2px solid rgba(167,139,250,.6);outline-offset:4px;border-radius:6px}
+  .title-input{font:inherit;color:inherit;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:2px 8px;width:100%;max-width:280px}
+  /* Stat cards in dark theme (screen only; print keeps its own styles) */
+  @media screen{
+    .stat{
+      background:linear-gradient(180deg,rgba(27,25,56,.92),rgba(18,16,38,.92)) !important;
+      border:1px solid var(--border) !important;
+      box-shadow:0 16px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.04) !important;
+    }
+    .stat.highlight{
+      background:
+        radial-gradient(320px 130px at 100% 0%, rgba(139,92,246,.22), transparent 70%),
+        linear-gradient(180deg,rgba(40,30,80,.92),rgba(20,16,44,.92)) !important;
+      border-color:rgba(167,139,250,.35) !important;
+    }
+    .stat-label{color:var(--muted) !important}
+    .stat-value{color:var(--text) !important}
+    .stat.highlight .stat-value{color:#e9ddff !important}
+    .stat-sub{color:var(--muted) !important}
+  }
+  /* Dialogs in dark theme */
+  .cloud-card{
+    background:linear-gradient(180deg,rgba(27,25,56,.98),rgba(16,14,34,.98)) !important;
+    border:1px solid var(--border) !important;
+    box-shadow:0 34px 90px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.04) !important;
+    color:var(--text);
+  }
+  .cloud-head h2,.cloud-card h2,.cloud-card h3{color:var(--text) !important}
+  .cloud-sub,.cloud-note,.cloud-card label{color:var(--muted) !important}
+  .cloud-card .icon-btn{color:var(--muted)}
+  .cloud-card .icon-btn:hover{color:var(--text)}
+
+  /* Settings */
+  .settings-gear{color:var(--muted)}
+  .settings-section{margin-top:16px;border-top:1px solid var(--border-soft);padding-top:12px}
+  .settings-section h3{margin:0 0 4px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .settings-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0}
+  .settings-row strong{font-size:14px;color:var(--text)}
+  .settings-row p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+  .settings-action{display:flex;align-items:center;gap:8px;flex:none}
+  .settings-status{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -781,37 +961,23 @@
 <div class="wrap">
   <header class="topbar">
     <div class="brand">
-      <div class="mark" aria-hidden="true">
+      <div class="mark brand-clickable" id="brandMark" role="button" tabindex="0" title="Open profile" aria-label="Open profile">
         <svg viewBox="0 0 48 48" fill="none">
           <path d="M12 12.5 24 25.5l12-13M24 25.5v11" stroke="#fff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M12 12.5 24 25.5" stroke="#f2d9ee" stroke-width="1.5" stroke-linecap="round" opacity=".55"/>
         </svg>
       </div>
       <div>
-        <h1>NHRM Amounts</h1>
+        <h1 class="app-title" id="appTitle" role="button" tabindex="0" title="Click to rename">NHRM Amounts</h1>
         <p>Yushuu Pvt. Ltd · monthly register</p>
       </div>
     </div>
     <div class="top-actions">
       <span class="role-chip hidden" id="roleChip"></span>
-      <button class="btn ghost small hidden" id="btnTeam" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        Team
+      <button class="icon-btn settings-gear" id="btnSettings" type="button" aria-label="Settings" title="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
       </button>
-      <button class="btn ghost small" id="btnCloud" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H7a5 5 0 0 1-.9-9.92A6 6 0 0 1 18 10.5a4.25 4.25 0 0 1-.5 8.5Z"/></svg>
-        <span id="cloudBtnLabel">Cloud</span>
-        <span class="cloud-dot" id="cloudDot" aria-hidden="true"></span>
-      </button>
-      <button class="btn ghost small" id="btnPrint" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
-        Print
-      </button>
-      <button class="btn ghost small" id="btnBackup" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
-        Backup
-      </button>
-      <button class="profile-btn hidden" id="btnProfile" type="button" aria-label="Open profile">
+      <button class="profile-btn" id="btnProfile" type="button" aria-label="Open profile">
         <span class="profile-avatar" id="profileAvatar" aria-hidden="true"></span>
         <span class="profile-name hidden" id="profileName"></span>
       </button>
@@ -821,6 +987,7 @@
   <nav class="tabs" role="tablist" aria-label="Registers">
     <button class="tab active" id="tabAmounts" data-panel="amounts" role="tab" aria-selected="true" type="button">Amounts by owner</button>
     <button class="tab" id="tabSales" data-panel="sales" role="tab" aria-selected="false" type="button">Sales · 2083/84</button>
+    <button class="tab" id="tabLeads" data-panel="leads" role="tab" aria-selected="false" type="button">Leads</button>
   </nav>
 
   <main>
@@ -929,6 +1096,90 @@
       </section>
     </section>
 
+    <section id="panelLeads" class="panel hidden" role="tabpanel" aria-labelledby="tabLeads">
+      <div class="lead-summary" id="leadSummary" aria-label="Lead pipeline summary"></div>
+
+      <section class="card form-card" aria-label="Record a lead">
+        <div class="card-head">
+          <h2 id="leadFormTitle">Record a lead</h2>
+        </div>
+        <form class="sale-form" id="leadForm" autocomplete="off" novalidate>
+          <div class="field">
+            <label for="lDate">Date</label>
+            <input id="lDate" type="date">
+          </div>
+          <div class="field">
+            <label for="lClient">Client name</label>
+            <input id="lClient" type="text" maxlength="120" placeholder="e.g. Hari">
+          </div>
+          <div class="field">
+            <label for="lCompany">Company name</label>
+            <input id="lCompany" type="text" maxlength="140" placeholder="e.g. Himalayan French Cheese">
+          </div>
+          <div class="field">
+            <label for="lSize">Employee size</label>
+            <select id="lSize"></select>
+          </div>
+          <div class="field">
+            <label for="lOwner">Assign to</label>
+            <select id="lOwner"></select>
+          </div>
+          <div class="field">
+            <label for="lStatus">Status</label>
+            <select id="lStatus"></select>
+          </div>
+          <div class="field span2">
+            <label for="lFirst">First call remarks</label>
+            <input id="lFirst" type="text" maxlength="500" placeholder="What the client said on the first call">
+          </div>
+          <div class="field span2">
+            <label for="lRemarks">Remarks</label>
+            <input id="lRemarks" type="text" maxlength="500" placeholder="Follow-up notes">
+          </div>
+          <div class="field span2">
+            <label for="btnLead">&nbsp;</label>
+            <button type="submit" class="btn primary submit-btn" id="btnLead">Add lead</button>
+            <button type="button" class="btn hidden" id="btnCancelLead">Cancel edit</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" aria-label="Lead records">
+        <div class="card-head">
+          <h2>Leads <span class="count-badge" id="leadsShowing">0</span></h2>
+        </div>
+        <div class="toolbar">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg>
+            <input id="lSearch" type="search" placeholder="Search client, company, owner or remarks…" aria-label="Search leads">
+          </div>
+          <select id="lFilterOwner" aria-label="Filter leads by owner"></select>
+          <select id="lFilterStatus" aria-label="Filter leads by status"></select>
+        </div>
+        <div class="table-wrap">
+          <table id="leadsTable">
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Client</th>
+                <th scope="col">Company</th>
+                <th scope="col">Size</th>
+                <th scope="col">First call remarks</th>
+                <th scope="col">Remarks</th>
+                <th scope="col">Owner</th>
+                <th scope="col">Status</th>
+                <th class="actions-col" scope="col"><span class="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="leadsTbody"></tbody>
+          </table>
+          <div class="empty hidden" id="leadsEmpty">
+            <h3>No leads match</h3>
+            <p>Add the first inquiry above, or change the search and filters.</p>
+          </div>
+        </div>
+      </section>
+    </section>
     <section id="panelSales" class="panel hidden" role="tabpanel" aria-labelledby="tabSales">
       <section class="stats" id="salesStats" aria-label="Sales summary"></section>
 
@@ -1082,6 +1333,78 @@
 <datalist id="companyList"></datalist>
 <datalist id="partyList"></datalist>
 
+<dialog class="cloud-dialog" id="settingsDialog" aria-labelledby="settingsTitle">
+  <div class="cloud-card">
+    <div class="cloud-head">
+      <div>
+        <h2 id="settingsTitle">Settings</h2>
+        <p class="cloud-sub">Manage your account, cloud sync and data.</p>
+      </div>
+      <button class="icon-btn" id="btnSettingsClose" type="button" aria-label="Close settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <section class="settings-section">
+      <h3>Account</h3>
+      <div class="settings-row">
+        <div><strong>Profile</strong><p>Your name, photo and details</p></div>
+        <button class="btn small" id="btnSetProfile" type="button">Edit profile</button>
+      </div>
+      <div class="settings-row">
+        <div><strong>App name</strong><p>Shown in the header and the browser tab</p></div>
+        <button class="btn small" id="btnSetRename" type="button">Rename</button>
+      </div>
+    </section>
+
+    <section class="settings-section">
+      <h3>Cloud &amp; team</h3>
+      <p class="settings-status" id="settingsCloudStatus"></p>
+      <div class="settings-row">
+        <div><strong>Cloud sync</strong><p>Connect Supabase, sign in, push or pull data</p></div>
+        <div class="settings-action">
+          <button class="btn ghost small" id="btnCloud" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H7a5 5 0 0 1-.9-9.92A6 6 0 0 1 18 10.5a4.25 4.25 0 0 1-.5 8.5Z"/></svg>
+          <span id="cloudBtnLabel">Cloud</span>
+          <span class="cloud-dot" id="cloudDot" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <div class="settings-row">
+        <div><strong>Team</strong><p>Approve people and choose what they can see</p></div>
+        <div class="settings-action">
+          <button class="btn ghost small hidden" id="btnTeam" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Team
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="settings-section">
+      <h3>Data</h3>
+      <div class="settings-row">
+        <div><strong>Backup</strong><p>Download a copy of all records</p></div>
+        <div class="settings-action">
+          <button class="btn ghost small" id="btnBackup" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+          Backup
+          </button>
+        </div>
+      </div>
+      <div class="settings-row">
+        <div><strong>Print</strong><p>Print the current register</p></div>
+        <div class="settings-action">
+          <button class="btn ghost small" id="btnPrint" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+          Print
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+</dialog>
+
 <dialog class="cloud-dialog" id="cloudDialog" aria-labelledby="cloudTitle">
   <div class="cloud-card">
     <div class="cloud-head">
@@ -1230,7 +1553,7 @@
       <button class="btn primary" id="btnProfileSave" type="button">Save changes</button>
       <button class="btn danger" id="btnProfileLogout" type="button">Log out</button>
     </div>
-    <p class="cloud-note">Name, details and photo are saved to your Supabase account and appear every time you sign in.</p>
+    <p class="cloud-note" id="profileNote"></p>
   </div>
 </dialog>
 
@@ -1341,6 +1664,17 @@ alter table public.yushuu_amounts add column if not exists payment text not null
 alter table public.yushuu_amounts add column if not exists status text not null default 'completed';
 alter table public.yushuu_sales add column if not exists owner text not null default '';
 
+-- v6: leads pipeline permissions
+alter table public.yushuu_profiles add column if not exists can_view_leads boolean;
+alter table public.yushuu_profiles add column if not exists can_add_leads boolean;
+update public.yushuu_profiles set
+  can_view_leads = coalesce(can_view_leads, true),
+  can_add_leads = coalesce(can_add_leads, role in ('superadmin', 'editor', 'member', 'sales'));
+alter table public.yushuu_profiles alter column can_view_leads set default true;
+alter table public.yushuu_profiles alter column can_view_leads set not null;
+alter table public.yushuu_profiles alter column can_add_leads set default true;
+alter table public.yushuu_profiles alter column can_add_leads set not null;
+
 create index if not exists yushuu_amounts_month_idx on public.yushuu_amounts (month);
 create index if not exists yushuu_sales_month_idx on public.yushuu_sales (month);
 
@@ -1416,7 +1750,7 @@ as $$
   select coalesce((
     select status = 'active' and (
       role in ('superadmin', 'editor')
-      or case when module = 'amounts' then (can_view_amounts or can_add_amounts) else (can_view_sales or can_add_sales) end
+      or case when module = 'amounts' then (can_view_amounts or can_add_amounts) when module = 'sales' then (can_view_sales or can_add_sales) else (can_view_leads or can_add_leads) end
     )
     from public.yushuu_profiles
     where user_id = auth.uid()
@@ -1433,7 +1767,7 @@ as $$
   select coalesce((
     select status = 'active' and (
       role in ('superadmin', 'editor')
-      or case when module = 'amounts' then can_add_amounts else can_add_sales end
+      or case when module = 'amounts' then can_add_amounts when module = 'sales' then can_add_sales else can_add_leads end
     )
     from public.yushuu_profiles
     where user_id = auth.uid()
@@ -1566,6 +1900,54 @@ create policy "yushuu profiles update"
   with check (public.yushuu_is_admin());
 
 -- ---------------------------------------------------------------------------
+-- ---------------------------------------------------------------------------
+-- v6: Leads pipeline (inbound client inquiries and who owns each one)
+-- ---------------------------------------------------------------------------
+create table if not exists public.yushuu_leads (
+  id text primary key,
+  client_name text not null,
+  company text not null default '',
+  employee_size text not null default '',
+  first_call_remarks text not null default '',
+  remarks text not null default '',
+  owner text not null default '',
+  status text not null default 'new' check (status in ('new', 'calling', 'won', 'lost')),
+  lead_date date,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+drop trigger if exists yushuu_leads_updated_at on public.yushuu_leads;
+create trigger yushuu_leads_updated_at
+  before update on public.yushuu_leads
+  for each row execute function public.yushuu_set_updated_at();
+
+alter table public.yushuu_leads enable row level security;
+revoke all on public.yushuu_leads from anon;
+grant select, insert, update, delete on public.yushuu_leads to authenticated;
+
+drop policy if exists "yushuu leads read" on public.yushuu_leads;
+create policy "yushuu leads read"
+  on public.yushuu_leads for select to authenticated
+  using (public.yushuu_can_view('leads'));
+
+drop policy if exists "yushuu leads insert" on public.yushuu_leads;
+create policy "yushuu leads insert"
+  on public.yushuu_leads for insert to authenticated
+  with check (public.yushuu_can_add('leads'));
+
+-- Anyone who can add leads can take over or change a lead (owner/status).
+drop policy if exists "yushuu leads update" on public.yushuu_leads;
+create policy "yushuu leads update"
+  on public.yushuu_leads for update to authenticated
+  using (public.yushuu_can_add('leads'))
+  with check (public.yushuu_can_add('leads'));
+
+drop policy if exists "yushuu leads delete" on public.yushuu_leads;
+create policy "yushuu leads delete"
+  on public.yushuu_leads for delete to authenticated
+  using (public.yushuu_is_admin());
+
 -- Notes
 -- 1. Teammates cannot edit or delete records — only view and add, and only in
 --    the modules an admin allows. Admins keep full access.
@@ -1586,7 +1968,7 @@ create policy "yushuu profiles update"
   var CLOUD_CONFIG_KEY = "nhrms.supabase.config";
   var CLOUD_SESSION_KEY = "nhrms.supabase.session";
   var REMEMBER_KEY = "nhrms.login.email";
-  var CLOUD_TABLES = { amounts: "yushuu_amounts", sales: "yushuu_sales", profiles: "yushuu_profiles" };
+  var CLOUD_TABLES = { amounts: "yushuu_amounts", sales: "yushuu_sales", leads: "yushuu_leads", profiles: "yushuu_profiles" };
   var CLOUD_DEFAULT_URL = "https://indwgxcxkjnbinpybfob.supabase.co";
   var CLOUD_DEFAULT_KEY = "sb_publishable_LZsZA9sdtGWb-9ma0NUKgw_ff1Hy--O";
   var SUPERADMIN_EMAIL = "nepalhrms01@gmail.com";
@@ -1703,6 +2085,26 @@ create policy "yushuu profiles update"
     tabs: Array.prototype.slice.call(document.querySelectorAll(".tab")),
     panelAmounts: $("panelAmounts"),
     panelSales: $("panelSales"),
+    panelLeads: $("panelLeads"),
+    leadSummary: $("leadSummary"),
+    leadFormTitle: $("leadFormTitle"),
+    leadForm: $("leadForm"),
+    lDate: $("lDate"),
+    lClient: $("lClient"),
+    lCompany: $("lCompany"),
+    lSize: $("lSize"),
+    lOwner: $("lOwner"),
+    lStatus: $("lStatus"),
+    lFirst: $("lFirst"),
+    lRemarks: $("lRemarks"),
+    btnLead: $("btnLead"),
+    btnCancelLead: $("btnCancelLead"),
+    lSearch: $("lSearch"),
+    lFilterOwner: $("lFilterOwner"),
+    lFilterStatus: $("lFilterStatus"),
+    lTbody: $("leadsTbody"),
+    lEmpty: $("leadsEmpty"),
+    lShowing: $("leadsShowing"),
     companyList: $("companyList"),
     partyList: $("partyList"),
     salesStats: $("salesStats"),
@@ -2985,6 +3387,8 @@ create policy "yushuu profiles update"
     document.body.classList.toggle("no-add-sales", !canAddSales());
     document.body.classList.toggle("no-view-amounts", !viewAmounts);
     document.body.classList.toggle("no-view-sales", !viewSales);
+    document.body.classList.toggle("no-view-leads", !canViewLeads());
+    document.body.classList.toggle("no-add-leads", !canAddLeads());
     var showChip = role && role !== "offline";
     el.roleChip.className = "role-chip" + (role === "superadmin" ? "" : " " + role);
     el.roleChip.textContent = showChip ? role : "";
@@ -2996,11 +3400,86 @@ create policy "yushuu profiles update"
     updateCloudUI();
   }
 
+  /* ---------- App name (click the title to rename) ---------- */
+  var APP_TITLE_KEY = "nhrms.app.title";
+  var DEFAULT_APP_TITLE = "NHRM Amounts";
+
+  function applyAppTitle(){
+    var t = DEFAULT_APP_TITLE;
+    try { t = localStorage.getItem(APP_TITLE_KEY) || DEFAULT_APP_TITLE; } catch (e) {}
+    document.getElementById("appTitle").textContent = t;
+    document.title = t;
+  }
+
+  function startTitleEdit(){
+    var h = document.getElementById("appTitle");
+    if (h.querySelector("input")) return;
+    var input = document.createElement("input");
+    input.type = "text";
+    input.value = h.textContent;
+    input.maxLength = 40;
+    input.className = "title-input";
+    input.setAttribute("aria-label", "App name");
+    h.textContent = "";
+    h.appendChild(input);
+    input.focus();
+    input.select();
+
+    var done = false;
+    function finish(save){
+      if (done) return;
+      done = true;
+      var v = input.value.trim().replace(/\s+/g, " ");
+      if (save && v) {
+        try { localStorage.setItem(APP_TITLE_KEY, v); } catch (e) {}
+      }
+      applyAppTitle();
+    }
+    input.addEventListener("keydown", function(e){
+      if (e.key === "Enter") { e.preventDefault(); finish(true); }
+      else if (e.key === "Escape") { e.preventDefault(); finish(false); }
+    });
+    input.addEventListener("blur", function(){ finish(true); });
+  }
+
+  /* ---------- Settings ---------- */
+  function openSettings(){
+    var status;
+    if (cloud.offline) status = "Offline mode: data is saved on this device only.";
+    else if (cloud.connected) status = "Connected as " + ((cloud.session && cloud.session.email) || "a signed-in user") + (cloud.error ? " · issue: " + cloud.error : "");
+    else status = "Not connected to Supabase yet.";
+    document.getElementById("settingsCloudStatus").textContent = status;
+    var d = document.getElementById("settingsDialog");
+    if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
+  }
+  function closeSettings(){
+    var d = document.getElementById("settingsDialog");
+    if (d.open) d.close();
+  }
+  function bindSettingsEvents(){
+    document.getElementById("btnSettings").addEventListener("click", openSettings);
+    document.getElementById("btnSettingsClose").addEventListener("click", closeSettings);
+    document.getElementById("settingsDialog").addEventListener("click", function(e){
+      if (e.target === this) closeSettings();
+    });
+    document.getElementById("btnSetProfile").addEventListener("click", function(){ closeSettings(); openProfile(); });
+    document.getElementById("btnSetRename").addEventListener("click", function(){ closeSettings(); startTitleEdit(); });
+    document.getElementById("btnCloud").addEventListener("click", closeSettings);
+  }
+
   /* ---------- Profile ---------- */
   var profileDraft = { avatar: "" };
 
+  var PROFILE_LOCAL_KEY = "nhrms.profile.local";
+  function readLocalProfile(){
+    try { return JSON.parse(localStorage.getItem(PROFILE_LOCAL_KEY) || "null") || {}; } catch (e) { return {}; }
+  }
+  function writeLocalProfile(obj){
+    try { localStorage.setItem(PROFILE_LOCAL_KEY, JSON.stringify(obj)); return true; } catch (e) { return false; }
+  }
   function profileMeta(){
-    return (cloud.session && cloud.session.meta) || {};
+    if (cloud.session && cloud.session.meta) return cloud.session.meta;
+    return readLocalProfile();
   }
   function profileLabel(meta, email){
     var name = (meta && meta.display_name ? String(meta.display_name) : "").trim();
@@ -3022,8 +3501,7 @@ create policy "yushuu profiles update"
     }
   }
   function renderProfile(){
-    var on = cloud.connected && !cloud.offline && !!cloud.session;
-    el.btnProfile.classList.toggle("hidden", !on);
+    el.btnProfile.classList.add("hidden");
     var meta = profileMeta();
     var email = (cloud.session && cloud.session.email) || "";
     var name = String(meta.display_name || "").trim();
@@ -3042,12 +3520,15 @@ create policy "yushuu profiles update"
     profileDraft.avatar = typeof meta.avatar_url === "string" ? meta.avatar_url : "";
     el.profileNameInput.value = meta.display_name || "";
     el.profileDetails.value = meta.details || "";
-    el.profileEmail.textContent = email;
+    el.profileEmail.textContent = email || "Saved on this device";
+    document.getElementById("profileNote").textContent = cloud.session
+      ? "Name, details and photo are saved to your Supabase account and appear every time you sign in."
+      : "Name, details and photo are saved in this browser only. Sign in to Supabase to keep them on your account.";
     paintAvatar(el.profileDialogAvatar, { avatar_url: profileDraft.avatar }, email);
     setProfileStatus("");
   }
   function openProfile(){
-    if (!cloud.connected || !cloud.session) { toast("Sign in first to manage your profile."); return; }
+    el.btnProfileLogout.classList.toggle("hidden", !cloud.session);
     fillProfileDialog();
     if (typeof el.profileDialog.showModal === "function") el.profileDialog.showModal();
     else el.profileDialog.setAttribute("open", "");
@@ -3065,9 +3546,13 @@ create policy "yushuu profiles update"
         details: details,
         avatar_url: profileDraft.avatar || ""
       });
-      var user = await cloudRequest("/auth/v1/user", { method: "PUT", body: JSON.stringify({ data: next }) });
-      cloud.session.meta = (user && user.user_metadata) || next;
-      saveCloudSession();
+      if (cloud.session) {
+        var user = await cloudRequest("/auth/v1/user", { method: "PUT", body: JSON.stringify({ data: next }) });
+        cloud.session.meta = (user && user.user_metadata) || next;
+        saveCloudSession();
+      } else if (!writeLocalProfile(next)) {
+        throw new Error("browser storage is full or blocked");
+      }
       renderProfile();
       setProfileStatus("Saved.", "ok");
       toast("Profile updated.");
@@ -3312,19 +3797,25 @@ create policy "yushuu profiles update"
   async function cloudPull(silent){
     var showA = canViewAmounts();
     var showS = canViewSales();
+    var showL = canViewLeads();
     var lists = await Promise.all([
       showA ? cloudRequest("/rest/v1/" + CLOUD_TABLES.amounts + "?select=*&order=created_at.asc") : Promise.resolve(null),
-      showS ? cloudRequest("/rest/v1/" + CLOUD_TABLES.sales + "?select=*&order=created_at.asc") : Promise.resolve(null)
+      showS ? cloudRequest("/rest/v1/" + CLOUD_TABLES.sales + "?select=*&order=created_at.asc") : Promise.resolve(null),
+      showL ? cloudRequest("/rest/v1/" + CLOUD_TABLES.leads + "?select=*&order=created_at.desc") : Promise.resolve(null)
     ]);
     if (showA) records = (lists[0] || []).map(dbToRecord).filter(Boolean);
     if (showS) sales = (lists[1] || []).map(dbToSale).filter(Boolean);
+    if (showL) leads = (lists[2] || []).map(dbToLead).filter(Boolean);
     resetForm();
     resetSaleForm();
+    resetLeadForm();
     if (showA) saveRecords();
     if (showS) saveSales();
+    if (showL) saveLeads();
     renderAll();
     renderSalesAll();
     renderDatalists();
+    renderLeads();
     cloud.ready = true;
     cloud.error = "";
     updateCloudUI();
@@ -3332,7 +3823,8 @@ create policy "yushuu profiles update"
       var parts = [];
       if (showA) parts.push(records.length + " amounts");
       if (showS) parts.push(sales.length + " sales");
-      toast("Loaded " + parts.join(" and ") + " from Supabase.");
+      if (showL) parts.push(leads.length + " leads");
+      toast("Loaded " + parts.join(", ") + " from Supabase.");
     }
   }
 
@@ -3360,10 +3852,11 @@ create policy "yushuu profiles update"
   async function cloudPushAll(silent){
     await cloudPushRegister(CLOUD_TABLES.amounts, records, recordToDb);
     await cloudPushRegister(CLOUD_TABLES.sales, sales, saleToDb);
+    await cloudPushRegister(CLOUD_TABLES.leads, leads, leadToDb);
     cloud.ready = true;
     cloud.error = "";
     updateCloudUI();
-    if (!silent) toast("Pushed " + records.length + " amounts and " + sales.length + " sales to Supabase.");
+    if (!silent) toast("Pushed " + records.length + " amounts, " + sales.length + " sales and " + leads.length + " leads to Supabase.");
   }
 
   function cloudSyncError(err){
@@ -3930,20 +4423,359 @@ create policy "yushuu profiles update"
 
   /* ---------- Tabs ---------- */
 
+  var LEADS_KEY = "nhrms.leads.v1";
+  var LEAD_RR_KEY = "nhrms.leads.rr";
+  var LEAD_STATUSES = [["new", "New"], ["calling", "Calling"], ["won", "Won"], ["lost", "Lost"]];
+  var EMPLOYEE_SIZES = ["Small (1–10)", "Medium (11–50)", "Large (51–200)", "Enterprise (200+)"];
+  var leads = [];
+  var editingLeadId = null;
+
+  function leadText(v){ return String(v == null ? "" : v).trim(); }
+
+  function normalizeLead(r){
+    if (!r || typeof r !== "object") return null;
+    var clientName = leadText(r.clientName);
+    if (!clientName) return null;
+    var status = LEAD_STATUSES.some(function(s){ return s[0] === r.status; }) ? r.status : "new";
+    var leadDate = /^\d{4}-\d{2}-\d{2}$/.test(String(r.leadDate || "")) ? String(r.leadDate) : "";
+    return {
+      id: typeof r.id === "string" && r.id ? r.id : uid(),
+      clientName: clientName,
+      company: leadText(r.company),
+      employeeSize: leadText(r.employeeSize),
+      firstCallRemarks: leadText(r.firstCallRemarks),
+      remarks: leadText(r.remarks),
+      owner: leadText(r.owner),
+      status: status,
+      leadDate: leadDate,
+      createdAt: typeof r.createdAt === "string" && r.createdAt ? r.createdAt : new Date().toISOString()
+    };
+  }
+
+  function leadToDb(r){
+    return {
+      id: r.id, client_name: r.clientName, company: r.company, employee_size: r.employeeSize,
+      first_call_remarks: r.firstCallRemarks, remarks: r.remarks, owner: r.owner,
+      status: r.status, lead_date: r.leadDate || null, created_at: r.createdAt
+    };
+  }
+
+  function dbToLead(r){
+    return normalizeLead({
+      id: r.id, clientName: r.client_name, company: r.company, employeeSize: r.employee_size,
+      firstCallRemarks: r.first_call_remarks, remarks: r.remarks, owner: r.owner,
+      status: r.status, leadDate: r.lead_date || "", createdAt: r.created_at
+    });
+  }
+
+  function loadLeads(){
+    var raw;
+    try { raw = localStorage.getItem(LEADS_KEY); } catch (e) { return []; }
+    if (!raw) return [];
+    try {
+      var parsed = JSON.parse(raw);
+      var list = Array.isArray(parsed) ? parsed : (parsed && parsed.records);
+      return Array.isArray(list) ? list.map(normalizeLead).filter(Boolean) : [];
+    } catch (e) { return []; }
+  }
+
+  function saveLeads(){
+    try {
+      localStorage.setItem(LEADS_KEY, JSON.stringify({ app: "nhrm-leads", version: 1, records: leads }));
+    } catch (e) {
+      toast("Could not save leads — browser storage is full or blocked.");
+    }
+  }
+
+  function canViewLeads(){
+    if (cloud.offline) return true;
+    if (profileStatus() !== "active") return false;
+    if (isAdminLike()) return true;
+    if (hasPerm("can_view_leads")) return !!cloud.profile.can_view_leads || !!cloud.profile.can_add_leads;
+    return true;
+  }
+  function canAddLeads(){
+    if (cloud.offline) return true;
+    if (profileStatus() !== "active") return false;
+    if (isAdminLike()) return true;
+    if (hasPerm("can_add_leads")) return !!cloud.profile.can_add_leads;
+    return true;
+  }
+  function canEditLeads(){ return cloud.offline || isAdminLike(); }
+
+  function leadOwnerList(){
+    var map = {};
+    ownerSet().forEach(function(o){ if (o) map[o] = true; });
+    leads.forEach(function(l){ if (l.owner) map[l.owner] = true; });
+    return Object.keys(map);
+  }
+
+  function leadOwnerOptionsHtml(selected, withUnassigned){
+    var list = leadOwnerList();
+    if (selected && list.indexOf(selected) === -1) list.push(selected);
+    var html = withUnassigned ? '<option value="">Unassigned</option>' : "";
+    return html + list.map(function(o){
+      return '<option value="' + esc(o) + '"' + (o === selected ? " selected" : "") + ">" + esc(o) + "</option>";
+    }).join("");
+  }
+
+  // Round robin over the team (BASE_OWNERS): the next person after the last auto-assigned one.
+  function nextLeadOwner(){
+    var team = BASE_OWNERS.slice();
+    if (!team.length) return "";
+    var last = "";
+    try { last = localStorage.getItem(LEAD_RR_KEY) || ""; } catch (e) {}
+    var idx = team.indexOf(last);
+    return team[(idx + 1) % team.length];
+  }
+
+  function rememberLeadOwner(name){
+    try { localStorage.setItem(LEAD_RR_KEY, name); } catch (e) {}
+  }
+
+  function fillLeadSelects(){
+    el.lSize.innerHTML = EMPLOYEE_SIZES.map(function(s){
+      return '<option value="' + esc(s) + '">' + esc(s) + "</option>";
+    }).join("");
+    var statusOpts = LEAD_STATUSES.map(function(s){
+      return '<option value="' + s[0] + '">' + s[1] + "</option>";
+    }).join("");
+    el.lStatus.innerHTML = statusOpts;
+    el.lFilterStatus.innerHTML = '<option value="">All statuses</option>' + statusOpts;
+  }
+
+  function renderLeadOwnerSelect(preferred){
+    el.lOwner.innerHTML = '<option value="__auto">Auto · round robin</option>' + leadOwnerOptionsHtml(preferred || "", false);
+    el.lOwner.value = preferred ? preferred : "__auto";
+  }
+
+  function resetLeadForm(){
+    editingLeadId = null;
+    el.leadForm.reset();
+    el.lDate.value = amountTodayISO();
+    el.lStatus.value = "new";
+    renderLeadOwnerSelect("");
+    el.btnLead.textContent = "Add lead";
+    el.leadFormTitle.textContent = "Record a lead";
+    el.btnCancelLead.classList.add("hidden");
+  }
+
+  function startLeadEdit(id){
+    if (!canEditLeads()) { toast("Only an admin can edit leads."); return; }
+    var rec = leads.filter(function(r){ return r.id === id; })[0];
+    if (!rec) return;
+    editingLeadId = id;
+    el.lClient.value = rec.clientName;
+    el.lCompany.value = rec.company;
+    el.lSize.value = rec.employeeSize || EMPLOYEE_SIZES[0];
+    el.lDate.value = rec.leadDate || amountTodayISO();
+    el.lFirst.value = rec.firstCallRemarks;
+    el.lRemarks.value = rec.remarks;
+    el.lStatus.value = rec.status;
+    renderLeadOwnerSelect(rec.owner);
+    el.btnLead.textContent = "Update lead";
+    el.leadFormTitle.textContent = "Editing lead";
+    el.btnCancelLead.classList.remove("hidden");
+    el.leadForm.scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(function(){ el.lClient.focus(); }, 250);
+  }
+
+  function handleLeadSubmit(event){
+    event.preventDefault();
+    if (editingLeadId ? !canEditLeads() : !canAddLeads()) {
+      toast("You don't have permission to change leads.");
+      return;
+    }
+    var clientName = el.lClient.value.trim();
+    if (!clientName) { toast("Enter the client name."); el.lClient.focus(); return; }
+    var leadDate = /^\d{4}-\d{2}-\d{2}$/.test(el.lDate.value) ? el.lDate.value : amountTodayISO();
+    var fields = {
+      clientName: clientName,
+      company: el.lCompany.value.trim(),
+      employeeSize: el.lSize.value,
+      firstCallRemarks: el.lFirst.value.trim(),
+      remarks: el.lRemarks.value.trim(),
+      status: el.lStatus.value,
+      leadDate: leadDate
+    };
+
+    if (editingLeadId) {
+      var rec = leads.filter(function(r){ return r.id === editingLeadId; })[0];
+      if (rec) {
+        Object.assign(rec, fields);
+        if (el.lOwner.value !== "__auto") rec.owner = el.lOwner.value;
+        saveLeads();
+        cloudUpsert(CLOUD_TABLES.leads, rec, leadToDb);
+      }
+      resetLeadForm();
+      renderLeads();
+      toast('Updated lead "' + clientName + '".');
+      return;
+    }
+
+    var owner;
+    if (el.lOwner.value === "__auto") {
+      owner = nextLeadOwner();
+      if (owner) rememberLeadOwner(owner);
+    } else {
+      owner = el.lOwner.value;
+    }
+    var newLead = normalizeLead(Object.assign({ id: uid(), createdAt: new Date().toISOString(), owner: owner }, fields));
+    leads.unshift(newLead);
+    saveLeads();
+    cloudInsert(CLOUD_TABLES.leads, newLead, leadToDb);
+    resetLeadForm();
+    renderLeads();
+    toast('Lead "' + clientName + '" assigned to ' + (owner || "nobody yet") + ".");
+  }
+
+  function deleteLead(id){
+    if (!canEditLeads()) { toast("Only an admin can delete leads."); return; }
+    var rec = leads.filter(function(r){ return r.id === id; })[0];
+    if (!rec) return;
+    if (!window.confirm('Delete lead "' + rec.clientName + '"?')) return;
+    leads = leads.filter(function(r){ return r.id !== id; });
+    if (editingLeadId === id) resetLeadForm();
+    saveLeads();
+    cloudRemove(CLOUD_TABLES.leads, id);
+    renderLeads();
+    toast('Deleted lead "' + rec.clientName + '".');
+  }
+
+  function leadRowHtml(r){
+    var canTake = canAddLeads();
+    var dis = canTake ? "" : " disabled";
+    var ownerSel = '<select class="lead-inline" data-lead-owner="' + esc(r.id) + '"' + dis + ' aria-label="Owner">' +
+      leadOwnerOptionsHtml(r.owner, true) + "</select>";
+    var statusSel = '<select class="lead-inline" data-lead-status="' + esc(r.id) + '"' + dis + ' aria-label="Status">' +
+      LEAD_STATUSES.map(function(s){
+        return '<option value="' + s[0] + '"' + (s[0] === r.status ? " selected" : "") + ">" + s[1] + "</option>";
+      }).join("") + "</select>";
+    var actions = canEditLeads()
+      ? '<button class="btn" type="button" data-lead-edit="' + esc(r.id) + '">Edit</button> ' +
+        '<button class="btn" type="button" data-lead-delete="' + esc(r.id) + '">Delete</button>'
+      : "";
+    return "<tr>" +
+      "<td>" + esc(r.leadDate || "—") + "</td>" +
+      "<td><strong>" + esc(r.clientName) + "</strong></td>" +
+      "<td>" + esc(r.company || "—") + "</td>" +
+      "<td>" + esc(r.employeeSize || "—") + "</td>" +
+      "<td>" + esc(r.firstCallRemarks || "—") + "</td>" +
+      "<td>" + esc(r.remarks || "—") + "</td>" +
+      "<td>" + ownerSel + "</td>" +
+      "<td>" + statusSel + "</td>" +
+      '<td class="actions-col">' + actions + "</td></tr>";
+  }
+
+  function renderLeadSummary(){
+    var counts = { "new": 0, calling: 0, won: 0, lost: 0 };
+    var byOwner = {};
+    leads.forEach(function(l){
+      counts[l.status] = (counts[l.status] || 0) + 1;
+      var k = l.owner || "Unassigned";
+      byOwner[k] = (byOwner[k] || 0) + 1;
+    });
+    var html = '<span class="pill">Total ' + leads.length + "</span>";
+    html += LEAD_STATUSES.map(function(s){ return '<span class="pill">' + s[1] + " " + counts[s[0]] + "</span>"; }).join("");
+    html += Object.keys(byOwner).sort().map(function(o){
+      return '<span class="pill">' + esc(o) + " · " + byOwner[o] + "</span>";
+    }).join("");
+    el.leadSummary.innerHTML = html;
+  }
+
+  function renderLeads(){
+    var prevOwner = el.lFilterOwner.value;
+    el.lFilterOwner.innerHTML = '<option value="">All owners</option><option value="__none">Unassigned</option>' +
+      leadOwnerList().map(function(o){ return '<option value="' + esc(o) + '">' + esc(o) + "</option>"; }).join("");
+    el.lFilterOwner.value = prevOwner;
+
+    var owner = el.lFilterOwner.value;
+    var status = el.lFilterStatus.value;
+    var q = el.lSearch.value.trim().toLowerCase();
+    var rows = leads.filter(function(r){
+      if (owner === "__none" && r.owner) return false;
+      if (owner && owner !== "__none" && r.owner !== owner) return false;
+      if (status && r.status !== status) return false;
+      if (q) {
+        var hay = [r.clientName, r.company, r.owner, r.remarks, r.firstCallRemarks].join(" ").toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+
+    el.lShowing.textContent = rows.length;
+    el.lTbody.innerHTML = rows.map(leadRowHtml).join("");
+    el.lEmpty.classList.toggle("hidden", rows.length > 0);
+    renderLeadSummary();
+  }
+
+  function onLeadTableChange(event){
+    var t = event.target;
+    if (!t.classList || !t.classList.contains("lead-inline")) return;
+    if (!canAddLeads()) { renderLeads(); return; }
+    var id = t.getAttribute("data-lead-owner") || t.getAttribute("data-lead-status");
+    var rec = leads.filter(function(r){ return r.id === id; })[0];
+    if (!rec) return;
+    if (t.hasAttribute("data-lead-owner")) {
+      rec.owner = t.value;
+      toast(t.value ? 'Assigned "' + rec.clientName + '" to ' + t.value + "." : 'Unassigned "' + rec.clientName + '".');
+    } else {
+      rec.status = t.value;
+      toast('Status of "' + rec.clientName + '" set to ' + t.value + ".");
+    }
+    saveLeads();
+    cloudUpsert(CLOUD_TABLES.leads, rec, leadToDb);
+    renderLeads();
+  }
+
+  function onLeadTableClick(event){
+    var btn = event.target.closest ? event.target.closest("button") : null;
+    if (!btn) return;
+    if (btn.hasAttribute("data-lead-edit")) startLeadEdit(btn.getAttribute("data-lead-edit"));
+    else if (btn.hasAttribute("data-lead-delete")) deleteLead(btn.getAttribute("data-lead-delete"));
+  }
+
+  function bindLeadEvents(){
+    el.leadForm.addEventListener("submit", handleLeadSubmit);
+    el.btnCancelLead.addEventListener("click", resetLeadForm);
+    el.lSearch.addEventListener("input", renderLeads);
+    el.lFilterOwner.addEventListener("change", renderLeads);
+    el.lFilterStatus.addEventListener("change", renderLeads);
+    el.lTbody.addEventListener("change", onLeadTableChange);
+    el.lTbody.addEventListener("click", onLeadTableClick);
+    document.getElementById("tabLeads").addEventListener("click", function(){ setTab("leads"); });
+  }
+
   function setTab(tab){
     activeTab = tab;
-    el.tabs.forEach(function(btn){
+    document.querySelectorAll(".tab").forEach(function(btn){
       var on = btn.getAttribute("data-panel") === tab;
       btn.classList.toggle("active", on);
       btn.setAttribute("aria-selected", on ? "true" : "false");
     });
     el.panelAmounts.classList.toggle("hidden", tab !== "amounts");
     el.panelSales.classList.toggle("hidden", tab !== "sales");
+    el.panelLeads.classList.toggle("hidden", tab !== "leads");
     if (tab === "sales") renderSalesAll();
+    else if (tab === "leads") renderLeads();
     else renderAll();
   }
 
   function init(){
+    bindLeadEvents();
+    renderProfile();
+    bindSettingsEvents();
+    var markBtn = document.getElementById("brandMark");
+    markBtn.addEventListener("click", openProfile);
+    markBtn.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openProfile(); }
+    });
+    var titleBtn = document.getElementById("appTitle");
+    titleBtn.addEventListener("click", startTitleEdit);
+    titleBtn.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); startTitleEdit(); }
+    });
+    applyAppTitle();
     loadCloudPrefs();
     fillSalesSelections();
     el.sMonth.value = lastSaleMonth;
@@ -3951,6 +4783,10 @@ create policy "yushuu profiles update"
 
     records = loadRecords().map(normalizeRecord).filter(Boolean);
     sales = loadSales().map(normalizeSale).filter(Boolean);
+    leads = loadLeads();
+    fillLeadSelects();
+    resetLeadForm();
+    renderLeads();
     renderSaleOwners(lastOwner);
     resetForm();
 
